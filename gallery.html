@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gallery — Core Power Kung Fu Academy</title>
+<link rel="icon" href="home-page-img/corepowerlogo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #080808; }
+::-webkit-scrollbar-thumb { background: #e8000a; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: #9b0005; }
+* { scrollbar-width: thin; scrollbar-color: #e8000a #080808; box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Serif', serif;
+  background: #080808;
+  color: #e8e0d5;
+  overflow-x: hidden;
+}
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 60px; transition: background 0.4s, padding 0.4s; z-index: 1000;
+}
+nav.scrolled {
+  background: #000; border-bottom: 1px solid rgba(255,255,255,0.07); padding: 12px 60px;
+}
+.nav-logo { display: flex; align-items: center; }
+.logo { height: 40px; width: 40px; }
+.logo-heading { font-weight: normal; font-family: 'Bebas Neue', sans-serif; margin-left: 10px; font-size: 16px; letter-spacing: .05em; color: white; }
+.logo-name { color: #e8000a; font-size: 18px; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links li a {
+  font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.15em;
+  text-decoration: none; color: #e8e0d5; position: relative; transition: color 0.25s;
+}
+.nav-links li a:hover, .nav-links li a.active-link { color: #e8000a; }
+.nav-links li a::after {
+  content: ''; position: absolute; width: 0%; height: 2px;
+  background: #e8000a; left: 0; bottom: -6px; transition: width 0.4s;
+}
+.nav-links li a:hover::after, .nav-links li a.active-link::after { width: 100%; }
+.menu-toggle {
+  display: none; font-size: 26px; color: white; cursor: pointer;
+  background: none; border: none; padding: 4px 8px; line-height: 1; user-select: none;
+}
+
+/* ── PAGE HERO ── */
+.page-hero {
+  position: relative; padding: 160px 80px 100px; overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.page-hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 55% 80% at 80% 50%, rgba(232,0,10,0.13) 0%, transparent 70%), linear-gradient(135deg, #0f0f0f 0%, #1a0000 100%);
+  pointer-events: none;
+}
+.page-hero-kanji {
+  position: absolute; font-family: 'Bebas Neue', sans-serif; font-size: clamp(200px, 25vw, 380px);
+  color: rgba(232,0,10,0.05); top: 50%; right: -2%; transform: translateY(-50%);
+  pointer-events: none; user-select: none; line-height: 1;
+}
+.page-hero-inner { max-width: 1400px; margin: 0 auto; position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.page-hero-tag {
+  font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.25em;
+  color: #e8000a; text-transform: uppercase; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px; animation: fadeUp 0.7s 0.2s both;
+}
+.page-hero-tag::before, .page-hero-tag::after { content: ''; display: inline-block; width: 30px; height: 1px; background: #e8000a; }
+.page-hero-title { font-size: clamp(56px, 7vw, 112px); line-height: 0.9; color: #fff; animation: fadeUp 0.7s 0.35s both; }
+.page-hero-title span { color: #e8000a; }
+.page-hero-desc {
+  margin-top: 24px; font-size: 15px; line-height: 1.75; color: #7a7269; max-width: 580px; text-align: center;
+  animation: fadeUp 0.7s 0.5s both;
+}
+
+/* ── FILTER BAR ── */
+.filter-wrap {
+  margin-top: 48px; animation: fadeUp 0.7s 0.65s both;
+  display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+}
+.filter-btn {
+  font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.15em;
+  color: #e8e0d5; border: 1px solid rgba(255,255,255,0.07); background: transparent;
+  padding: 12px 24px; cursor: pointer; text-transform: uppercase;
+  transition: border-color 0.25s, color 0.25s, background 0.25s, transform 0.2s;
+}
+.filter-btn:hover { border-color: #e8000a; color: #e8000a; transform: translateY(-2px); }
+.filter-btn.active { border-color: #e8000a; color: #fff; background: #e8000a; box-shadow: 0 4px 16px rgba(232,0,10,0.3); }
+
+/* ── GALLERY GRID (Matches Event Page Style) ── */
+.gallery-section { padding: 80px 40px 120px; max-width: 1600px; margin: 0 auto; min-height: 60vh; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.gallery-item {
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  aspect-ratio: 1;
+  background: #080808;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(20%);
+  transition: transform 0.5s cubic-bezier(.16,1,.3,1), filter 0.4s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08); filter: grayscale(0%);
+}
+
+.gallery-item-overlay {
+  position: absolute; inset: 0;
+  background: rgba(232,0,10,0); transition: background 0.3s;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.gallery-item:hover .gallery-item-overlay {
+  background: rgba(232,0,10,0.15);
+}
+
+.gallery-expand-icon {
+  font-size: 24px; color: #fff;
+  opacity: 0; transform: scale(0.6);
+  transition: opacity 0.3s, transform 0.3s;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.gallery-item:hover .gallery-expand-icon {
+  opacity: 1; transform: scale(1);
+}
+
+/* No Results State */
+.no-results {
+  display: none; width: 100%; text-align: center; padding: 100px 20px; grid-column: 1 / -1;
+}
+.no-results i { font-size: 48px; color: #333; margin-bottom: 20px; }
+.no-results p { font-family: 'Share Tech Mono', monospace; letter-spacing: 0.2em; color: #7a7269; text-transform: uppercase; font-size: 12px; }
+
+/* ── LIGHTBOX (Matches Event Page Style) ── */
+.lightbox {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.96);
+  z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px;
+  backdrop-filter: blur(5px);
+}
+.lightbox.open { display: flex; }
+.lightbox-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  animation: lbIn 0.35s cubic-bezier(.16,1,.3,1) both;
+  max-width: 92vw; max-height: 92vh;
+}
+@keyframes lbIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+.lb-img-wrap { position: relative; display: inline-flex; max-width: 100%; }
+.lb-img-wrap img {
+  max-width: 82vw; max-height: 70vh; object-fit: contain;
+  border: 1px solid rgba(255,255,255,0.09); display: block;
+  background: #080808;
+}
+.lb-close {
+  position: absolute; top: 0; right: 0; width: 36px; height: 36px;
+  background: #e8000a; color: #fff; font-size: 16px; line-height: 36px; text-align: center;
+  cursor: pointer; transition: background 0.2s; z-index: 10; user-select: none; font-style: normal;
+}
+.lb-close:hover { background: #9b0005; }
+.lb-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: rgba(255,255,255,0.25);
+  cursor: pointer; transition: color 0.2s; user-select: none; padding: 16px 20px; line-height: 1;
+}
+.lb-nav:hover { color: #e8000a; }
+.lb-prev { left: -68px; }
+.lb-next { right: -68px; }
+.lb-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; max-width: 82vw; margin-top: 14px; gap: 16px;
+}
+.lb-counter {
+  font-family: 'Share Tech Mono', monospace; font-size: 11px;
+  letter-spacing: 0.2em; color: #7a7269; white-space: nowrap; text-transform: uppercase;
+}
+.lb-download {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 0.12em;
+  background: #e8000a; color: #fff; border: none; padding: 10px 26px; cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  transition: background 0.25s, gap 0.25s; white-space: nowrap; text-decoration: none;
+}
+.lb-download:hover { background: #9b0005; gap: 13px; }
+.lb-download.loading { background: #333; pointer-events: none; }
+
+/* ── ANIMATIONS ── */
+.reveal {
+  opacity: 0; transform: translateY(36px);
+  transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── FOOTER ── */
+.footer-line { width: 100%; height: 2px; background: linear-gradient(to right, transparent, #e8000a, transparent); margin-bottom: 40px; }
+.footer { background: #000; padding: 60px 40px 30px; }
+.footer-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; max-width: 1200px; margin: auto; }
+.footer h3 { font-family: 'Bebas Neue', sans-serif; margin-bottom: 20px; font-size: clamp(16px, 2vw, 20px); letter-spacing: 2px; color: #fff; }
+.footer a { display: block; color: #7a7269; text-decoration: none; margin: 10px 0; font-size: clamp(13px, 1.5vw, 14px); transition: 0.3s; font-family: 'Share Tech Mono', monospace; letter-spacing: 0.05em; }
+.footer a:hover { color: #e8000a; transform: translateX(5px); }
+.footer p { font-size: clamp(13px, 1.5vw, 14px); color: #7a7269; margin: 10px 0; font-family: 'Noto Serif', serif; line-height: 1.7; }
+.social-icons { display: flex; gap: 15px; margin-top: 15px; }
+.social-icons a { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.07); color: #e8e0d5; font-size: 14px; transition: 0.3s; }
+.social-icons a:hover { background: #e8000a; border-color: #e8000a; color: #fff; transform: scale(1.1); }
+.bottom { text-align: center; margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 20px; font-size: clamp(12px, 1.2vw, 13px); color: #7a7269; font-family: 'Share Tech Mono', monospace; letter-spacing: 0.05em; }
+.bottom a { color: #7a7269; margin: 0 10px; text-decoration: none; }
+.bottom a:hover { color: #e8000a; }
+
+/* ── SCROLL TO TOP ── */
+.top-btn {
+  position: fixed; bottom: 20px; right: 20px; width: 48px; height: 48px;
+  background: #e8000a; border: none; display: none; align-items: center; justify-content: center;
+  color: #fff; font-size: 18px; cursor: pointer; z-index: 999;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  transition: background 0.2s, transform 0.2s;
+}
+.top-btn:hover { background: #9b0005; transform: translateY(-3px); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1200px) {
+  .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 1024px) {
+  nav { padding: 16px 36px; } nav.scrolled { padding: 12px 36px; }
+  .page-hero { padding: 140px 48px 80px; }
+  .gallery-section { padding: 60px 48px 100px; }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-container { grid-template-columns: repeat(2, 1fr); }
+  .lb-prev { left: -40px; } .lb-next { right: -40px; }
+}
+@media (max-width: 900px) {
+  nav { padding: 16px 28px; }
+  .menu-toggle { display: block; }
+  .nav-links {
+    position: absolute; top: 100%; left: 0; width: 100%; background: #000; flex-direction: column; align-items: center;
+    gap: 0; padding: 0; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-links.active { max-height: 500px; padding: 24px 0 32px; }
+  .nav-links li { width: 100%; text-align: center; }
+  .nav-links li a { display: block; padding: 12px 0; font-size: 12px; letter-spacing: 0.2em; }
+  .nav-links li a::after { display: none; }
+}
+@media (max-width: 600px) {
+  nav { padding: 14px 20px; } .logo { height: 32px; width: 32px; } .logo-heading { font-size: 13px; } .logo-name { font-size: 15px; }
+  .page-hero { padding: 120px 20px 60px; } .gallery-section { padding: 40px 20px 80px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-container { grid-template-columns: 1fr; text-align: center; }
+  .social-icons { justify-content: center; } .footer a:hover { transform: none; }
+  .lb-prev { left: -14px; font-size: 32px; padding: 10px; }
+  .lb-next { right: -14px; font-size: 32px; padding: 10px; }
+  .lb-img-wrap img { max-width: 92vw; max-height: 60vh; }
+  .lb-bottom { max-width: 92vw; flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+@media (max-width: 400px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="home-page-img/corepowerlogo.png" class="logo" alt="Core Power Logo">
+    <h3 class="logo-heading"><div class="logo-name">Core Power</div>Kung Fu Academy</h3>
+  </div>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="home-page.html">HOME</a></li>
+    <li><a href="about-us.html">ABOUT US</a></li>
+    <!-- <li><a href="#">ACHIEVEMENT</a></li> -->
+    <li><a href="event.html">EVENTS</a></li>
+    <li><a href="master.html">MASTERS</a></li>
+    <li><a href="gallery.html" class="active-link">GALLERY</a></li>
+    <li><a href="branches.html">BRANCHES</a></li>
+    <li><a href="contact-us.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<header class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-kanji">影</div>
+  <div class="page-hero-inner">
+    <div class="page-hero-tag">Visual Archives</div>
+    <h1 class="page-hero-title">Our<br><span>Gallery</span></h1>
+    <p class="page-hero-desc">Explore the intensity, discipline, and triumphs of our martial artists. Click any image to view in full screen and download high-resolution (8K) originals.</p>
+    
+    <div class="filter-wrap">
+      <button class="filter-btn active" data-filter="all">All Photos</button>
+      <button class="filter-btn" data-filter="training">Training</button>
+      <button class="filter-btn" data-filter="grading">Grading</button>
+      <button class="filter-btn" data-filter="tournament">Tournaments</button>
+    </div>
+  </div>
+</header>
+
+<section class="gallery-section">
+  <div class="gallery-grid" id="galleryGrid">
+    
+    <div class="gallery-item reveal" data-category="training" data-title="Morning Forms Practice">
+      <img src="https://picsum.photos/600/600?random=1" data-highres="https://picsum.photos/7680/4320?random=1" alt="Training Image 1" loading="lazy">
+      <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-1" data-category="tournament" data-title="State Level Sparring">
+      <img src="https://picsum.photos/600/600?random=2" data-highres="https://picsum.photos/7680/4320?random=2" alt="Tournament Image 1" loading="lazy">
+      <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-2" data-category="grading" data-title="Black Belt Defense Test">
+      <img src="https://picsum.photos/600/600?random=3" data-highres="https://picsum.photos/7680/4320?random=3" alt="Grading Image 1" loading="lazy">
+      <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-3" data-category="training" data-title="Advanced Shaolin Staff">
+      <img src="https://picsum.photos/600/600?random=4" data-highres="https://picsum.photos/7680/4320?random=4" alt="Training Image 2" loading="lazy">
+      <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-4" data-category="tournament" data-title="National Gold Medalists">
+      <img src="https://picsum.photos/600/600?random=5" data-highres="https://picsum.photos/7680/4320?random=5" alt="Tournament Image 2" loading="lazy">
+      <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+    </div>
+
+    <div class="gallery-item reveal" data-category="training" data-title="Zen & Focus Conditioning">
+      <img src="https://picsum.photos/600/600?random=6" data-highres="https://picsum.photos/7680/4320?random=6" alt="Training Image 3" loading="lazy">
+      <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-1" data-category="grading" data-title="Power Breaking Technique">
+      <img src="https://picsum.photos/600/600?random=7" data-highres="https://picsum.photos/7680/4320?random=7" alt="Grading Image 2" loading="lazy">
+      <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-2" data-category="training" data-title="Outdoor Beach Training">
+      <img src="https://picsum.photos/600/600?random=8" data-highres="https://picsum.photos/7680/4320?random=8" alt="Training Image 4" loading="lazy">
+      <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-3" data-category="tournament" data-title="Championship Final Round">
+      <img src="https://picsum.photos/600/600?random=9" data-highres="https://picsum.photos/7680/4320?random=9" alt="Tournament Image 3" loading="lazy">
+      <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-4" data-category="grading" data-title="Weapons Form Assessment">
+      <img src="https://picsum.photos/600/600?random=10" data-highres="https://picsum.photos/7680/4320?random=10" alt="Grading Image 3" loading="lazy">
+      <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+    </div>
+
+  </div>
+
+  <div class="no-results" id="noResults">
+    <i class="fas fa-search"></i>
+    <p>No photos found in this category.</p>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <div class="lb-img-wrap">
+      <span class="lb-close" id="lbClose">✕</span>
+      <span class="lb-nav lb-prev" id="lbPrev">&#8249;</span>
+      <img id="lbImg" src="" alt="Gallery Preview">
+      <span class="lb-nav lb-next" id="lbNext">&#8250;</span>
+    </div>
+    <div class="lb-bottom">
+      <div class="lb-counter" id="lbCounter">Category — Title (1/10)</div>
+      <button class="lb-download" id="lbDownload">
+        <i class="fas fa-download"></i> Download 8K Image
+      </button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-line"></div>
+  <div class="footer-container">
+    <div>
+      <h3>ABOUT US</h3>
+      <p>Core Power Kung Fu Academy focuses on building discipline, confidence, and strength through traditional and modern martial arts training. With 20+ years of experience, we train students in Kung Fu, self-defense, and fitness for real-life skills.</p>
+    </div>
+    <div>
+      <h3>QUICK LINKS</h3>
+      <a href="#">Training Programs</a>
+      <a href="#">Self Defense Classes</a>
+      <a href="event.html">Events &amp; Tournaments</a>
+      <a href="#">FAQs</a>
+    </div>
+    <div>
+      <h3>CORE POWER KUNG FU</h3>
+      <p>Chennai | Bangalore | Mamallapuram</p>
+      <p>📞 +91 98765 43210</p>
+      <p>📧 corepowerkungfu@gmail.com</p>
+    </div>
+    <div>
+      <h3>CONNECT WITH US</h3>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/corepowerkungfu"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com/CorepowerKungfu?s=20"><i class="fab fa-x"></i></a>
+        <a href="https://www.instagram.com/core_power_kung_fu_academy/?hl=en"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@CorepowerKungfuAcademy"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    © 2026 Core Power Kung Fu Academy | All Rights Reserved<br>
+    <a href="contact-us.html">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="Scroll to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  
+  // 1. NAVBAR SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); });
+
+  // 2. MOBILE MENU
+  const toggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+  toggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    toggle.innerHTML = navLinks.classList.contains('active') ? '&#10005;' : '&#9776;';
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => { navLinks.classList.remove('active'); toggle.innerHTML = '&#9776;'; });
+  });
+
+  // 3. SCROLL REVEAL (Smooth Fade up)
+  function observeAll() {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
+  observeAll();
+
+  // 4. SCROLL TO TOP
+  const topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', () => { topBtn.style.display = window.scrollY > 300 ? 'flex' : 'none'; });
+  topBtn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // 5. GALLERY FILTERING LOGIC (Smooth transition)
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const gridItems = document.querySelectorAll('.gallery-item');
+  const noResults = document.getElementById('noResults');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      const filterValue = btn.getAttribute('data-filter');
+      let visibleCount = 0;
+
+      // Fade out all items
+      gridItems.forEach(item => { item.style.opacity = '0'; item.style.transform = 'scale(0.9)'; });
+
+      // After fade out, change display and fade back in
+      setTimeout(() => {
+        gridItems.forEach(item => {
+          if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+            item.style.display = 'block';
+            visibleCount++;
+            setTimeout(() => {
+              item.style.opacity = '1';
+              item.style.transform = 'scale(1)';
+            }, 50);
+          } else {
+            item.style.display = 'none';
+          }
+        });
+        
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        updateLightboxArray();
+      }, 300);
+    });
+  });
+
+  // 6. LIGHTBOX Logic
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCounter = document.getElementById('lbCounter');
+  const lbDownload = document.getElementById('lbDownload');
+  
+  let currentVisibleItems = [];
+  let currentIndex = 0;
+
+  function updateLightboxArray() {
+    currentVisibleItems = Array.from(gridItems).filter(item => item.style.display !== 'none');
+    
+    // Attach click events
+    currentVisibleItems.forEach((item, index) => {
+      item.onclick = () => openLightbox(index);
+    });
+  }
+
+  function openLightbox(index) {
+    currentIndex = index;
+    const item = currentVisibleItems[currentIndex];
+    const imgEl = item.querySelector('img');
+    
+    // Show normal res in lightbox to be fast
+    lbImg.src = imgEl.src;
+    
+    // Text update
+    const cat = item.getAttribute('data-category').toUpperCase();
+    const title = item.getAttribute('data-title');
+    lbCounter.textContent = `${cat} — ${title} (${currentIndex + 1}/${currentVisibleItems.length})`;
+    
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function navigateLightbox(direction) {
+    currentIndex += direction;
+    if (currentIndex < 0) currentIndex = currentVisibleItems.length - 1;
+    if (currentIndex >= currentVisibleItems.length) currentIndex = 0;
+    openLightbox(currentIndex);
+  }
+
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', () => navigateLightbox(-1));
+  document.getElementById('lbNext').addEventListener('click', () => navigateLightbox(1));
+
+  // Keyboard controls
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') navigateLightbox(-1);
+    if (e.key === 'ArrowRight') navigateLightbox(1);
+  });
+  
+  // Close when clicking empty space
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target.classList.contains('lb-img-wrap')) closeLightbox();
+  });
+
+  // 7. HIGH-RES 8K DOWNLOAD SCRIPT
+  lbDownload.addEventListener('click', (e) => {
+    e.preventDefault();
+    
+    const item = currentVisibleItems[currentIndex];
+    const highResUrl = item.querySelector('img').getAttribute('data-highres');
+    
+    // UI Loading State
+    const originalText = lbDownload.innerHTML;
+    lbDownload.classList.add('loading');
+    lbDownload.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading 8K...';
+    
+    // Fetch image as blob to force true download, bypassing CORS navigation limits
+    fetch(highResUrl)
+      .then(response => response.blob())
+      .then(blob => {
+        const tempUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = tempUrl;
+        
+        // Naming the file
+        const title = item.getAttribute('data-title').replace(/\s+/g, '_');
+        a.download = `CorePower_Gallery_${title}_8K.jpg`;
+        
+        document.body.appendChild(a);
+        a.click();
+        
+        // Clean up
+        setTimeout(() => {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(tempUrl);
+          
+          // Restore Button UI
+          lbDownload.classList.remove('loading');
+          lbDownload.innerHTML = '<i class="fas fa-check"></i> Download Complete';
+          setTimeout(() => { lbDownload.innerHTML = originalText; }, 2000);
+        }, 100);
+      })
+      .catch(err => {
+        console.error("Download Error:", err);
+        lbDownload.classList.remove('loading');
+        lbDownload.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Download Failed';
+        setTimeout(() => { lbDownload.innerHTML = originalText; }, 3000);
+      });
+  });
+
+  // Init
+  updateLightboxArray();
+});
+</script>
+
+</body>
+</html>

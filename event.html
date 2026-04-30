@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Core Power Kung Fu Academy</title>
+<link rel="icon" href="home-page-img/corepowerlogo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Serif', serif;
+  background: #080808;
+  color: #e8e0d5;
+  overflow-x: hidden;
+}
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
+.mono { font-family: 'Share Tech Mono', monospace; }
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  transition: background 0.4s, padding 0.4s;
+  z-index: 1000;
+}
+nav.scrolled {
+  background: #000;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  padding: 12px 60px;
+}
+.nav-logo { display: flex; align-items: center; }
+.logo { height: 40px; width: 40px; }
+.logo-heading {
+  font-weight: normal;
+  font-family: 'Bebas Neue', sans-serif;
+  margin-left: 10px;
+  font-size: 16px;
+  letter-spacing: .05em;
+  color: white;
+}
+.logo-name { color: #e8000a; font-size: 18px; }
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links li a {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  color: #e8e0d5;
+  position: relative;
+  transition: color 0.25s;
+}
+.nav-links li a:hover,
+.nav-links li a.active-link { color: #e8000a; }
+.nav-links li a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: #e8000a;
+  left: 0;
+  bottom: -6px;
+  transition: width 0.4s;
+}
+.nav-links li a:hover::after,
+.nav-links li a.active-link::after { width: 100%; }
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  color: white;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* ── SHARED ── */
+.rule { width: 60px; height: 3px; background: #e8000a; margin: 0 0 28px; }
+.rule.centered { margin: 0 auto 28px; }
+.section { padding: 120px 80px; position: relative; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: #e8000a;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+/* ── PAGE HERO ── */
+.page-hero {
+  position: relative;
+  padding: 160px 80px 100px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 55% 80% at 80% 50%, rgba(232,0,10,0.13) 0%, transparent 70%),
+              linear-gradient(135deg, #0f0f0f 0%, #1a0000 100%);
+  pointer-events: none;
+}
+.page-hero-kanji {
+  position: absolute;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(200px, 25vw, 380px);
+  color: rgba(232,0,10,0.05);
+  top: 50%;
+  right: -2%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+.page-hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+.page-hero-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: #e8000a;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeUp 0.7s 0.2s both;
+}
+.page-hero-tag::before {
+  content: '';
+  display: inline-block;
+  width: 30px;
+  height: 1px;
+  background: #e8000a;
+}
+.page-hero-title {
+  font-size: clamp(56px, 7vw, 112px);
+  line-height: 0.9;
+  color: #fff;
+  animation: fadeUp 0.7s 0.35s both;
+}
+.page-hero-title span { color: #e8000a; display: block; }
+.page-hero-desc {
+  margin-top: 32px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #7a7269;
+  max-width: 480px;
+  animation: fadeUp 0.7s 0.5s both;
+}
+
+/* Search bar */
+.search-wrap {
+  margin-top: 48px;
+  animation: fadeUp 0.7s 0.65s both;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  padding: 12px 20px;
+  gap: 10px;
+  transition: border-color 0.25s;
+  width: 320px;
+}
+.search-box:focus-within { border-color: #e8000a; }
+.search-box input {
+  background: none;
+  border: none;
+  outline: none;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #e8e0d5;
+  width: 100%;
+}
+.search-box input::placeholder { color: #7a7269; }
+.search-icon { color: #e8000a; font-size: 14px; flex-shrink: 0; }
+.filter-btn {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: #e8e0d5;
+  border: 1px solid rgba(255,255,255,0.07);
+  background: transparent;
+  padding: 12px 20px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+.filter-btn:hover,
+.filter-btn.active {
+  border-color: #e8000a;
+  color: #e8000a;
+  background: rgba(232,0,10,0.05);
+}
+
+/* ── UPCOMING EVENTS ── */
+#upcoming-section {
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.upcoming-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 52px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.upcoming-title {
+  font-size: clamp(44px, 5vw, 80px);
+  color: #fff;
+  line-height: 0.95;
+}
+.upcoming-title span { color: #e8000a; }
+.upcoming-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.upcoming-card {
+  background: #141414;
+  border: 1px solid rgba(255,255,255,0.07);
+  padding: 36px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, background 0.3s;
+}
+.upcoming-card:hover {
+  border-color: #e8000a;
+  background: #1a1a1a;
+}
+.upcoming-card-type {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: #e8000a;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.upcoming-card-date {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.upcoming-card-month {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: #7a7269;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.upcoming-card-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: #e8e0d5;
+  margin-bottom: 12px;
+}
+.upcoming-card-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #7a7269;
+  margin-bottom: 24px;
+}
+.upcoming-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.upcoming-card-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #a8a09a;
+}
+.upcoming-card-meta-item i {
+  color: #e8000a;
+  width: 14px;
+  flex-shrink: 0;
+}
+.upcoming-badge {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: #e8000a;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: #fff;
+  padding: 5px 10px;
+  text-transform: uppercase;
+}
+@media (max-width: 900px) {
+  .upcoming-grid { grid-template-columns: 1fr; }
+}
+
+/* ── RECENT EVENTS ── */
+#events-section {
+  background: #0f0f0f;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.events-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 64px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.events-title {
+  font-size: clamp(44px, 5vw, 80px);
+  color: #fff;
+  line-height: 0.95;
+}
+.events-title span { color: #e8000a; }
+.events-count {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #7a7269;
+  text-transform: uppercase;
+  padding-bottom: 8px;
+}
+
+/* FEATURED (recent) big cards */
+.featured-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.featured-card {
+  display: grid;
+  grid-template-columns: 480px 1fr;
+  border: 1px solid rgba(255,255,255,0.07);
+  overflow: hidden;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+  position: relative;
+}
+.featured-card:hover {
+  background: rgba(232,0,10,0.03);
+  border-color: rgba(232,0,10,0.4);
+}
+.featured-card-img {
+  position: relative;
+  overflow: hidden;
+  height: 320px;
+}
+.featured-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(.16,1,.3,1);
+  filter: grayscale(20%);
+}
+.featured-card:hover .featured-card-img img { transform: scale(1.04); filter: grayscale(0%); }
+.featured-card-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent 60%, #0f0f0f);
+  pointer-events: none;
+}
+.featured-card-body {
+  padding: 48px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+.featured-card-body::before {
+  content: attr(data-index);
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 90px;
+  color: rgba(255,255,255,0.03);
+  line-height: 1;
+  pointer-events: none;
+}
+.event-year-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #e8000a;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.event-year-tag::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: #e8000a;
+}
+.featured-card-title {
+  font-size: clamp(28px, 3vw, 42px);
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.featured-card-desc {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #7a7269;
+  max-width: 400px;
+}
+.featured-card-arrow {
+  margin-top: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #e8000a;
+  text-transform: uppercase;
+  transition: gap 0.25s;
+}
+.featured-card:hover .featured-card-arrow { gap: 18px; }
+
+/* ── ALL EVENTS GRID ── */
+#all-section {
+  background: #080808;
+  position: relative;
+}
+#all-section::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, transparent, #e8000a, transparent);
+}
+.all-grid-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.all-events-title {
+  font-size: clamp(44px, 5vw, 80px);
+  color: #fff;
+  line-height: 0.95;
+}
+.all-events-title span { color: #e8000a; }
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.grid-card {
+  background: #080808;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  transition: background 0.3s;
+}
+.grid-card:hover { background: rgba(232,0,10,0.04); }
+.grid-card-img {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
+}
+.grid-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(30%);
+  transition: transform 0.6s cubic-bezier(.16,1,.3,1), filter 0.4s;
+}
+.grid-card:hover .grid-card-img img {
+  transform: scale(1.06);
+  filter: grayscale(0%);
+}
+.grid-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8,8,8,0.85) 0%, transparent 60%);
+  pointer-events: none;
+}
+.grid-card-body { padding: 24px 28px 32px; }
+.grid-card-year {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: #e8000a;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.grid-card-title {
+  font-size: 26px;
+  color: #fff;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+.grid-card-desc {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #7a7269;
+}
+.grid-card-num {
+  position: absolute;
+  bottom: 16px;
+  right: 20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 56px;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── EVENT DETAIL PAGE ── */
+#detail-section { display: none; }
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #7a7269;
+  cursor: pointer;
+  transition: color 0.25s;
+  text-transform: uppercase;
+  margin-bottom: 60px;
+}
+.detail-back:hover { color: #e8000a; }
+.detail-hero {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 60px;
+  align-items: start;
+  margin-bottom: 80px;
+}
+.detail-slider {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.detail-slider img { width: 100%; height: 100%; object-fit: cover; display: none; }
+.detail-slider img.active { display: block; }
+.slider-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+.slider-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+.slider-dot.active { background: #e8000a; transform: scale(1.4); }
+.detail-info { padding-top: 8px; }
+.detail-event-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px; letter-spacing: 0.25em;
+  color: #e8000a; text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.detail-event-label::before {
+  content: ''; display: inline-block;
+  width: 30px; height: 1px; background: #e8000a;
+}
+.detail-event-title {
+  font-size: clamp(42px, 4vw, 64px);
+  line-height: 0.95; color: #fff; margin-bottom: 28px;
+}
+.detail-event-desc {
+  font-size: 15px; line-height: 1.85; color: #7a7269;
+  border-left: 2px solid #e8000a;
+  padding-left: 24px; margin-bottom: 36px;
+}
+.detail-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px; letter-spacing: 0.15em;
+  color: #e8e0d5;
+  border: 1px solid rgba(255,255,255,0.07);
+  padding: 8px 18px; text-transform: uppercase;
+  transition: border-color 0.2s, color 0.2s; cursor: default;
+}
+.pill:hover { border-color: #e8000a; color: #e8000a; }
+
+/* GALLERY SECTION */
+.gallery-header-row {
+  display: flex; align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 40px; flex-wrap: wrap; gap: 20px;
+}
+.gallery-title { font-size: clamp(36px, 4vw, 60px); color: #fff; line-height: 1; }
+.gallery-title span { color: #e8000a; }
+.gallery-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.gallery-item { overflow: hidden; cursor: pointer; position: relative; aspect-ratio: 1; }
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(20%);
+  transition: transform 0.5s cubic-bezier(.16,1,.3,1), filter 0.4s;
+}
+.gallery-item:hover img { transform: scale(1.08); filter: grayscale(0%); }
+.gallery-item-overlay {
+  position: absolute; inset: 0;
+  background: rgba(232,0,10,0); transition: background 0.3s;
+  display: flex; align-items: center; justify-content: center;
+}
+.gallery-item:hover .gallery-item-overlay { background: rgba(232,0,10,0.15); }
+.gallery-expand-icon {
+  font-size: 20px; color: #fff;
+  opacity: 0; transform: scale(0.6);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.gallery-item:hover .gallery-expand-icon { opacity: 1; transform: scale(1); }
+
+/* LIGHTBOX */
+.lightbox {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.96);
+  z-index: 2000; display: none;
+  align-items: center; justify-content: center; padding: 20px;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  animation: lbIn 0.35s cubic-bezier(.16,1,.3,1) both;
+  max-width: 92vw; max-height: 92vh;
+}
+@keyframes lbIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+.lb-img-wrap { position: relative; display: inline-flex; max-width: 100%; }
+.lb-img-wrap img {
+  max-width: 82vw; max-height: 70vh;
+  object-fit: contain;
+  border: 1px solid rgba(255,255,255,0.09);
+  display: block;
+}
+.lb-close {
+  position: absolute; top: 0; right: 0;
+  width: 36px; height: 36px; background: #e8000a; color: #fff;
+  font-size: 16px; line-height: 36px; text-align: center;
+  cursor: pointer; transition: background 0.2s;
+  z-index: 10; user-select: none; font-style: normal;
+}
+.lb-close:hover { background: #9b0005; }
+.lb-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  font-family: 'Bebas Neue', sans-serif; font-size: 44px;
+  color: rgba(255,255,255,0.25); cursor: pointer; transition: color 0.2s;
+  user-select: none; padding: 16px 20px; line-height: 1;
+}
+.lb-nav:hover { color: #e8000a; }
+.lb-prev { left: -68px; }
+.lb-next { right: -68px; }
+.lb-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; max-width: 82vw; margin-top: 14px; gap: 16px;
+}
+.lb-counter {
+  font-family: 'Share Tech Mono', monospace; font-size: 11px;
+  letter-spacing: 0.2em; color: #7a7269; white-space: nowrap;
+}
+.lb-download {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 0.12em;
+  background: #e8000a; color: #fff; border: none; padding: 10px 26px;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  transition: background 0.25s, gap 0.25s; white-space: nowrap; text-decoration: none;
+}
+.lb-download:hover { background: #9b0005; gap: 13px; }
+.lb-download svg { flex-shrink: 0; }
+
+/* ── NO RESULTS ── */
+.no-results { text-align: center; padding: 80px 20px; display: none; }
+.no-results-icon { font-size: 48px; margin-bottom: 20px; opacity: 0.3; }
+.no-results-text {
+  font-family: 'Share Tech Mono', monospace; font-size: 12px;
+  letter-spacing: 0.2em; color: #7a7269; text-transform: uppercase;
+}
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0; transform: translateY(36px);
+  transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── FOOTER ── */
+.footer-line {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #e8000a, transparent);
+  margin-bottom: 40px;
+}
+.footer {
+  background: #000;
+  padding: 60px 40px 30px;
+}
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+.footer h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  margin-bottom: 20px;
+  font-size: clamp(16px, 2vw, 20px);
+  letter-spacing: 2px;
+  color: #fff;
+}
+.footer a {
+  display: block;
+  color: #7a7269;
+  text-decoration: none;
+  margin: 10px 0;
+  font-size: clamp(13px, 1.5vw, 14px);
+  transition: 0.3s;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.05em;
+}
+.footer a:hover { color: #e8000a; transform: translateX(5px); }
+.footer p {
+  font-size: clamp(13px, 1.5vw, 14px);
+  color: #7a7269;
+  margin: 10px 0;
+  font-family: 'Noto Serif', serif;
+  letter-spacing: 0.01em;
+  line-height: 1.7;
+}
+.social-icons { display: flex; gap: 15px; margin-top: 15px; }
+.social-icons a {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,0.07);
+  color: #e8e0d5; font-size: 14px; transition: 0.3s;
+  border-radius: 0;
+  transform: none;
+}
+.social-icons a:hover {
+  background: #e8000a; border-color: #e8000a;
+  color: #fff; transform: scale(1.1);
+}
+.bottom {
+  text-align: center; margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 20px;
+  font-size: clamp(12px, 1.2vw, 13px); color: #7a7269;
+  font-family: 'Share Tech Mono', monospace; letter-spacing: 0.05em;
+}
+.bottom a { color: #7a7269; margin: 0 10px; text-decoration: none; }
+.bottom a:hover { color: #e8000a; }
+
+/* ── SCROLL TO TOP ── */
+.top-btn {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  width: 48px; height: 48px;
+  background: #e8000a; border: none;
+  display: none;
+  align-items: center; justify-content: center;
+  color: #fff; font-size: 18px;
+  cursor: pointer; z-index: 999;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  transition: background 0.2s;
+}
+.top-btn:hover { background: #9b0005; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  nav { padding: 16px 36px; }
+  nav.scrolled { padding: 12px 36px; }
+  .page-hero { padding: 140px 48px 80px; }
+  .section { padding: 100px 48px; }
+  .featured-card { grid-template-columns: 360px 1fr; }
+  .grid-cards { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+  .detail-hero { grid-template-columns: 1fr; }
+  .footer-container { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  nav { padding: 16px 28px; }
+  nav.scrolled { padding: 12px 28px; }
+  .menu-toggle { display: block; }
+  .nav-links {
+    position: absolute; top: 100%; left: 0; width: 100%;
+    background: #000; flex-direction: column; align-items: center;
+    gap: 0; padding: 0; max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-links.active { max-height: 500px; padding: 24px 0 32px; }
+  .nav-links li { width: 100%; text-align: center; }
+  .nav-links li a { display: block; padding: 12px 0; font-size: 12px; letter-spacing: 0.2em; }
+  .nav-links li a::after { display: none; }
+  .page-hero { padding: 120px 32px 70px; }
+  .section { padding: 80px 32px; }
+  .featured-card { grid-template-columns: 1fr; }
+  .featured-card-img { height: 240px; }
+  .featured-card-img::after { background: linear-gradient(to top, #0f0f0f 0%, transparent 60%); }
+  .grid-cards { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .lb-prev { left: -10px; }
+  .lb-next { right: -10px; }
+  /* Registration grid responsive */
+  [style*="grid-template-columns:1fr 1fr"] { display: flex !important; flex-direction: column !important; gap: 40px !important; }
+}
+@media (max-width: 600px) {
+  nav { padding: 14px 20px; }
+  .logo { height: 32px; width: 32px; }
+  .logo-heading { font-size: 13px; }
+  .logo-name { font-size: 15px; }
+  .page-hero { padding: 100px 20px 60px; }
+  .section { padding: 64px 20px; }
+  .search-box { width: 100%; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .featured-card-body { padding: 28px 24px; }
+  .footer-container { grid-template-columns: 1fr; text-align: center; }
+  .social-icons { justify-content: center; }
+  .footer a:hover { transform: none; }
+  .lb-prev { left: -14px; font-size: 32px; padding: 10px; }
+  .lb-next { right: -14px; font-size: 32px; padding: 10px; }
+  .lb-img-wrap img { max-width: 92vw; max-height: 60vh; }
+  .lb-bottom { max-width: 92vw; flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+@media (max-width: 380px) {
+  .logo-heading { display: none; }
+  .page-hero-title { font-size: clamp(44px, 14vw, 64px); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="home-page-img/corepowerlogo.png" class="logo" alt="Logo">
+    <h3 class="logo-heading">
+      <div class="logo-name">Core Power</div>
+      Kung Fu Academy
+    </h3>
+  </div>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="home-page.html">HOME</a></li>
+    <li><a href="about-us.html">ABOUT US</a></li>
+    <!-- <li><a href="#">ACHIEVEMENT</a></li> -->
+    <li><a href="event.html" class="active-link">EVENTS</a></li>
+    <li><a href="master.html">MASTERS</a></li>
+    <li><a href="gallery.html">GALLERY</a></li>
+    <li><a href="branches.html">BRANCHES</a></li>
+    <li><a href="contact-us.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<div id="hero-block">
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-kanji">武</div>
+    <div class="page-hero-inner">
+      <div class="page-hero-tag">Core Power · Championships &amp; Grading</div>
+      <h1 class="page-hero-title">Martial<br><span>Events</span></h1>
+      <p class="page-hero-desc">
+        From belt gradings to inter-academy championships — every event marks a milestone in the journey of our students.
+      </p>
+      <div class="search-wrap">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="Search events..." oninput="handleSearch()">
+        </div>
+        <button class="filter-btn active" id="btn-recent" onclick="setFilter('recent')">Recent</button>
+        <button class="filter-btn" id="btn-all" onclick="setFilter('all')">All Events</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPCOMING EVENTS SECTION -->
+  <section id="upcoming-section" class="section">
+    <div class="section-inner">
+      <div class="upcoming-header reveal">
+        <div>
+          <p class="section-label">What's Coming</p>
+          <h2 class="upcoming-title">Upcoming<br><span>Events</span></h2>
+        </div>
+        <div class="events-count">3 Upcoming</div>
+      </div>
+      <div class="upcoming-grid">
+
+        <!-- UPCOMING EVENT 1 -->
+        <div class="upcoming-card reveal">
+          <div class="upcoming-badge">Open Registration</div>
+          <div class="upcoming-card-type">Belt Grading Ceremony</div>
+          <div class="upcoming-card-date">28</div>
+          <div class="upcoming-card-month">June 2026</div>
+          <h3 class="upcoming-card-title">24th Annual Belt Grading</h3>
+          <p class="upcoming-card-desc">Our 24th belt grading ceremony brings together students from all branches for formal skill assessment, technique demonstration, and promotion. Students will be evaluated on forms, sparring, self-defense drills, and character.</p>
+          <div class="upcoming-card-meta">
+            <div class="upcoming-card-meta-item"><i class="fas fa-map-marker-alt"></i> Santhome Branch, Chennai</div>
+            <div class="upcoming-card-meta-item"><i class="fas fa-clock"></i> 9:00 AM – 4:00 PM</div>
+            <div class="upcoming-card-meta-item"><i class="fas fa-users"></i> All Registered Students</div>
+          </div>
+        </div>
+
+        <!-- UPCOMING EVENT 2 -->
+        <div class="upcoming-card reveal reveal-delay-1">
+          <div class="upcoming-badge">Seats Limited</div>
+          <div class="upcoming-card-type">Workshop &amp; Seminar</div>
+          <div class="upcoming-card-date">12</div>
+          <div class="upcoming-card-month">July 2026</div>
+          <h3 class="upcoming-card-title">Women's Self-Defense Seminar</h3>
+          <p class="upcoming-card-desc">An intensive one-day workshop focused on practical self-defense skills for women and young girls. Covers situational awareness, escape techniques, striking fundamentals, and personal safety strategies for real-world scenarios.</p>
+          <div class="upcoming-card-meta">
+            <div class="upcoming-card-meta-item"><i class="fas fa-map-marker-alt"></i> Bengaluru Branch, Koramangala</div>
+            <div class="upcoming-card-meta-item"><i class="fas fa-clock"></i> 10:00 AM – 5:00 PM</div>
+            <div class="upcoming-card-meta-item"><i class="fas fa-users"></i> Women &amp; Girls (Age 12+)</div>
+          </div>
+        </div>
+
+        <!-- UPCOMING EVENT 3 -->
+        <div class="upcoming-card reveal reveal-delay-2">
+          <div class="upcoming-badge">Registration Open</div>
+          <div class="upcoming-card-type">Inter-Academy Championship</div>
+          <div class="upcoming-card-date">20</div>
+          <div class="upcoming-card-month">August 2026</div>
+          <h3 class="upcoming-card-title">South India Kung Fu Championship 2026</h3>
+          <p class="upcoming-card-desc">Our biggest competitive event of the year. Students compete across multiple categories including forms, sparring, and weapons. Open to all affiliated academies across Tamil Nadu and Karnataka. A showcase of skill, discipline, and spirit.</p>
+          <div class="upcoming-card-meta">
+            <div class="upcoming-card-meta-item"><i class="fas fa-map-marker-alt"></i> TBA – Chennai, Tamil Nadu</div>
+            <div class="upcoming-card-meta-item"><i class="fas fa-clock"></i> 8:00 AM – 6:00 PM</div>
+            <div class="upcoming-card-meta-item"><i class="fas fa-users"></i> Open to All Levels</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENT EVENTS (5 big cards) -->
+  <!-- TO ADD YOUR PHOTOS: Replace the src="..." with your image path -->
+  <section id="events-section" class="section">
+    <div class="section-inner">
+      <div class="events-header reveal">
+        <div>
+          <p class="section-label">Highlights</p>
+          <h2 class="events-title">Recent<br><span>Events</span></h2>
+        </div>
+        <div class="events-count">5 Events</div>
+      </div>
+      <div class="featured-list" id="recentContainer">
+        
+        <!-- EVENT 1 -->
+        <div class="featured-card reveal" data-event-id="1" onclick="openDetail(1)">
+          <div class="featured-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/800/500?random=23" alt="23rd Belt Grading" loading="lazy">
+          </div>
+          <div class="featured-card-body" data-index="01">
+            <div class="event-year-tag">2023 · Belt Grading</div>
+            <h3 class="featured-card-title">23rd Belt Grading</h3>
+            <p class="featured-card-desc">Participants demonstrated advanced combat skills, self-defense drills, and traditional martial arts forms. A landmark event for the academy.</p>
+            <div class="featured-card-arrow">View Event &nbsp;&#8594;</div>
+          </div>
+        </div>
+
+        <!-- EVENT 2 -->
+        <div class="featured-card reveal" data-event-id="2" onclick="openDetail(2)">
+          <div class="featured-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/800/500?random=22" alt="22nd Belt Grading" loading="lazy">
+          </div>
+          <div class="featured-card-body" data-index="02">
+            <div class="event-year-tag">2022 · Belt Grading</div>
+            <h3 class="featured-card-title">22nd Belt Grading</h3>
+            <p class="featured-card-desc">Participants demonstrated advanced combat skills, self-defense drills, and traditional martial arts forms. A landmark event for the academy.</p>
+            <div class="featured-card-arrow">View Event &nbsp;&#8594;</div>
+          </div>
+        </div>
+
+        <!-- EVENT 3 -->
+        <div class="featured-card reveal" data-event-id="3" onclick="openDetail(3)">
+          <div class="featured-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/800/500?random=21" alt="21st Belt Grading" loading="lazy">
+          </div>
+          <div class="featured-card-body" data-index="03">
+            <div class="event-year-tag">2021 · Belt Grading</div>
+            <h3 class="featured-card-title">21st Belt Grading</h3>
+            <p class="featured-card-desc">Participants demonstrated advanced combat skills, self-defense drills, and traditional martial arts forms. A landmark event for the academy.</p>
+            <div class="featured-card-arrow">View Event &nbsp;&#8594;</div>
+          </div>
+        </div>
+
+        <!-- EVENT 4 -->
+        <div class="featured-card reveal" data-event-id="4" onclick="openDetail(4)">
+          <div class="featured-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/800/500?random=20" alt="20th Belt Grading" loading="lazy">
+          </div>
+          <div class="featured-card-body" data-index="04">
+            <div class="event-year-tag">2020 · Belt Grading</div>
+            <h3 class="featured-card-title">20th Belt Grading</h3>
+            <p class="featured-card-desc">Participants demonstrated advanced combat skills, self-defense drills, and traditional martial arts forms. A landmark event for the academy.</p>
+            <div class="featured-card-arrow">View Event &nbsp;&#8594;</div>
+          </div>
+        </div>
+
+        <!-- EVENT 5 -->
+        <div class="featured-card reveal" data-event-id="5" onclick="openDetail(5)">
+          <div class="featured-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/800/500?random=19" alt="19th Belt Grading" loading="lazy">
+          </div>
+          <div class="featured-card-body" data-index="05">
+            <div class="event-year-tag">2019 · Belt Grading</div>
+            <h3 class="featured-card-title">19th Belt Grading</h3>
+            <p class="featured-card-desc">Participants demonstrated advanced combat skills, self-defense drills, and traditional martial arts forms. A landmark event for the academy.</p>
+            <div class="featured-card-arrow">View Event &nbsp;&#8594;</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="no-results" id="recent-no-results">
+        <div class="no-results-icon">🔍</div>
+        <div class="no-results-text">No recent events match your search</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL EVENTS (12 grid cards) -->
+  <!-- TO ADD YOUR PHOTOS: Replace the src="..." with your image path -->
+  <section id="all-section" class="section">
+    <div class="section-inner">
+      <div class="all-grid-header reveal">
+        <div>
+          <p class="section-label">Archive</p>
+          <h2 class="all-events-title">All<br><span>Events</span></h2>
+        </div>
+        <div class="events-count">12 Events Total</div>
+      </div>
+      <div class="grid-cards" id="allContainer">
+        
+        <!-- GRID CARD 1 -->
+        <div class="grid-card reveal" data-event-id="1" onclick="openDetail(1)">
+          <div class="grid-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/600/400?random=23" alt="23rd Belt Grading" loading="lazy">
+            <div class="grid-card-img-overlay"></div>
+          </div>
+          <div class="grid-card-body">
+            <div class="grid-card-year">2023</div>
+            <h3 class="grid-card-title">23rd Belt Grading</h3>
+            <p class="grid-card-desc">Championship spirit, technique excellence, and personal growth.</p>
+          </div>
+          <div class="grid-card-num">01</div>
+        </div>
+
+        <!-- GRID CARD 2 -->
+        <div class="grid-card reveal" data-event-id="2" onclick="openDetail(2)">
+          <div class="grid-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/600/400?random=22" alt="22nd Belt Grading" loading="lazy">
+            <div class="grid-card-img-overlay"></div>
+          </div>
+          <div class="grid-card-body">
+            <div class="grid-card-year">2022</div>
+            <h3 class="grid-card-title">22nd Belt Grading</h3>
+            <p class="grid-card-desc">Championship spirit, technique excellence, and personal growth.</p>
+          </div>
+          <div class="grid-card-num">02</div>
+        </div>
+
+        <!-- GRID CARD 3 -->
+        <div class="grid-card reveal" data-event-id="3" onclick="openDetail(3)">
+          <div class="grid-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/600/400?random=21" alt="21st Belt Grading" loading="lazy">
+            <div class="grid-card-img-overlay"></div>
+          </div>
+          <div class="grid-card-body">
+            <div class="grid-card-year">2021</div>
+            <h3 class="grid-card-title">21st Belt Grading</h3>
+            <p class="grid-card-desc">Championship spirit, technique excellence, and personal growth.</p>
+          </div>
+          <div class="grid-card-num">03</div>
+        </div>
+
+        <!-- GRID CARD 4 -->
+        <div class="grid-card reveal" data-event-id="4" onclick="openDetail(4)">
+          <div class="grid-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/600/400?random=20" alt="20th Belt Grading" loading="lazy">
+            <div class="grid-card-img-overlay"></div>
+          </div>
+          <div class="grid-card-body">
+            <div class="grid-card-year">2020</div>
+            <h3 class="grid-card-title">20th Belt Grading</h3>
+            <p class="grid-card-desc">Championship spirit, technique excellence, and personal growth.</p>
+          </div>
+          <div class="grid-card-num">04</div>
+        </div>
+
+        <!-- GRID CARD 5 -->
+        <div class="grid-card reveal" data-event-id="5" onclick="openDetail(5)">
+          <div class="grid-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/600/400?random=19" alt="19th Belt Grading" loading="lazy">
+            <div class="grid-card-img-overlay"></div>
+          </div>
+          <div class="grid-card-body">
+            <div class="grid-card-year">2019</div>
+            <h3 class="grid-card-title">19th Belt Grading</h3>
+            <p class="grid-card-desc">Championship spirit, technique excellence, and personal growth.</p>
+          </div>
+          <div class="grid-card-num">05</div>
+        </div>
+
+        <!-- GRID CARD 6 -->
+        <div class="grid-card reveal" data-event-id="6" onclick="openDetail(6)">
+          <div class="grid-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/600/400?random=18" alt="18th Belt Grading" loading="lazy">
+            <div class="grid-card-img-overlay"></div>
+          </div>
+          <div class="grid-card-body">
+            <div class="grid-card-year">2018</div>
+            <h3 class="grid-card-title">18th Belt Grading</h3>
+            <p class="grid-card-desc">Championship spirit, technique excellence, and personal growth.</p>
+          </div>
+          <div class="grid-card-num">06</div>
+        </div>
+
+        <!-- GRID CARD 7 -->
+        <div class="grid-card reveal" data-event-id="7" onclick="openDetail(7)">
+          <div class="grid-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/600/400?random=17" alt="17th Belt Grading" loading="lazy">
+            <div class="grid-card-img-overlay"></div>
+          </div>
+          <div class="grid-card-body">
+            <div class="grid-card-year">2017</div>
+            <h3 class="grid-card-title">17th Belt Grading</h3>
+            <p class="grid-card-desc">Championship spirit, technique excellence, and personal growth.</p>
+          </div>
+          <div class="grid-card-num">07</div>
+        </div>
+
+        <!-- GRID CARD 8 -->
+        <div class="grid-card reveal" data-event-id="8" onclick="openDetail(8)">
+          <div class="grid-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/600/400?random=16" alt="16th Belt Grading" loading="lazy">
+            <div class="grid-card-img-overlay"></div>
+          </div>
+          <div class="grid-card-body">
+            <div class="grid-card-year">2016</div>
+            <h3 class="grid-card-title">16th Belt Grading</h3>
+            <p class="grid-card-desc">Championship spirit, technique excellence, and personal growth.</p>
+          </div>
+          <div class="grid-card-num">08</div>
+        </div>
+
+        <!-- GRID CARD 9 -->
+        <div class="grid-card reveal" data-event-id="9" onclick="openDetail(9)">
+          <div class="grid-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/600/400?random=15" alt="15th Belt Grading" loading="lazy">
+            <div class="grid-card-img-overlay"></div>
+          </div>
+          <div class="grid-card-body">
+            <div class="grid-card-year">2015</div>
+            <h3 class="grid-card-title">15th Belt Grading</h3>
+            <p class="grid-card-desc">Championship spirit, technique excellence, and personal growth.</p>
+          </div>
+          <div class="grid-card-num">09</div>
+        </div>
+
+        <!-- GRID CARD 10 -->
+        <div class="grid-card reveal" data-event-id="10" onclick="openDetail(10)">
+          <div class="grid-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/600/400?random=14" alt="14th Belt Grading" loading="lazy">
+            <div class="grid-card-img-overlay"></div>
+          </div>
+          <div class="grid-card-body">
+            <div class="grid-card-year">2014</div>
+            <h3 class="grid-card-title">14th Belt Grading</h3>
+            <p class="grid-card-desc">Championship spirit, technique excellence, and personal growth.</p>
+          </div>
+          <div class="grid-card-num">01</div>
+        </div>
+
+        <!-- GRID CARD 11 -->
+        <div class="grid-card reveal" data-event-id="11" onclick="openDetail(11)">
+          <div class="grid-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/600/400?random=13" alt="13th Belt Grading" loading="lazy">
+            <div class="grid-card-img-overlay"></div>
+          </div>
+          <div class="grid-card-body">
+            <div class="grid-card-year">2013</div>
+            <h3 class="grid-card-title">13th Belt Grading</h3>
+            <p class="grid-card-desc">Championship spirit, technique excellence, and personal growth.</p>
+          </div>
+          <div class="grid-card-num">02</div>
+        </div>
+
+        <!-- GRID CARD 12 -->
+        <div class="grid-card reveal" data-event-id="12" onclick="openDetail(12)">
+          <div class="grid-card-img">
+            <!-- CHANGE THIS IMAGE PATH -->
+            <img src="https://picsum.photos/600/400?random=12" alt="12th Belt Grading" loading="lazy">
+            <div class="grid-card-img-overlay"></div>
+          </div>
+          <div class="grid-card-body">
+            <div class="grid-card-year">2012</div>
+            <h3 class="grid-card-title">12th Belt Grading</h3>
+            <p class="grid-card-desc">Championship spirit, technique excellence, and personal growth.</p>
+          </div>
+          <div class="grid-card-num">03</div>
+        </div>
+
+      </div>
+      <div class="no-results" id="all-no-results">
+        <div class="no-results-icon">🔍</div>
+        <div class="no-results-text">No events match your search</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- EVENT DETAIL PAGE -->
+<!-- TO ADD YOUR PHOTOS: Replace the src="..." in the slider and gallery sections -->
+<div id="detail-section">
+  <section class="section" style="background:#0f0f0f;border-bottom:1px solid rgba(255,255,255,0.07);">
+    <div class="section-inner">
+      <div class="detail-back" onclick="closeDetail()">&#8592; &nbsp; Back to Events</div>
+      <div class="detail-hero">
+        
+        <!-- SLIDER - Add 8 images for each event -->
+        <div class="detail-slider" id="detail-slider">
+          <!-- CHANGE THESE IMAGE PATHS (8 images per event) -->
+          <img class="active" src="https://picsum.photos/1200/700?random=230" alt="Event Slide 1">
+          <img src="https://picsum.photos/1200/700?random=231" alt="Event Slide 2">
+          <img src="https://picsum.photos/1200/700?random=232" alt="Event Slide 3">
+          <img src="https://picsum.photos/1200/700?random=233" alt="Event Slide 4">
+          <img src="https://picsum.photos/1200/700?random=234" alt="Event Slide 5">
+          <img src="https://picsum.photos/1200/700?random=235" alt="Event Slide 6">
+          <img src="https://picsum.photos/1200/700?random=236" alt="Event Slide 7">
+          <img src="https://picsum.photos/1200/700?random=237" alt="Event Slide 8">
+          
+          <div class="slider-dots" id="sliderDots">
+            <div class="slider-dot active" onclick="goToSlide(0)"></div>
+            <div class="slider-dot" onclick="goToSlide(1)"></div>
+            <div class="slider-dot" onclick="goToSlide(2)"></div>
+            <div class="slider-dot" onclick="goToSlide(3)"></div>
+            <div class="slider-dot" onclick="goToSlide(4)"></div>
+            <div class="slider-dot" onclick="goToSlide(5)"></div>
+            <div class="slider-dot" onclick="goToSlide(6)"></div>
+            <div class="slider-dot" onclick="goToSlide(7)"></div>
+          </div>
+        </div>
+
+        <div class="detail-info">
+          <div class="detail-event-label" id="detail-year-label">2023 · Belt Grading</div>
+          <h2 class="detail-event-title" id="detail-title">23rd Belt Grading</h2>
+          <p class="detail-event-desc">
+            This prestigious event showcased discipline, technique mastery, and outstanding student performance. Participants demonstrated advanced combat skills, self-defense drills, and traditional martial arts forms across multiple categories.
+          </p>
+          <div class="detail-pills">
+            <div class="pill">Belt Grading</div>
+            <div class="pill">Chennai</div>
+            <div class="pill">All Ages</div>
+            <div class="pill">Certification</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GALLERY - Add 10 images per event -->
+      <div>
+        <div class="gallery-header-row">
+          <div>
+            <p class="section-label">Photography</p>
+            <h2 class="gallery-title">Event<br><span>Gallery</span></h2>
+          </div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- CHANGE THESE IMAGE PATHS (10 gallery images per event) -->
+          <div class="gallery-item" onclick="openLightbox(0)">
+            <img src="https://picsum.photos/600/600?random=2300" alt="Gallery 1" loading="lazy">
+            <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(1)">
+            <img src="https://picsum.photos/600/600?random=2301" alt="Gallery 2" loading="lazy">
+            <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(2)">
+            <img src="https://picsum.photos/600/600?random=2302" alt="Gallery 3" loading="lazy">
+            <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(3)">
+            <img src="https://picsum.photos/600/600?random=2303" alt="Gallery 4" loading="lazy">
+            <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(4)">
+            <img src="https://picsum.photos/600/600?random=2304" alt="Gallery 5" loading="lazy">
+            <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(5)">
+            <img src="https://picsum.photos/600/600?random=2305" alt="Gallery 6" loading="lazy">
+            <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(6)">
+            <img src="https://picsum.photos/600/600?random=2306" alt="Gallery 7" loading="lazy">
+            <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(7)">
+            <img src="https://picsum.photos/600/600?random=2307" alt="Gallery 8" loading="lazy">
+            <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(8)">
+            <img src="https://picsum.photos/600/600?random=2308" alt="Gallery 9" loading="lazy">
+            <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(9)">
+            <img src="https://picsum.photos/600/600?random=2309" alt="Gallery 10" loading="lazy">
+            <div class="gallery-item-overlay"><div class="gallery-expand-icon">⊕</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <div class="lb-img-wrap">
+      <span class="lb-close" onclick="closeLightbox()">✕</span>
+      <span class="lb-nav lb-prev" onclick="lbNav(-1)">&#8249;</span>
+      <img id="lbImg" src="" alt="">
+      <span class="lb-nav lb-next" onclick="lbNav(1)">&#8250;</span>
+    </div>
+    <div class="lb-bottom">
+      <div class="lb-counter" id="lbCounter"></div>
+      <button class="lb-download" id="lbDownload">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 1v8M4 6l3 3 3-3M2 11h10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Download Photo
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- EVENT REGISTRATION INFO -->
+<section class="section" style="background:#0a0a0a;border-top:1px solid rgba(255,255,255,.07)">
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start" class="reveal">
+      <div>
+        <p class="section-label">Get Involved</p>
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,5.5vw,80px);line-height:.95;color:#fff;margin-bottom:24px">Event<br><span style="color:#e8000a">Registration</span></h2>
+        <p style="font-size:15px;line-height:1.85;color:#7a7269;border-left:2px solid #e8000a;padding-left:24px;margin-bottom:32px">All Core Power events are open to enrolled students. Belt grading ceremonies require minimum attendance and technique readiness. Tournaments and seminars are open to the public and external participants where noted. Registration closes 7 days before each event.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:32px">
+          <div style="display:flex;align-items:center;gap:14px;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.15em;color:#a8a09a"><i class="fas fa-phone" style="color:#e8000a;width:16px"></i> +91 98765 43210</div>
+          <div style="display:flex;align-items:center;gap:14px;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.15em;color:#a8a09a"><i class="fas fa-envelope" style="color:#e8000a;width:16px"></i> corepowerkungfu@gmail.com</div>
+          <div style="display:flex;align-items:center;gap:14px;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.15em;color:#a8a09a"><i class="fas fa-map-marker-alt" style="color:#e8000a;width:16px"></i> Visit any branch during training hours</div>
+        </div>
+        <a href="form.html" style="display:inline-block;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:#e8000a;padding:14px 32px;text-decoration:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))">Register Now</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px" class="reveal reveal-delay-1">
+        <div style="background:#141414;border:1px solid rgba(255,255,255,.07);border-left:3px solid #e8000a;padding:24px 28px">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#fff;margin-bottom:8px">Belt Grading Ceremonies</div>
+          <div style="font-size:13px;line-height:1.7;color:#7a7269">For enrolled students meeting minimum requirements. Register through your instructor. Full uniform required. Families welcome to attend as observers.</div>
+        </div>
+        <div style="background:#141414;border:1px solid rgba(255,255,255,.07);border-left:3px solid #e8000a;padding:24px 28px">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#fff;margin-bottom:8px">Workshops &amp; Seminars</div>
+          <div style="font-size:13px;line-height:1.7;color:#7a7269">Open to enrolled students and general public where noted. Seats are limited — register early via phone, email, or in-person at any branch. Fee may apply for external participants.</div>
+        </div>
+        <div style="background:#141414;border:1px solid rgba(255,255,255,.07);border-left:3px solid #e8000a;padding:24px 28px">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#fff;margin-bottom:8px">Inter-Academy Championships</div>
+          <div style="font-size:13px;line-height:1.7;color:#7a7269">Open to all affiliated academies across Tamil Nadu and Karnataka. Compete across forms, sparring, and weapons categories. Registration closes 14 days before event.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-line"></div>
+  <div class="footer-container">
+    <div>
+      <h3>ABOUT US</h3>
+      <p>Core Power Kung Fu Academy focuses on building discipline, confidence, and strength through traditional and modern martial arts training. With 20+ years of experience, we train students in Kung Fu, self-defense, and fitness for real-life skills.</p>
+    </div>
+    <div>
+      <h3>QUICK LINKS</h3>
+      <a href="#">Training Programs</a>
+      <a href="#">Self Defense Classes</a>
+      <a href="#">Events &amp; Tournaments</a>
+      <a href="#">FAQs</a>
+    </div>
+    <div>
+      <h3>CORE POWER KUNG FU</h3>
+      <p>Chennai | Bangalore | Mamallapuram</p>
+      <p>📞 +91 98765 43210</p>
+      <p>📧 corepowerkungfu@gmail.com</p>
+    </div>
+    <div>
+      <h3>CONNECT WITH US</h3>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/corepowerkungfu"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com/CorepowerKungfu?s=20"><i class="fab fa-x"></i></a>
+        <a href="https://www.instagram.com/core_power_kung_fu_academy/?hl=en"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@CorepowerKungfuAcademy"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    © 2026 Core Power Kung Fu Academy | All Rights Reserved<br>
+    <a href="contact-us.html">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button class="top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script>
+// ── CACHE DOM ──
+const $ = id => document.getElementById(id);
+const navbar = $('navbar'), navLinks = $('nav-links'), toggle = $('menu-toggle');
+const heroBlock = $('hero-block'), detailSection = $('detail-section');
+const lightbox = $('lightbox'), lbImg = $('lbImg'), lbCounter = $('lbCounter'), lbDl = $('lbDownload');
+const detailSlider = $('detail-slider'), galleryGrid = $('galleryGrid');
+
+// ── STATE ──
+let currentSlide = 0, sliderTimer, lbIndex = 0;
+const sliderImages = Array.from(detailSlider.querySelectorAll('img'));
+const galleryImages = Array.from(galleryGrid.querySelectorAll('img'));
+
+// ── SEARCH ──
+function handleSearch() {
+  const q = $('searchInput').value.toLowerCase().trim();
+  const recentCards = document.querySelectorAll('#recentContainer .featured-card');
+  const allCards = document.querySelectorAll('#allContainer .grid-card');
+  
+  let recentVisible = 0, allVisible = 0;
+  
+  recentCards.forEach(card => {
+    const title = card.querySelector('.featured-card-title, .grid-card-title').textContent.toLowerCase();
+    const year = card.querySelector('.event-year-tag, .grid-card-year').textContent.toLowerCase();
+    const match = title.includes(q) || year.includes(q);
+    card.style.display = match ? '' : 'none';
+    if (match) recentVisible++;
+  });
+  
+  allCards.forEach(card => {
+    const title = card.querySelector('.grid-card-title').textContent.toLowerCase();
+    const year = card.querySelector('.grid-card-year').textContent.toLowerCase();
+    const match = title.includes(q) || year.includes(q);
+    card.style.display = match ? '' : 'none';
+    if (match) allVisible++;
+  });
+  
+  $('recent-no-results').style.display = recentVisible === 0 ? 'block' : 'none';
+  $('all-no-results').style.display = allVisible === 0 ? 'block' : 'none';
+}
+
+// ── FILTER ──
+function setFilter(f) {
+  const isRecent = f === 'recent';
+  $('btn-recent').classList.toggle('active', isRecent);
+  $('btn-all').classList.toggle('active', !isRecent);
+  $('events-section').style.display = isRecent ? '' : 'none';
+  $('all-section').style.display = isRecent ? 'none' : '';
+}
+
+// ── DETAIL PAGE ──
+function openDetail(eventId) {
+  heroBlock.style.display = 'none';
+  detailSection.style.display = 'block';
+  
+  // Update event info based on eventId
+  const eventCard = document.querySelector(`[data-event-id="${eventId}"]`);
+  const title = eventCard.querySelector('.featured-card-title, .grid-card-title').textContent;
+  const year = eventCard.querySelector('.event-year-tag, .grid-card-year').textContent.split('·')[0].trim();
+  
+  $('detail-title').textContent = title;
+  $('detail-year-label').textContent = year + ' · Belt Grading';
+  
+  // Start slider
+  currentSlide = 0;
+  goToSlide(0);
+  clearInterval(sliderTimer);
+  sliderTimer = setInterval(() => goToSlide((currentSlide + 1) % sliderImages.length), 2400);
+  
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeDetail() {
+  detailSection.style.display = 'none';
+  heroBlock.style.display = '';
+  clearInterval(sliderTimer);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  observeAll();
+}
+
+function goToSlide(idx) {
+  currentSlide = idx;
+  sliderImages.forEach((img, i) => img.classList.toggle('active', i === idx));
+  document.querySelectorAll('.slider-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+
+// ── LIGHTBOX ──
+function openLightbox(idx) {
+  lbIndex = idx;
+  lbImg.src = galleryImages[idx].src;
+  lbCounter.textContent = `${idx + 1} / ${galleryImages.length}`;
+  lbDl.dataset.src = galleryImages[idx].src;
+  lbDl.dataset.name = `corepower-event-photo-${idx + 1}.jpg`;
+  lightbox.classList.add('open');
+}
+
+function closeLightbox() { 
+  lightbox.classList.remove('open'); 
+}
+
+function lbNav(dir) { 
+  openLightbox((lbIndex + dir + galleryImages.length) % galleryImages.length); 
+}
+
+document.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'ArrowRight') lbNav(1);
+  else if (e.key === 'ArrowLeft') lbNav(-1);
+  else if (e.key === 'Escape') closeLightbox();
+});
+
+lbDl.onclick = () => fetch(lbDl.dataset.src).then(r => r.blob()).then(b => {
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: lbDl.dataset.name });
+  a.click(); URL.revokeObjectURL(a.href);
+});
+
+// ── NAVBAR ──
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', scrollY > 40));
+toggle.onclick = () => { 
+  navLinks.classList.toggle('active'); 
+  toggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰'; 
+};
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { 
+  navLinks.classList.remove('active'); 
+  toggle.textContent = '☰'; 
+}));
+
+// ── SCROLL REVEAL ──
+function observeAll() {
+  const io = new IntersectionObserver(entries => entries.forEach(e => { 
+    if (e.isIntersecting) { 
+      e.target.classList.add('visible'); 
+      io.unobserve(e.target); 
+    } 
+  }), { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+
+// ── INIT ──
+setFilter('recent');
+observeAll();
+
+// ── SCROLL TO TOP ──
+const topBtn = $('topBtn');
+topBtn.style.display = 'none';
+window.addEventListener('scroll', () => {
+  topBtn.style.display = scrollY > 200 ? 'flex' : 'none';
+});
+</script>
+</body>
+</html>

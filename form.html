@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Core Power Kung Fu Academy – Admission Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#D32F2F;--red-dim:rgba(211,47,47,0.11);--red-bdr:rgba(211,47,47,0.4);
+  --bg:#0c0c0e;--card:#141418;--card2:#1a1a20;
+  --bdr:rgba(255,255,255,0.07);--text:#f0f0f0;--muted:#888;--sub:#bbb;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;padding:36px 16px 60px;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(211,47,47,0.1) 0%,transparent 70%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:840px;margin:0 auto}
+.hdr{text-align:center;margin-bottom:40px;animation:fadeDown .5s ease both}
+.hdr-badge{display:inline-flex;align-items:center;gap:6px;background:var(--red-dim);border:1px solid var(--red-bdr);color:var(--red);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:16px}
+.hdr h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,8vw,70px);letter-spacing:.05em;line-height:1}
+.hdr h1 em{color:var(--red);font-style:normal}
+.hdr p{color:var(--muted);font-size:14px;margin-top:8px;font-weight:300}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:28px 30px;margin-bottom:18px;animation:fadeUp .5s ease both}
+@media(max-width:600px){.card{padding:20px 16px}}
+.sec{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.sec span{font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:.2em;color:var(--red);white-space:nowrap}
+.sec::before,.sec::after{content:'';flex:1;height:1px;background:var(--bdr)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px}
+@media(max-width:640px){.g2{grid-template-columns:1fr 1fr}.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--sub)}
+.req{color:var(--red);margin-left:2px}
+input:not([type=radio]):not([type=checkbox]):not([type=file]),select,textarea{
+  background:var(--card2);border:1px solid var(--bdr);border-radius:10px;
+  color:var(--text);font-family:'Outfit',sans-serif;font-size:14px;
+  padding:10px 13px;width:100%;outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+  -webkit-appearance:none;appearance:none
+}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input:focus,select:focus,textarea:focus{border-color:var(--red-bdr);box-shadow:0 0 0 3px var(--red-dim);background:#1e1e26}
+input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.5);cursor:pointer}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;cursor:pointer}
+select option{background:var(--card2)}
+textarea{resize:vertical;min-height:76px;line-height:1.5}
+.ro{background:rgba(255,255,255,0.03)!important;color:var(--sub)!important;cursor:default!important}
+.bmi-badge{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:500;display:none;align-items:center;gap:8px}
+.bmi-badge.show{display:flex}
+.bmi-badge.n{background:rgba(46,213,115,.1);border:1px solid rgba(46,213,115,.3);color:#2ed573}
+.bmi-badge.u{background:rgba(255,188,77,.1);border:1px solid rgba(255,188,77,.3);color:#ffbc4d}
+.bmi-badge.o{background:rgba(255,127,80,.1);border:1px solid rgba(255,127,80,.3);color:#ff7f50}
+.bmi-badge.ob{background:var(--red-dim);border:1px solid var(--red-bdr);color:#ff5252}
+.rg,.cg{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.rg label,.cg label{
+  display:flex;align-items:center;gap:7px;font-size:13px;font-weight:400;
+  letter-spacing:0;text-transform:none;color:#ccc;cursor:pointer;
+  padding:8px 14px;border:1px solid var(--bdr);border-radius:8px;
+  background:var(--card2);transition:border-color .2s,background .2s;user-select:none
+}
+.rg label:hover,.cg label:hover{border-color:var(--red-bdr);background:#1e1e26}
+.rg input,.cg input{-webkit-appearance:auto;appearance:auto;width:15px;height:15px;min-width:15px;padding:0;margin:0;border:none;background:none;box-shadow:none;accent-color:var(--red);cursor:pointer;flex-shrink:0}
+.rg label:has(input:checked),.cg label:has(input:checked){border-color:var(--red-bdr);background:var(--red-dim);color:#fff}
+.sbtn{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border:2px solid var(--bdr);color:#ccc;font-size:13px;font-weight:500;font-family:'Outfit',sans-serif;padding:8px 16px;border-radius:8px;cursor:pointer;margin-top:8px;transition:all .2s;user-select:none}
+.sbtn .stk{width:16px;height:16px;border:2px solid rgba(255,255,255,.2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;transition:all .2s;flex-shrink:0}
+.sbtn.on{background:var(--red-dim);border-color:var(--red-bdr);color:#fff}
+.sbtn.on .stk{background:var(--red);border-color:var(--red);color:#fff}
+.det{margin-top:8px;display:none}
+.det.open{display:block}
+
+/* PHOTO SECTION */
+.photo-section{display:flex;gap:24px;align-items:stretch;flex-wrap:wrap}
+.photo-preview-col{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0}
+.photo-frame{width:112px;height:138px;border-radius:12px;background:var(--card2);border:2px dashed rgba(255,255,255,0.12);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:border-color .3s,box-shadow .3s;cursor:pointer}
+.photo-frame.filled{border-style:solid;border-color:var(--red);box-shadow:0 0 0 3px var(--red-dim),0 8px 24px rgba(0,0,0,0.4)}
+.photo-frame:hover{border-color:rgba(255,255,255,0.25)}
+.photo-frame.filled:hover{border-color:var(--red)}
+.photo-placeholder-content{display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.photo-placeholder-content svg{opacity:.2}
+.photo-placeholder-content span{font-size:10px;color:var(--muted);text-align:center;line-height:1.4}
+#pImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;border-radius:10px}
+.photo-size-label{font-size:10px;color:var(--muted);text-align:center;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid var(--bdr);border-radius:6px;padding:5px 10px;width:100%}
+.photo-remove-btn{display:none;width:100%;background:rgba(211,47,47,0.1);border:1px solid rgba(211,47,47,0.3);color:#ff6b6b;font-size:12px;font-weight:600;padding:7px;border-radius:8px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;text-align:center}
+.photo-remove-btn:hover{background:rgba(211,47,47,0.22);border-color:var(--red);color:#fff}
+.photo-actions-col{flex:1;display:flex;flex-direction:column;gap:12px;min-width:200px;justify-content:center}
+.photo-action-btn{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:14px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-size:14px;font-weight:500;color:#f0f0f0;text-align:left;width:100%;position:relative;overflow:hidden;transition:all .25s cubic-bezier(0.34,1.56,0.64,1)}
+.photo-action-btn::after{content:'›';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;opacity:.25;font-weight:300;transition:opacity .2s,right .2s}
+.photo-action-btn:hover::after{opacity:.6;right:14px}
+.photo-action-btn:hover{transform:translateY(-2px)}
+.photo-action-btn:active{transform:scale(0.98)}
+.btn-camera{background:linear-gradient(135deg,#1e0808 0%,#2d0f0f 40%,#3a1212 100%);border:1px solid rgba(211,47,47,0.45);box-shadow:0 4px 20px rgba(211,47,47,0.15),0 2px 8px rgba(0,0,0,0.4)}
+.btn-camera:hover{border-color:rgba(211,47,47,0.75);box-shadow:0 8px 28px rgba(211,47,47,0.28),0 4px 12px rgba(0,0,0,0.5)}
+.btn-gallery{background:var(--card2);border:1px solid var(--bdr);box-shadow:0 2px 8px rgba(0,0,0,0.25)}
+.btn-gallery:hover{border-color:rgba(255,255,255,0.18);box-shadow:0 4px 16px rgba(0,0,0,0.35)}
+.btn-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.btn-icon-red{background:var(--red);box-shadow:0 3px 12px rgba(211,47,47,0.5)}
+.btn-icon-grey{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.08)}
+.btn-text-title{font-size:14px;font-weight:600;display:block;margin-bottom:2px}
+.btn-text-sub{font-size:11px;opacity:.45;display:block;line-height:1.3}
+.photo-status{display:none;margin-top:2px;padding:8px 12px;background:rgba(46,213,115,0.08);border:1px solid rgba(46,213,115,0.25);border-radius:8px;font-size:12px;color:#2ed573;align-items:center;gap:7px}
+.photo-status.show{display:flex}
+
+/* WEBCAM MODAL */
+.cam-overlay{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.92);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:20px;animation:overlayIn .2s ease}
+.cam-overlay.open{display:flex}
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
+.cam-modal{background:linear-gradient(145deg,#161618,#1e1e24);border:1px solid rgba(255,255,255,0.08);border-radius:24px;overflow:hidden;max-width:520px;width:100%;box-shadow:0 32px 80px rgba(0,0,0,0.8),0 0 0 1px rgba(255,255,255,0.04);animation:modalIn .3s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(0.92) translateY(12px)}to{opacity:1;transform:none}}
+.cam-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.cam-header-left{display:flex;align-items:center;gap:12px}
+.cam-header-dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 8px rgba(211,47,47,0.8);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;box-shadow:0 0 8px rgba(211,47,47,0.8)}50%{opacity:.6;box-shadow:0 0 16px rgba(211,47,47,0.6)}}
+.cam-header-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.12em;color:#fff}
+.cam-header-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.cam-close{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);color:var(--muted);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;line-height:1}
+.cam-close:hover{background:rgba(211,47,47,0.15);border-color:rgba(211,47,47,0.3);color:#ff6b6b}
+.cam-viewfinder{position:relative;background:#000;overflow:hidden;aspect-ratio:4/3}
+#camVideo{width:100%;height:100%;object-fit:cover;display:block}
+.cam-corner{position:absolute;width:28px;height:28px;border-color:var(--red);border-style:solid;border-width:0;opacity:0.9}
+.cam-corner.tl{top:12px;left:12px;border-top-width:2.5px;border-left-width:2.5px;border-radius:3px 0 0 0}
+.cam-corner.tr{top:12px;right:12px;border-top-width:2.5px;border-right-width:2.5px;border-radius:0 3px 0 0}
+.cam-corner.bl{bottom:12px;left:12px;border-bottom-width:2.5px;border-left-width:2.5px;border-radius:0 0 0 3px}
+.cam-corner.br{bottom:12px;right:12px;border-bottom-width:2.5px;border-right-width:2.5px;border-radius:0 0 3px 0}
+.cam-crosshair{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0.15}
+.cam-crosshair::before,.cam-crosshair::after{content:'';position:absolute;background:var(--red)}
+.cam-crosshair::before{width:1px;height:30px}
+.cam-crosshair::after{width:30px;height:1px}
+.cam-overlay-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.65);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:5px 14px;font-size:11px;color:rgba(255,255,255,0.6);white-space:nowrap;backdrop-filter:blur(4px)}
+.cam-error{display:none;padding:36px 24px;text-align:center;background:#000;flex-direction:column;align-items:center;gap:14px}
+.cam-error.show{display:flex}
+.cam-error-icon{width:52px;height:52px;border-radius:50%;background:var(--red-dim);border:2px solid var(--red-bdr);display:flex;align-items:center;justify-content:center}
+.cam-error-msg{font-size:13px;color:var(--muted);line-height:1.6}
+.cam-error-msg strong{color:var(--text);font-size:14px;display:block;margin-bottom:5px}
+.cam-footer{padding:20px 22px;display:flex;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,0.2);border-top:1px solid rgba(255,255,255,0.05)}
+.cam-switch-btn{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);color:#ccc;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.cam-switch-btn:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.2);color:#fff;transform:rotate(180deg)}
+.cam-capture-btn{width:70px;height:70px;border-radius:50%;background:transparent;border:3px solid rgba(211,47,47,0.5);cursor:pointer;position:relative;flex-shrink:0;transition:border-color .2s,transform .15s;display:flex;align-items:center;justify-content:center}
+.cam-capture-btn:hover{border-color:var(--red);transform:scale(1.06)}
+.cam-capture-btn:active{transform:scale(0.94)}
+.cam-capture-inner{width:54px;height:54px;border-radius:50%;background:var(--red);box-shadow:0 4px 16px rgba(211,47,47,0.6);transition:background .2s}
+.cam-capture-btn:hover .cam-capture-inner{background:#b71c1c}
+.cam-foot-placeholder{width:46px;height:46px;flex-shrink:0}
+canvas#camCanvas{display:none}
+
+/* DECLARATION */
+.decl-txt{font-size:12.5px;line-height:1.85;color:#999;background:rgba(255,255,255,.025);border:1px solid var(--bdr);border-radius:10px;padding:16px 18px;margin-bottom:14px;text-align:justify}
+.dagr{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:2px solid var(--bdr);border-radius:10px;background:var(--card2);cursor:pointer;transition:all .2s;user-select:none}
+.dagr:hover{border-color:var(--red-bdr)}
+.dagr.on{border-color:var(--red-bdr);background:var(--red-dim)}
+.dck{width:22px;height:22px;min-width:22px;border:2px solid rgba(255,255,255,.2);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;transition:all .2s;margin-top:1px}
+.dagr.on .dck{background:var(--red);border-color:var(--red);color:#fff}
+.dtxt{font-size:13px;color:#bbb;line-height:1.5}
+.dagr.on .dtxt{color:#fff}
+
+/* SUBMIT */
+.sub-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--red);color:#fff;border:none;border-radius:12px;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.12em;padding:16px;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 24px rgba(211,47,47,.3);position:relative;overflow:hidden;margin-bottom:20px}
+.sub-btn:before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent 60%);pointer-events:none}
+.sub-btn:hover:not(:disabled){background:#b71c1c;transform:translateY(-1px);box-shadow:0 6px 30px rgba(211,47,47,.4)}
+.sub-btn:active{transform:none}
+.sub-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.toast{position:fixed;bottom:24px;right:24px;background:#1e1e26;border:1px solid var(--bdr);border-left:3px solid var(--red);border-radius:10px;padding:13px 18px;font-size:13px;color:var(--text);box-shadow:0 8px 32px rgba(0,0,0,.5);transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);z-index:9998;max-width:300px;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+
+/* Progress bar for upload */
+.upload-progress{display:none;margin-top:8px;height:4px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden}
+.upload-progress.show{display:block}
+.upload-progress-bar{height:100%;background:var(--red);border-radius:2px;width:0%;transition:width .3s ease}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <div class="hdr-badge">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Enrollment
+  </div>
+  <h1>Admission <em>Form</em></h1>
+  <p>Core Power Kung Fu Academy — Fill all required fields and submit</p>
+</div>
+
+<form id="mForm" novalidate>
+
+<!-- 1. PERSONAL -->
+<div class="card">
+  <div class="sec"><span>Personal Information</span></div>
+  <div class="g2">
+    <div class="field"><label>Full Name <span class="req">*</span></label>
+      <input id="fn" placeholder="e.g. P. MITHUN JAI"></div>
+    <div class="field"><label>Occupation</label>
+      <input id="fo" placeholder="e.g. Student, Engineer"></div>
+    <div class="field"><label>Father's / Guardian Name</label>
+      <input id="ff" placeholder="Father's full name"></div>
+    <div class="field"><label>Mother's Name</label>
+      <input id="fm" placeholder="Mother's full name"></div>
+    <div class="field"><label>Date of Birth</label>
+      <input type="date" id="fd" onchange="calcAge()"></div>
+    <div class="field"><label>Age (auto-filled)</label>
+      <input id="fa" class="ro" readonly placeholder="Auto from DOB"></div>
+  </div>
+  <div class="field" style="margin-top:16px"><label>Gender</label>
+    <div class="rg">
+      <label><input type="radio" name="gender" value="Male"> Male</label>
+      <label><input type="radio" name="gender" value="Female"> Female</label>
+      <label><input type="radio" name="gender" value="Other"> Other</label>
+    </div>
+  </div>
+</div>
+
+<!-- 2. CONTACT & ADDRESS -->
+<div class="card">
+  <div class="sec"><span>Contact &amp; Address</span></div>
+  <div class="g2">
+    <div class="field"><label>Mobile No 1 <span class="req">*</span></label>
+      <input id="fp1" type="tel" placeholder="+91 XXXXX XXXXX"></div>
+    <div class="field"><label>Mobile No 2</label>
+      <input id="fp2" type="tel" placeholder="+91 XXXXX XXXXX"></div>
+    <div class="field"><label>Email ID</label>
+      <input type="email" id="fe" placeholder="email@example.com"></div>
+    <div class="field"><label>PIN Code <span class="req">*</span></label>
+      <input id="fpin" placeholder="e.g. 600004" maxlength="6" pattern="[0-9]{6}" inputmode="numeric"></div>
+  </div>
+  <div class="field" style="margin-top:16px"><label>Present Address <span class="req">*</span></label>
+    <textarea id="fadr" rows="3" placeholder="House No., Street, Area, City"></textarea>
+  </div>
+  <div class="field" style="margin-top:16px"><label>Permanent Address</label>
+    <button type="button" class="sbtn" id="sBtn" onclick="toggleSame()">
+      <span class="stk" id="sTk"></span> Same as Present Address
+    </button>
+    <textarea id="fprm" rows="3" style="margin-top:10px" placeholder="Permanent address (or tick above)"></textarea>
+  </div>
+</div>
+
+<!-- 3. HEALTH + BMI -->
+<div class="card">
+  <div class="sec"><span>Health &amp; Body</span></div>
+  <div class="g4">
+    <div class="field"><label>Blood Group</label>
+      <select id="fbl" onchange="checkBlood()">
+        <option value="">-- Select --</option>
+        <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+        <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+        <option value="Other">Other</option>
+      </select>
+      <div id="bloodOtherDiv" style="display:none;margin-top:8px">
+        <input id="fblOther" placeholder="Enter your blood group">
+      </div>
+    </div>
+    <div class="field"><label>Height (cm)</label>
+      <input id="fh" type="number" min="50" max="250" placeholder="e.g. 165" oninput="calcBMI()"></div>
+    <div class="field"><label>Weight (kg)</label>
+      <input id="fw" type="number" min="1" max="300" step=".1" placeholder="e.g. 60" oninput="calcBMI()"></div>
+    <div class="field"><label>BMI (auto)</label>
+      <input id="fbmi" class="ro" readonly placeholder="Auto from H &amp; W"></div>
+  </div>
+  <div id="bmiB" class="bmi-badge"></div>
+  <div class="field" style="margin-top:18px"><label>Do you have any ailment?</label>
+    <div class="rg">
+      <label><input type="radio" name="ail" value="No" checked onchange="togD('ad',this)"> No</label>
+      <label><input type="radio" name="ail" value="Yes" onchange="togD('ad',this)"> Yes</label>
+    </div>
+    <div class="det" id="ad"><input id="fai" placeholder="Describe your ailment"></div>
+  </div>
+  <div class="field" style="margin-top:16px"><label>Do you have any police record?</label>
+    <div class="rg">
+      <label><input type="radio" name="pol" value="No" checked onchange="togD('pd',this)"> No</label>
+      <label><input type="radio" name="pol" value="Yes" onchange="togD('pd',this)"> Yes</label>
+    </div>
+    <div class="det" id="pd"><input id="fpo" placeholder="Provide details"></div>
+  </div>
+</div>
+
+<!-- 4. IDENTITY -->
+<div class="card">
+  <div class="sec"><span>Identity &amp; Martial Arts</span></div>
+  <div class="g2">
+    <div class="field"><label>Aadhaar Number</label>
+      <input id="faa" placeholder="XXXX XXXX XXXX" maxlength="14"></div>
+    <div class="field"><label>Martial Art Background?</label>
+      <div class="rg">
+        <label><input type="radio" name="mart" value="No" checked onchange="togD('md',this)"> No</label>
+        <label><input type="radio" name="mart" value="Yes" onchange="togD('md',this)"> Yes</label>
+      </div>
+      <div class="det" id="md"><input id="fma" placeholder="Style / Dojo (e.g. Karate)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. COURSE -->
+<div class="card">
+  <div class="sec"><span>Course / Training Details</span></div>
+  <div class="field"><label>Select Course(s)</label>
+    <div class="cg">
+      <label><input type="checkbox" id="c1"> Regular Kung Fu Training</label>
+      <label><input type="checkbox" id="c2"> Fitness Training</label>
+      <label><input type="checkbox" id="c3"> Self-defence Training</label>
+      <label><input type="checkbox" id="c4"> One to One Training</label>
+    </div>
+  </div>
+</div>
+
+<!-- 6. PHOTO -->
+<div class="card">
+  <div class="sec"><span>Passport Photo</span></div>
+  <div class="photo-section">
+    <div class="photo-preview-col">
+      <div class="photo-frame" id="pFr" onclick="document.getElementById('pFile').click()">
+        <div class="photo-placeholder-content" id="pPlaceholder">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Tap to<br>Upload</span>
+        </div>
+        <img id="pImg" alt="">
+      </div>
+      <div class="photo-size-label">Passport Size<br>Any size accepted</div>
+      <button type="button" class="photo-remove-btn" id="pRm" onclick="rmPhoto()">✕ Remove Photo</button>
+    </div>
+    <div class="photo-actions-col">
+      <button type="button" class="photo-action-btn btn-camera" id="camBtn" onclick="handleCameraBtn()">
+        <div class="btn-icon btn-icon-red">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="btn-text-title">Open Camera</span>
+          <span class="btn-text-sub" id="camSubText">Live capture — works on all devices</span>
+        </div>
+      </button>
+      <button type="button" class="photo-action-btn btn-gallery" onclick="document.getElementById('pFile').click()">
+        <div class="btn-icon btn-icon-grey">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+        <div>
+          <span class="btn-text-title">Upload from Gallery</span>
+          <span class="btn-text-sub">JPG / PNG — no size limit</span>
+        </div>
+      </button>
+      <div class="photo-status" id="photoStatus">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span id="photoStatusText">Photo added successfully</span>
+      </div>
+      <input type="file" id="pFile" accept="image/*" style="display:none" onchange="handleFileInput(this)">
+      <input type="file" id="camFile" accept="image/*" capture="environment" style="display:none" onchange="handleFileInput(this)">
+    </div>
+  </div>
+</div>
+
+<!-- 7. DECLARATION -->
+<div class="card">
+  <div class="sec"><span>Declaration</span></div>
+  <div class="decl-txt">I do hereby agree to abide by the rules and regulations of the Core Power Kung Fu Academy. I shall be loyal and will not go against the "Core Power Kung Fu Academy. On any ground I will not hold the Core Power Kung Fu Academy responsible for any injuries or any inconvenience which may occur to me during the course of my training and grading examination. I will actively participate in trainings, functions, tournaments etc organized from time to time. I will not hold the Core Power Kung Fu Academy and I will not claim responsibility or compensation in any format any time from the Core Power Kung Fu Academy/instructions/organizer in any manner. The facts stated above are true to the best of my knowledge and belief.</div>
+  <div class="dagr" id="dagr" onclick="toggleDecl()">
+    <div class="dck" id="dck"></div>
+    <div class="dtxt">I have read and agree to the above declaration. <strong>(Required to submit)</strong></div>
+  </div>
+</div>
+
+<!-- 8. DATE & PLACE -->
+<div class="card">
+  <div class="sec"><span>Date &amp; Place</span></div>
+  <div class="g2">
+    <div class="field"><label>Date</label><input type="date" id="fdt"></div>
+    <div class="field"><label>Place</label><input id="fpl" placeholder="e.g. Chennai"></div>
+  </div>
+</div>
+
+<button type="submit" class="sub-btn" id="subBtn" disabled>
+  <span id="subLbl">Submit Application</span>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+</button>
+
+</form>
+
+<!-- WEBCAM MODAL -->
+<div class="cam-overlay" id="camOverlay" onclick="overlayClickClose(event)">
+  <div class="cam-modal">
+    <div class="cam-header">
+      <div class="cam-header-left">
+        <div class="cam-header-dot"></div>
+        <div>
+          <div class="cam-header-title">📷 Live Camera</div>
+          <div class="cam-header-sub">Position your face in the frame and capture</div>
+        </div>
+      </div>
+      <button class="cam-close" onclick="closeCameraModal()" title="Close">✕</button>
+    </div>
+    <div class="cam-viewfinder">
+      <video id="camVideo" autoplay playsinline muted></video>
+      <div class="cam-corner tl"></div><div class="cam-corner tr"></div>
+      <div class="cam-corner bl"></div><div class="cam-corner br"></div>
+      <div class="cam-crosshair"></div>
+      <div class="cam-overlay-hint">Look straight at the camera</div>
+      <div class="cam-error" id="camErr">
+        <div class="cam-error-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D32F2F" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="cam-error-msg" id="camErrMsg">
+          <strong>Camera Unavailable</strong>
+          Please use "Upload from Gallery" instead.
+        </div>
+      </div>
+    </div>
+    <div class="cam-footer">
+      <button class="cam-switch-btn" id="camSwitchBtn" onclick="switchCamera()" title="Switch camera" style="display:none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+      </button>
+      <button class="cam-capture-btn" id="camCaptureBtn" onclick="snapPhoto()" title="Capture photo">
+        <div class="cam-capture-inner"></div>
+      </button>
+      <div class="cam-foot-placeholder"></div>
+    </div>
+  </div>
+</div>
+<canvas id="camCanvas" style="display:none"></canvas>
+
+<iframe name="sf" id="sf" style="display:none"></iframe>
+<form id="hf" method="POST" target="sf" style="display:none" enctype="application/x-www-form-urlencoded">
+  <input type="hidden" name="payload" id="hp">
+</form>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// Replace with your deployed Apps Script URL
+// ══════════════════════════════════════════════════════════
+var SU = "https://script.google.com/macros/s/AKfycbz-2m3l6e71wl6kxm44FmGGqWK291uJZjP59imPoEjThNc8apwVC-BG8ldDoyQ0ep1wng/exec";
+
+var decl=false, same=false;
+var photoData=''; // base64 compressed photo
+
+function G(id){return document.getElementById(id)}
+function V(id){return G(id)?G(id).value.trim():''}
+function RV(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
+
+function toast(m,ms){var t=G('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},ms||3500)}
+
+// Uppercase name
+G('fn').addEventListener('input',function(){var p=this.selectionStart;this.value=this.value.toUpperCase();this.setSelectionRange(p,p)});
+
+// Only allow digits in PIN
+G('fpin').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').substring(0,6)});
+
+// Age from DOB
+function calcAge(){
+  var d=V('fd');if(!d){G('fa').value='';return}
+  var t=new Date(),b=new Date(d),a=t.getFullYear()-b.getFullYear();
+  var m=t.getMonth()-b.getMonth();
+  if(m<0||(m===0&&t.getDate()<b.getDate()))a--;
+  G('fa').value=a>=0?a:''
+}
+
+// BMI
+function calcBMI(){
+  var h=parseFloat(V('fh')),w=parseFloat(V('fw'));
+  var bi=G('fbmi'),br=G('bmiB');
+  if(!h||!w||h<50||w<1){bi.value='';br.className='bmi-badge';return}
+  var b=(w/((h/100)*(h/100))).toFixed(1);
+  var cat,cls;
+  if(b<18.5){cat='Underweight';cls='u'}
+  else if(b<25){cat='Normal Weight';cls='n'}
+  else if(b<30){cat='Overweight';cls='o'}
+  else{cat='Obese';cls='ob'}
+  bi.value=b;
+  br.className='bmi-badge show '+cls;
+  br.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> BMI: <strong>'+b+'</strong> — '+cat
+}
+
+function checkBlood(){
+  var v=G('fbl').value;
+  G('bloodOtherDiv').style.display=v==='Other'?'block':'none';
+  if(v!=='Other')G('fblOther').value='';
+}
+
+// Same address toggle
+function toggleSame(){
+  var b=G('sBtn'),t=G('sTk');
+  if(!same){
+    var a=V('fadr');if(!a){toast('⚠ Fill Present Address first');return}
+    G('fprm').value=a;same=true;b.classList.add('on');t.textContent='✓';
+    G('fprm').setAttribute('readonly','');G('fprm').style.opacity='.6';
+    G('fadr').addEventListener('input',syncA);
+  }else{
+    same=false;b.classList.remove('on');t.textContent='';
+    G('fprm').removeAttribute('readonly');G('fprm').style.opacity='1';
+    G('fadr').removeEventListener('input',syncA);
+  }
+}
+function syncA(){if(same)G('fprm').value=G('fadr').value}
+
+function togD(id,r){
+  var b=G(id);
+  if(r.value==='Yes')b.classList.add('open');
+  else{b.classList.remove('open');var i=b.querySelector('input');if(i)i.value=''}
+}
+
+function toggleDecl(){
+  decl=!decl;
+  G('dagr').classList.toggle('on',decl);
+  G('dck').textContent=decl?'✓':'';
+  G('subBtn').disabled=!decl;
+}
+
+// Device detection
+function isMobileDevice(){
+  return /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+    || ('ontouchstart' in window && navigator.maxTouchPoints > 1);
+}
+(function(){if(isMobileDevice()){var el=G('camSubText');if(el)el.textContent='Opens device camera directly'}})();
+
+// ══════════════════════════════════════════════════════════
+// PHOTO — compress to ≤ 400px wide, quality 0.7
+// This keeps base64 small enough to POST via form
+// ══════════════════════════════════════════════════════════
+// Compress photo to ≤350px wide, quality 0.65
+// This keeps base64 under ~45KB (Sheets cell limit)
+function compressPhoto(dataUrl, callback){
+  var img=new Image();
+  img.onload=function(){
+    var canvas=document.createElement('canvas');
+    var MAX=350; // keep small so base64 fits in Sheets cell
+    var w=img.width,h=img.height;
+    if(w>h){if(w>MAX){h=Math.round(h*MAX/w);w=MAX;}}
+    else{if(h>MAX){w=Math.round(w*MAX/h);h=MAX;}}
+    canvas.width=w;canvas.height=h;
+    canvas.getContext('2d').drawImage(img,0,0,w,h);
+    var compressed=canvas.toDataURL('image/jpeg',0.65);
+    callback(compressed);
+  };
+  img.onerror=function(){callback(dataUrl)};
+  img.src=dataUrl;
+}
+
+function setPhoto(src){
+  compressPhoto(src,function(compressed){
+    photoData=compressed;
+    var i=G('pImg'),f=G('pFr'),r=G('pRm'),p=G('pPlaceholder');
+    i.src=compressed;i.style.display='block';
+    f.classList.add('filled');
+    r.style.display='block';
+    if(p)p.style.display='none';
+    var s=G('photoStatus'),st=G('photoStatusText');
+    if(s&&st){
+      var kb=Math.round(compressed.length*0.75/1024);
+      st.textContent='Photo ready ✓ ('+kb+' KB)';
+      s.classList.add('show');
+    }
+  });
+}
+
+function rmPhoto(){
+  photoData='';
+  var i=G('pImg'),f=G('pFr'),r=G('pRm'),p=G('pPlaceholder');
+  i.src='';i.style.display='none';
+  f.classList.remove('filled');
+  r.style.display='none';
+  if(p)p.style.display='';
+  var s=G('photoStatus');if(s)s.classList.remove('show');
+  G('pFile').value='';G('camFile').value='';
+  stopStream();
+}
+
+function handleFileInput(inp){
+  if(!inp.files||!inp.files[0])return;
+  var reader=new FileReader();
+  reader.onload=function(e){setPhoto(e.target.result)};
+  reader.readAsDataURL(inp.files[0]);
+}
+
+// Camera button
+function handleCameraBtn(){
+  if(isMobileDevice()){G('camFile').click()}
+  else{openCameraModal()}
+}
+
+// Webcam modal
+var camStream=null,camFacing='user',hasMultiCam=false;
+function openCameraModal(){
+  G('camOverlay').classList.add('open');
+  G('camErr').classList.remove('show');
+  G('camVideo').style.display='block';
+  startCamera(camFacing);
+}
+function closeCameraModal(){stopStream();G('camOverlay').classList.remove('open')}
+function overlayClickClose(e){if(e.target===G('camOverlay'))closeCameraModal()}
+function stopStream(){
+  if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
+  var v=G('camVideo');if(v)v.srcObject=null;
+}
+function startCamera(facingMode){
+  stopStream();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){showCamError('Browser does not support camera.');return}
+  var constraints={video:{facingMode:facingMode,width:{ideal:1280},height:{ideal:960}},audio:false};
+  navigator.mediaDevices.getUserMedia(constraints)
+    .then(function(stream){
+      camStream=stream;
+      var v=G('camVideo');v.srcObject=stream;v.style.display='block';
+      G('camErr').classList.remove('show');G('camCaptureBtn').style.display='';
+      navigator.mediaDevices.enumerateDevices().then(function(devs){
+        var cams=devs.filter(function(d){return d.kind==='videoinput'});
+        hasMultiCam=cams.length>1;
+        G('camSwitchBtn').style.display=hasMultiCam?'flex':'none';
+      }).catch(function(){G('camSwitchBtn').style.display='none'});
+    })
+    .catch(function(err){
+      var m='Camera unavailable. Please use Upload from Gallery.';
+      if(err.name==='NotAllowedError'||err.name==='PermissionDeniedError')
+        m='Camera permission denied. Allow in browser settings or use Upload from Gallery.';
+      else if(err.name==='NotFoundError')
+        m='No camera found. Use Upload from Gallery.';
+      else if(err.name==='NotReadableError')
+        m='Camera in use by another app.';
+      else if(err.name==='OverconstrainedError'){
+        navigator.mediaDevices.getUserMedia({video:true,audio:false})
+          .then(function(stream){camStream=stream;G('camVideo').srcObject=stream;G('camErr').classList.remove('show')})
+          .catch(function(){showCamError(m)});
+        return;
+      }
+      showCamError(m);
+    });
+}
+function showCamError(html){
+  G('camVideo').style.display='none';G('camCaptureBtn').style.display='none';G('camSwitchBtn').style.display='none';
+  G('camErrMsg').innerHTML='<strong>Camera Unavailable</strong>'+html;G('camErr').classList.add('show');
+}
+function switchCamera(){camFacing=(camFacing==='user')?'environment':'user';startCamera(camFacing)}
+function snapPhoto(){
+  var v=G('camVideo');
+  if(!camStream||!v.videoWidth){toast('⚠ Camera not ready yet');return}
+  var c=G('camCanvas');c.width=v.videoWidth;c.height=v.videoHeight;
+  c.getContext('2d').drawImage(v,0,0);
+  var dataUrl=c.toDataURL('image/jpeg',0.92);
+  closeCameraModal();setPhoto(dataUrl);toast('✅ Photo captured!',2000);
+}
+
+// ══════════════════════════════════════════════════════════
+// SUBMIT
+// ══════════════════════════════════════════════════════════
+G('mForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!decl){toast('⚠ Please agree to the declaration');return}
+  var name=V('fn').toUpperCase();
+  if(!name){toast('⚠ Full Name is required');return}
+  if(!V('fp1')){toast('⚠ Mobile No 1 is required');return}
+  if(!V('fadr')){toast('⚠ Present Address is required');return}
+  if(!V('fpin')){toast('⚠ PIN Code is required');return}
+
+  var ailYN=RV('ail'),polYN=RV('pol'),martYN=RV('mart');
+  var h=parseFloat(V('fh')||0),w=parseFloat(V('fw')||0);
+  var bmiVal=h>0&&w>0?(w/((h/100)*(h/100))).toFixed(1):'';
+  var bgVal=G('fbl').value==='Other'?V('fblOther'):G('fbl').value;
+  var permAddr=V('fprm');
+  var sameFlag=same?'1':'0';
+
+  var row=[
+    new Date().toLocaleString('en-IN'), // 0  Timestamp
+    name,                                // 1  Name
+    V('fo'),                             // 2  Occupation
+    V('ff'),                             // 3  Father
+    V('fm'),                             // 4  Mother
+    V('fp1'),                            // 5  Phone1
+    V('fp2'),                            // 6  Phone2
+    V('fd'),                             // 7  DOB
+    V('fa'),                             // 8  Age
+    RV('gender'),                        // 9  Gender
+    bgVal,                               // 10 BloodGroup
+    V('fh'),                             // 11 Height
+    V('fw'),                             // 12 Weight
+    bmiVal,                              // 13 BMI
+    V('fadr'),                           // 14 PresentAddress
+    V('fpin'),                           // 15 PINCode  ← stores as string
+    V('faa'),                            // 16 Aadhaar
+    V('fe'),                             // 17 Email
+    martYN,                              // 18 MartialBg
+    martYN==='Yes'?V('fma'):'',         // 19 MartialStyle
+    polYN,                               // 20 PoliceRecord
+    polYN==='Yes'?V('fpo'):'',          // 21 PoliceDetails
+    ailYN,                               // 22 Ailment
+    ailYN==='Yes'?V('fai'):'',          // 23 AilmentDetails
+    G('c1').checked?'1':'0',            // 24 Course_Regular
+    G('c2').checked?'1':'0',            // 25 Course_Fitness
+    G('c3').checked?'1':'0',            // 26 Course_SelfDef
+    G('c4').checked?'1':'0',            // 27 Course_OneToOne
+    '','','','',                         // 28-31 office fields (blank on submit)
+    V('fdt'),                            // 32 AppDate
+    V('fpl'),                            // 33 Place
+    permAddr,                            // 34 PermAddress
+    '',                                  // 35 Ph3
+    '','',                               // 36-37 RegNo, StudentID
+    sameFlag,                            // 38 SameAddress
+    photoData||''                        // 39 PhotoURL (base64 → saved to Drive by script)
+  ];
+
+  var btn=G('subBtn'),lbl=G('subLbl');
+  btn.disabled=true;
+  lbl.textContent=photoData?'Uploading photo…':'Submitting…';
+
+  G('hp').value=JSON.stringify({action:'append',row:row});
+  G('hf').action=SU;
+
+  var done=false;
+  G('sf').onload=function(){if(done)return;done=true;submitOK()};
+  // Longer timeout when photo included (Drive upload takes time)
+  setTimeout(function(){if(!done){done=true;submitOK()}}, photoData?20000:12000);
+
+  G('hf').submit();
+});
+
+function submitOK(){
+  var btn=G('subBtn'),lbl=G('subLbl');
+  lbl.textContent='Submit Application';btn.disabled=true;
+  toast('✅ Application submitted successfully!',5000);
+  G('mForm').reset();
+  G('fa').value='';G('fbmi').value='';G('bmiB').className='bmi-badge';
+  ['ad','pd','md'].forEach(function(id){G(id).classList.remove('open')});
+  decl=false;G('dagr').classList.remove('on');G('dck').textContent='';
+  same=false;G('sBtn').classList.remove('on');G('sTk').textContent='';
+  G('fprm').removeAttribute('readonly');G('fprm').style.opacity='1';
+  G('bloodOtherDiv').style.display='none';
+  photoData='';rmPhoto();
+  setTimeout(function(){G('subBtn').disabled=false},2000);
+}
+</script>
+</body>
+</html>

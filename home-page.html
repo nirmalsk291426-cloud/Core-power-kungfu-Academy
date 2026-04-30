@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Core Power Kung Fu Academy</title>
+<link rel="icon" href="home-page-img/corepowerlogo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#080808}::-webkit-scrollbar-thumb{background:#e8000a;border-radius:0}::-webkit-scrollbar-thumb:hover{background:#9b0005}*{scrollbar-width:thin;scrollbar-color:#e8000a #080808}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+
+body{font-family:'Noto Serif',serif;background:#080808;color:#e8e0d5;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");opacity:.03;pointer-events:none;z-index:9999}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 60px;transition:background .4s,padding .4s;z-index:1000}
+nav.scrolled{background:#000;border-bottom:1px solid rgba(255,255,255,.07);padding:12px 60px}
+.nav-logo{display:flex;align-items:center}
+.logo{height:40px;width:40px}
+.logo-heading{font-weight:normal;font-family:'Bebas Neue',sans-serif;margin-left:10px;font-size:16px;letter-spacing:.05em;color:#fff}
+.logo-name{color:#e8000a;font-size:18px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links li a{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.15em;text-decoration:none;color:#e8e0d5;position:relative;transition:color .25s}
+.nav-links li a:link,.nav-links li a:visited{color:#e8e0d5;text-decoration:none}
+.nav-links li a:hover,.nav-links li a.active-link{color:#e8000a;text-decoration:none}
+.nav-links li a::after{content:'';position:absolute;width:0;height:2px;background:#e8000a;left:0;bottom:-6px;transition:width .4s}
+.nav-links li a:hover::after,.nav-links li a.active-link::after{width:100%}
+.menu-toggle{display:none;font-size:26px;color:#fff;cursor:pointer;background:none;border:none;padding:4px 8px;line-height:1;user-select:none}
+
+/* HERO */
+.main-container{width:100%;background:#000}
+.bg-video{display:block;width:100%;height:auto;object-fit:contain}
+
+/* SHARED */
+.section{padding:120px 80px;position:relative}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.3em;color:#e8000a;text-transform:uppercase;margin-bottom:16px}
+.rule{width:60px;height:3px;background:#e8000a;margin-bottom:28px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}
+
+/* WELCOME */
+.welcome-section{background:#0d0d0d;border-bottom:1px solid rgba(255,255,255,.07)}
+.welcome-inner{max-width:940px;margin:0 auto;text-align:center}
+.welcome-label{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.3em;color:#e8000a;text-transform:uppercase;margin-bottom:20px}
+.welcome-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,6vw,90px);line-height:.95;color:#fff;margin-bottom:36px}
+.welcome-title span{color:#e8000a}
+.welcome-text{font-size:16px;line-height:1.9;color:#a8a09a;margin-bottom:18px}
+.welcome-cta{display:inline-block;margin-top:24px;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:#e8000a;padding:14px 36px;text-decoration:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));transition:background .25s}
+.welcome-cta:hover{background:#9b0005}
+
+/* MISSION */
+.mission-section{background:#141414;border-bottom:1px solid rgba(255,255,255,.07)}
+.mission-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.mission-label{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.3em;color:#e8000a;text-transform:uppercase;margin-bottom:16px}
+.mission-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,5vw,76px);line-height:.95;color:#fff;margin-bottom:28px}
+.mission-title span{color:#e8000a}
+.mission-rule{width:60px;height:3px;background:#e8000a;margin-bottom:32px}
+.mission-text{font-size:15px;line-height:1.85;color:#a8a09a;border-left:2px solid #e8000a;padding-left:24px}
+.mission-pillars{display:flex;flex-direction:column;gap:16px}
+.mission-pillar{background:#1c1c1c;border:1px solid rgba(255,255,255,.06);border-left:3px solid #e8000a;padding:20px 24px;transition:background .3s}
+.mission-pillar:hover{background:#242424}
+.mission-pillar-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.06em;color:#fff;margin-bottom:6px}
+.mission-pillar-desc{font-size:13px;line-height:1.6;color:#7a7269}
+
+/* ABOUT CARD */
+.page-2-about-us{background:#080808}
+.title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,4.5vw,56px);line-height:.95;margin-bottom:40px;color:#fff}
+.title::after{content:'';display:block;width:60px;height:3px;background:#e8000a;margin-top:16px}
+.card{background:#1a1a1a;border:1px solid rgba(255,255,255,.07);padding:40px;transition:.4s}
+.card:hover{border-color:#e8000a}
+.content{display:flex;gap:50px;flex-wrap:wrap;align-items:center}
+.content img{width:340px;max-width:100%;border-radius:6px;border:1px solid rgba(255,255,255,.07);transition:.3s}
+.content img:hover{transform:scale(1.05);border-color:#e8000a}
+.text{flex:1;font-size:16px;line-height:1.9;color:#a8a09a}
+.text p{margin-bottom:14px}
+.text ul{display:flex;flex-direction:column;gap:12px}
+.text ul li{list-style:none;position:relative;padding-left:18px;color:#a8a09a}
+.text ul li::before{content:'▸';color:#e8000a;position:absolute;left:0}
+
+
+/* MEMBERSHIP */
+.membership-section{background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,.07)}
+.membership-header{text-align:center;margin-bottom:72px}
+.membership-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,6vw,90px);line-height:.95;color:#fff}
+.membership-title span{color:#e8000a}
+.membership-subtitle{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.3em;color:#7a7269;text-transform:uppercase;margin-top:16px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1200px;margin:0 auto 72px}
+.pricing-card{background:#141414;border:1px solid rgba(255,255,255,.07);padding:48px 40px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;display:flex;flex-direction:column}
+.pricing-card.featured{border-color:#e8000a;background:linear-gradient(135deg,#1a0000 0%,#141414 100%)}
+.pricing-card:hover{transform:translateY(-4px)}
+.pricing-badge-top{position:absolute;top:0;right:0;background:#e8000a;color:#fff;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.2em;padding:6px 14px;text-transform:uppercase}
+.pricing-tier{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.3em;color:#e8000a;text-transform:uppercase;margin-bottom:20px}
+.pricing-name{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.04em;color:#fff;margin-bottom:8px}
+.pricing-price{font-family:'Bebas Neue',sans-serif;font-size:64px;color:#e8000a;line-height:1;margin-bottom:4px}
+.pricing-price sup{font-size:28px;vertical-align:top;margin-top:10px}
+.pricing-period{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.2em;color:#7a7269;text-transform:uppercase;margin-bottom:32px}
+.pricing-divider{height:1px;background:rgba(255,255,255,.07);margin-bottom:32px}
+.pricing-features{display:flex;flex-direction:column;gap:14px;flex:1}
+.pricing-feature{display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.5;color:#a8a09a}
+.pricing-feature i{color:#e8000a;margin-top:2px;flex-shrink:0;font-size:12px}
+.pricing-feature.disabled{color:#3a3a3a}
+.pricing-feature.disabled i{color:#3a3a3a}
+.pricing-cta{display:block;text-align:center;margin-top:36px;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:#fff;background:#e8000a;padding:14px 28px;border:none;cursor:pointer;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));transition:background .25s}
+.pricing-cta:hover{background:#9b0005}
+.pricing-cta.outline{background:transparent;color:#e8e0d5;border:1px solid rgba(255,255,255,.15);clip-path:none}
+.pricing-cta.outline:hover{border-color:#e8000a;color:#e8000a;background:transparent}
+
+/* TESTIMONIALS */
+.testimonials-section{background:#0a0a0a;border-top:1px solid rgba(255,255,255,.07)}
+.testimonials-header{text-align:center;margin-bottom:64px}
+.testimonials-label{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.3em;color:#e8000a;text-transform:uppercase;margin-bottom:16px}
+.testimonials-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,6vw,90px);line-height:.95;color:#fff}
+.testimonials-title span{color:#e8000a}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1200px;margin:0 auto}
+.testimonial-card{background:#141414;border:1px solid rgba(255,255,255,.07);padding:40px 36px;transition:border-color .3s}
+.testimonial-card:hover{border-color:#e8000a}
+.testimonial-quote{font-family:'Bebas Neue',sans-serif;font-size:72px;color:rgba(232,0,10,.18);line-height:1;margin-bottom:8px}
+.testimonial-text{font-size:15px;line-height:1.8;color:#a8a09a;font-style:italic;margin-bottom:28px}
+.testimonial-author{display:flex;align-items:center;gap:14px}
+.testimonial-avatar{width:48px;height:48px;background:#e8000a;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:18px;color:#fff;flex-shrink:0}
+.testimonial-name{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.06em;color:#fff}
+.testimonial-role{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.15em;color:#7a7269;text-transform:uppercase;margin-top:2px}
+
+
+/* FAQ */
+.faq-section{background:#0d0d0d;border-top:1px solid rgba(255,255,255,.07)}
+.faq-inner{max-width:860px;margin:0 auto}
+.faq-header{text-align:center;margin-bottom:60px}
+.faq-label{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.3em;color:#e8000a;text-transform:uppercase;margin-bottom:16px}
+.faq-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,6vw,90px);line-height:.95;color:#fff}
+.faq-title span{color:#e8000a}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.07);overflow:hidden}
+.faq-question{width:100%;background:none;border:none;text-align:left;padding:24px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.05em;color:#e8e0d5;transition:color .25s;gap:20px}
+.faq-question:hover{color:#e8000a}
+.faq-icon{font-size:20px;color:#e8000a;transition:transform .35s;flex-shrink:0}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.16,1,.3,1),padding .3s;font-size:15px;line-height:1.8;color:#7a7269;padding:0}
+.faq-item.open .faq-answer{max-height:400px;padding-bottom:24px}
+
+/* FOOTER */
+.footer-line{width:100%;height:2px;background:linear-gradient(to right,transparent,#e8000a,transparent);margin-bottom:40px}
+.footer{background:#000;padding:60px 40px 30px}
+.footer-container{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;max-width:1200px;margin:auto}
+.footer h3{font-family:'Bebas Neue',sans-serif;margin-bottom:20px;font-size:clamp(16px,2vw,20px);letter-spacing:2px;color:#fff}
+.footer a{display:block;color:#7a7269;text-decoration:none;margin:10px 0;font-size:clamp(13px,1.5vw,14px);transition:.3s;font-family:'Share Tech Mono',monospace;letter-spacing:.05em}
+.footer a:hover{color:#e8000a;transform:translateX(5px)}
+.footer p{font-size:clamp(13px,1.5vw,14px);color:#7a7269;margin:10px 0;line-height:1.7}
+.social-icons{display:flex;gap:15px;margin-top:15px}
+.social-icons a{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.07);color:#e8e0d5;font-size:14px;transition:.3s}
+.social-icons a:hover{background:#e8000a;border-color:#e8000a;color:#fff;transform:scale(1.1)}
+.bottom{text-align:center;margin-top:40px;border-top:1px solid rgba(255,255,255,.07);padding-top:20px;font-size:clamp(12px,1.2vw,13px);color:#7a7269;font-family:'Share Tech Mono',monospace;letter-spacing:.05em}
+.bottom a{color:#7a7269;margin:0 10px;text-decoration:none}
+.bottom a:hover{color:#e8000a}
+.top-btn{position:fixed;bottom:20px;right:20px;width:48px;height:48px;background:#e8000a;border:none;display:none;align-items:center;justify-content:center;color:#fff;font-size:18px;cursor:pointer;z-index:999;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));transition:background .2s}
+.top-btn:hover{background:#9b0005}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav{padding:16px 36px}nav.scrolled{padding:12px 36px}
+  .section{padding:100px 48px}
+  .classes-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing-grid .pricing-card:nth-child(3){grid-column:1/-1;max-width:480px;margin:0 auto;width:100%}
+  .offers-strip{grid-template-columns:repeat(2,1fr)}
+  .testimonials-grid{grid-template-columns:repeat(2,1fr)}
+  .blog-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-container{grid-template-columns:repeat(2,1fr)}
+  .mission-inner{gap:48px}
+}
+@media(max-width:900px){
+  nav{padding:16px 28px}nav.scrolled{padding:12px 28px}
+  .menu-toggle{display:block}
+  .nav-links{position:absolute;top:100%;left:0;width:100%;background:#000;flex-direction:column;align-items:center;gap:0;padding:0;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;border-bottom:1px solid rgba(255,255,255,.07)}
+  .nav-links.active{max-height:500px;padding:24px 0 32px}
+  .nav-links li{width:100%;text-align:center}
+  .nav-links li a{display:block;padding:12px 0;font-size:12px;letter-spacing:.2em}
+  .nav-links li a::after{display:none}
+  .section{padding:80px 32px}
+  .classes-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .pricing-grid .pricing-card:nth-child(3){grid-column:auto;max-width:100%}
+  .offers-strip{grid-template-columns:1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .blog-grid{grid-template-columns:1fr}
+  .mission-inner{grid-template-columns:1fr;gap:40px}
+  .content{flex-direction:column}
+}
+@media(max-width:600px){
+  nav{padding:14px 20px}
+  .logo{height:32px;width:32px}.logo-heading{font-size:13px}.logo-name{font-size:15px}
+  .section{padding:60px 20px}
+  .title{font-size:32px}
+  .footer-container{grid-template-columns:1fr;text-align:center}
+  .footer a:hover{transform:none}
+  .social-icons{justify-content:center}
+  .schedule-table th:nth-child(4),.schedule-table td:nth-child(4),
+  .schedule-table th:nth-child(5),.schedule-table td:nth-child(5){display:none}
+  .schedule-table{font-size:10px}
+  .schedule-table th,.schedule-table td{padding:10px 10px}
+}
+@media(max-width:380px){.logo-heading{display:none}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="home-page-img/corepowerlogo.png" class="logo" alt="Logo">
+    <h3 class="logo-heading"><div class="logo-name">Core Power</div>Kung Fu Academy</h3>
+  </div>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="home-page.html" class="active-link">HOME</a></li>
+    <li><a href="about-us.html">ABOUT US</a></li>
+    <li><a href="event.html">EVENTS</a></li>
+    <li><a href="master.html">MASTERS</a></li>
+    <li><a href="gallery.html">GALLERY</a></li>
+    <li><a href="branches.html">BRANCHES</a></li>
+    <li><a href="contact-us.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- HERO VIDEO -->
+<div class="main-container">
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="home-page-img/MARTIAL_ART_TRAINING_2160P.webm">
+  </video>
+</div>
+
+<!-- ═══════════════ 1. WELCOME / INTRODUCTION ═══════════════ -->
+<section class="section welcome-section">
+  <div class="welcome-inner">
+    <p class="welcome-label reveal">Welcome</p>
+    <h2 class="welcome-title reveal">Welcome To<br><span>Core Power</span></h2>
+    <p class="welcome-text reveal">At Core Power Kung Fu Academy, we believe in the transformative power of martial arts. Our academy is dedicated to teaching traditional Kung Fu, emphasizing not only physical skill but also mental discipline, self-confidence, and respect.</p>
+    <p class="welcome-text reveal">Founded by experienced instructors passionate about martial arts, our academy provides a welcoming environment for practitioners of all ages and skill levels. Whether you're a beginner looking to learn self-defense or an experienced martial artist aiming to refine your techniques, Core Power Kung Fu Academy has something for everyone.</p>
+    <p class="welcome-text reveal">Join us to discover the art of Kung Fu, build lasting friendships, and become part of a supportive community. Together, we will unlock your potential and empower you to reach your goals, both on and off the mat.</p>
+    <a href="about-us.html" class="welcome-cta reveal">Discover Our Story</a>
+  </div>
+</section>
+
+<!-- ═══════════════ 2. MISSION STATEMENT ═══════════════ -->
+<section class="section mission-section">
+  <div class="mission-inner">
+    <div class="reveal">
+      <p class="mission-label">Our Purpose</p>
+      <h2 class="mission-title">Our<br><span>Mission</span></h2>
+      <div class="mission-rule"></div>
+      <p class="mission-text">At Core Power Kung Fu Academy, our mission is to empower individuals through the practice of Kung Fu by fostering physical fitness, mental resilience, and personal growth. We strive to create a positive and inclusive environment where students of all ages can develop their martial arts skills, cultivate self-discipline, and learn the values of respect, integrity, and perseverance. Through high-quality instruction and a supportive community, we aim to inspire our students to reach their fullest potential and embrace the transformative journey of martial arts.</p>
+    </div>
+    <div class="mission-pillars reveal reveal-delay-1">
+      <div class="mission-pillar"><div class="mission-pillar-title">Holistic Development</div><div class="mission-pillar-desc">Physical training, mental discipline, and character development for well-rounded growth both on and off the mat.</div></div>
+      <div class="mission-pillar"><div class="mission-pillar-title">Respect &amp; Discipline</div><div class="mission-pillar-desc">Structured classes that build focus, commitment, and a positive work ethic through genuine respect for the art.</div></div>
+      <div class="mission-pillar"><div class="mission-pillar-title">Community &amp; Support</div><div class="mission-pillar-desc">A welcoming, inclusive environment where every student feels valued and celebrated on their unique journey.</div></div>
+      <div class="mission-pillar"><div class="mission-pillar-title">Mind–Body Connection</div><div class="mission-pillar-desc">Mindful training and breathing techniques that help students harness inner strength and achieve greater clarity.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ACADEMY OVERVIEW ═══════════════ -->
+<div class="page-2-about-us">
+  <div class="section">
+    <div class="title reveal">Core Power Kung Fu Academy India<br>Martial Art Training and Research Center</div>
+    <div class="card reveal">
+      <div class="content">
+        <img src="home-page-img/bgimage7.jpg" alt="Core Power Academy Training">
+        <div class="text">
+          <p>Core Power Kung Fu Academy is a martial arts and self-defense training school focused on traditional and modern Kung Fu, fitness, discipline, and personal development. It operates across multiple locations in South India including Chennai (Tamil Nadu) and Bengaluru (Karnataka).</p>
+          <p>The academy provides structured training programs suitable for all age groups, helping students develop confidence, strength, flexibility, and mental focus through martial arts practice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section" style="padding-top:0">
+    <div class="title reveal">Training Programs For All Ages</div>
+    <div class="card reveal">
+      <div class="content">
+        <div class="text">
+          <ul>
+            <li>Kung Fu Training – Traditional methods and belt progression in styles like Praying Mantis and Tiger style.</li>
+            <li>Self Defense Programs – Practical techniques for everyday protection including classes for women and children.</li>
+            <li>Fitness &amp; Wellness – Martial arts based workouts designed for stamina, agility and weight management.</li>
+            <li>Kids Programs – Fun structured classes for children aged 6+ building discipline, confidence and coordination.</li>
+            <li>Sparring &amp; Combat – Advanced sessions with tournament preparation for competitive students.</li>
+          </ul>
+        </div>
+        <img src="home-page-img/bgimage8.jpg" alt="Training Programs">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ 4. MEMBERSHIP & PRICING ═══════════════ -->
+<section class="section membership-section">
+  <div class="membership-header reveal">
+    <p class="section-label">Join Us</p>
+    <h2 class="membership-title">Membership<br><span>&amp; Pricing</span></h2>
+    <p class="membership-subtitle">Flexible plans for every student and family</p>
+  </div>
+
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <div class="pricing-tier">Starter</div>
+      <div class="pricing-name">Basic Plan</div>
+      <div class="pricing-price"><sup>₹</sup>999</div>
+      <div class="pricing-period">Per Month</div>
+      <div class="pricing-divider"></div>
+      <div class="pricing-features">
+        <div class="pricing-feature"><i class="fas fa-check"></i> Access to 1 class per day</div>
+        <div class="pricing-feature"><i class="fas fa-check"></i> Choose one discipline</div>
+        <div class="pricing-feature"><i class="fas fa-check"></i> Belt grading eligibility</div>
+        <div class="pricing-feature"><i class="fas fa-check"></i> Academy uniform (first month)</div>
+        <div class="pricing-feature disabled"><i class="fas fa-times"></i> Sparring &amp; combat sessions</div>
+        <div class="pricing-feature disabled"><i class="fas fa-times"></i> Tournament registration support</div>
+        <div class="pricing-feature disabled"><i class="fas fa-times"></i> Nutrition guidance</div>
+      </div>
+      <a href="form.html" class="pricing-cta outline">Get Started</a>
+    </div>
+
+    <div class="pricing-card featured reveal reveal-delay-1">
+      <div class="pricing-badge-top">Most Popular</div>
+      <div class="pricing-tier">Full Access</div>
+      <div class="pricing-name">Standard Plan</div>
+      <div class="pricing-price"><sup>₹</sup>1,799</div>
+      <div class="pricing-period">Per Month</div>
+      <div class="pricing-divider"></div>
+      <div class="pricing-features">
+        <div class="pricing-feature"><i class="fas fa-check"></i> Unlimited classes — all disciplines</div>
+        <div class="pricing-feature"><i class="fas fa-check"></i> Kung Fu + Self-Defense + Fitness</div>
+        <div class="pricing-feature"><i class="fas fa-check"></i> Sparring &amp; combat sessions included</div>
+        <div class="pricing-feature"><i class="fas fa-check"></i> Belt grading eligibility</div>
+        <div class="pricing-feature"><i class="fas fa-check"></i> Tournament registration support</div>
+        <div class="pricing-feature"><i class="fas fa-check"></i> Academy uniform included</div>
+        <div class="pricing-feature disabled"><i class="fas fa-times"></i> Personal 1-on-1 coaching sessions</div>
+      </div>
+      <a href="form.html" class="pricing-cta">Enrol Now</a>
+    </div>
+
+    <div class="pricing-card reveal reveal-delay-2">
+      <div class="pricing-tier">Elite</div>
+      <div class="pricing-name">Premium Plan</div>
+      <div class="pricing-price"><sup>₹</sup>2,999</div>
+      <div class="pricing-period">Per Month</div>
+      <div class="pricing-divider"></div>
+      <div class="pricing-features">
+        <div class="pricing-feature"><i class="fas fa-check"></i> Everything in Standard Plan</div>
+        <div class="pricing-feature"><i class="fas fa-check"></i> Monthly 1-on-1 coaching sessions</div>
+        <div class="pricing-feature"><i class="fas fa-check"></i> Personalized training plan</div>
+        <div class="pricing-feature"><i class="fas fa-check"></i> Priority belt grading slots</div>
+        <div class="pricing-feature"><i class="fas fa-check"></i> Nutrition &amp; fitness guidance</div>
+        <div class="pricing-feature"><i class="fas fa-check"></i> Free entry to all academy events</div>
+        <div class="pricing-feature"><i class="fas fa-check"></i> Guest pass (1 per month)</div>
+      </div>
+      <a href="form.html" class="pricing-cta outline">Get Started</a>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:52px" class="reveal">
+    <p style="font-size:13px;color:#7a7269;font-family:'Share Tech Mono',monospace;letter-spacing:.1em;margin-bottom:20px">* Pricing is indicative. Contact your nearest branch for exact rates and current promotional offers.</p>
+    <a href="form.html" class="welcome-cta">Register &amp; Enquire Now</a>
+  </div>
+</section>
+
+<!-- ═══════════════ 5. TESTIMONIALS ═══════════════ -->
+<section class="section testimonials-section">
+  <div class="testimonials-header reveal">
+    <p class="testimonials-label">Student Stories</p>
+    <h2 class="testimonials-title">What Our<br><span>Students Say</span></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Training at Core Power completely changed my life. The discipline and focus I developed on the mat has translated into every aspect of my daily routine. My confidence has grown beyond what I thought possible.</p>
+      <div class="testimonial-author"><div class="testimonial-avatar">AR</div><div><div class="testimonial-name">Arun Rajesh</div><div class="testimonial-role">Student — 3 Years · Santhome Branch</div></div></div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">I enrolled my son at age 8 and the transformation has been incredible. He's more disciplined, respectful, and physically fit. The instructors genuinely care about every child's growth and long-term development.</p>
+      <div class="testimonial-author"><div class="testimonial-avatar">PM</div><div><div class="testimonial-name">Priya Mohan</div><div class="testimonial-role">Parent — Chennai Branch</div></div></div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">The self-defense program gave me real practical skills and genuine peace of mind. The instructors break down every technique clearly. I feel empowered and capable in ways I never did before joining.</p>
+      <div class="testimonial-author"><div class="testimonial-avatar">SV</div><div><div class="testimonial-name">Sunitha Verma</div><div class="testimonial-role">Women's Self-Defense Program</div></div></div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">I joined for fitness but got so much more. The sparring classes pushed me to my limits and the community here is unlike anything I've experienced. Proud to have earned my 3rd belt at Core Power.</p>
+      <div class="testimonial-author"><div class="testimonial-avatar">KP</div><div><div class="testimonial-name">Karthik Pillai</div><div class="testimonial-role">Intermediate Student — Bengaluru Branch</div></div></div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Shifu Francis has a rare ability to see each student's potential and push them exactly the right amount. The structured curriculum and caring instructors have made my daughter thrive both on and off the mat.</p>
+      <div class="testimonial-author"><div class="testimonial-avatar">LN</div><div><div class="testimonial-name">Lakshmi Nair</div><div class="testimonial-role">Parent — Neelangarai Branch</div></div></div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">The Health &amp; Wellness class has done wonders for my posture and energy levels. As someone who had never done martial arts at 52, I was welcomed without hesitation. This academy truly is for everyone.</p>
+      <div class="testimonial-author"><div class="testimonial-avatar">RS</div><div><div class="testimonial-name">Rajan Subramaniam</div><div class="testimonial-role">Health &amp; Wellness Student — Age 52</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ 7. FAQ ═══════════════ -->
+<section class="section faq-section">
+  <div class="faq-inner">
+    <div class="faq-header reveal">
+      <p class="faq-label">Have Questions?</p>
+      <h2 class="faq-title">Frequently<br><span>Asked</span></h2>
+    </div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Do I need prior experience to join? <span class="faq-icon">+</span></button><div class="faq-answer">No prior experience is required at all. Core Power Kung Fu Academy welcomes complete beginners as well as seasoned martial artists. Our structured programs are designed to meet every student at their current level and progress them at the right pace — you will never feel out of place.</div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">What age groups do you train? <span class="faq-icon">+</span></button><div class="faq-answer">We offer training for all age groups — from children aged 6, teenagers, adults, and seniors. Each group has tailored class formats and instructors experienced in working with that specific age range. Our Kids' Program (ages 6–12) is especially popular and focuses on fun, discipline, and core motor skills.</div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">What classes and martial arts styles do you offer? <span class="faq-icon">+</span></button><div class="faq-answer">We offer: Kung Fu Training (Praying Mantis &amp; Tiger Style), Self-Defense, Sparring &amp; Combat, Kids' Program (ages 6–12), Fitness &amp; Weight Management, Health &amp; Wellness, and dedicated Women's Self-Defense classes. Each class runs on a fixed weekly schedule across all major branches.</div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">How does the belt grading system work? <span class="faq-icon">+</span></button><div class="faq-answer">Students progress through a structured belt system with regular formal grading assessments. Gradings evaluate technique, forms, sparring, self-defense applications, and personal character. Each belt level is a meaningful milestone. Grading ceremonies are held periodically and family attendance is welcome.</div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">What are the membership fees and special offers? <span class="faq-icon">+</span></button><div class="faq-answer">We offer three plans: Basic (₹999/month — one discipline), Standard (₹1,799/month — all classes, most popular), and Premium (₹2,999/month — personal coaching + full benefits). Special offers include: Family Discount (20% off additional members), Student/Senior Concession (15% off), and Annual Savings (pay 10 months, get 2 free). Contact your branch for current rates.</div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Do you offer self-defense classes specifically for women? <span class="faq-icon">+</span></button><div class="faq-answer">Yes. We have dedicated self-defense programs designed for women and young girls, focusing on practical situational awareness, escape techniques, striking fundamentals, and confidence-building for real-world scenarios. These classes run on Tuesdays and Saturdays across all major branches.</div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Where are your branches located? <span class="faq-icon">+</span></button><div class="faq-answer">We operate across multiple branches: Santhome (Chennai), Pattipulam (ECR, Tamil Nadu), Neelangarai (ECR, Chennai), Aamur (Tamil Nadu), and Koramangala (Bengaluru, Karnataka). Visit our Branches page for full details, timings, and direct contact numbers for each location.</div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Are there tournaments and upcoming competitions? <span class="faq-icon">+</span></button><div class="faq-answer">Yes. We regularly host belt grading ceremonies, inter-academy championships, and state-level tournaments. Upcoming: 24th Belt Grading (June 2026), Women's Self-Defense Seminar (July 2026), and the South India Kung Fu Championship 2026 (August 2026). See our Events page for full details and registration.</div></div>
+    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">How do I register or get started? <span class="faq-icon">+</span></button><div class="faq-answer">Fill out our contact form, call +91 98765 43210, or email corepowerkungfu@gmail.com. You're also welcome to walk into any branch during training hours to watch a class and speak with an instructor before enrolling. We'd love to have you join the Core Power family.</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-line"></div>
+  <div class="footer-container">
+    <div>
+      <h3>ABOUT US</h3>
+      <p>Core Power Kung Fu Academy — est. 2015 — builds discipline, confidence, and strength through traditional and modern martial arts. We train students in Kung Fu, self-defense, and fitness across South India.</p>
+    </div>
+    <div>
+      <h3>QUICK LINKS</h3>
+      <a href="about-us.html">About &amp; History</a>
+      <a href="master.html">Our Masters</a>
+      <a href="event.html">Events &amp; Tournaments</a>
+      <a href="branches.html">Branch Locations</a>
+      <a href="contact-us.html">Contact &amp; Registration</a>
+    </div>
+    <div>
+      <h3>CORE POWER KUNG FU</h3>
+      <p>Chennai | Bengaluru | Mamallapuram</p>
+      <p>📞 +91 98765 43210</p>
+      <p>📧 corepowerkungfu@gmail.com</p>
+      <p>Mon – Sat: 6:00 AM – 9:00 PM</p>
+    </div>
+    <div>
+      <h3>CONNECT WITH US</h3>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/corepowerkungfu" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com/CorepowerKungfu?s=20" aria-label="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://www.instagram.com/core_power_kung_fu_academy/?hl=en" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@CorepowerKungfuAcademy" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    &copy; 2026 Core Power Kung Fu Academy | All Rights Reserved<br>
+    <a href="contact-us.html">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', scrollY > 40));
+
+  const toggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+  toggle.onclick = () => {
+    navLinks.classList.toggle('active');
+    toggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+  };
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('active'); toggle.textContent = '☰';
+  }));
+
+  const topBtn = document.getElementById('topBtn');
+  topBtn.style.display = 'none';
+  window.addEventListener('scroll', () => { topBtn.style.display = scrollY > 200 ? 'flex' : 'none'; });
+
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  }), { threshold: 0.07 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>

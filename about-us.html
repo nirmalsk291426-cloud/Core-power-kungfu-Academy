@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>About Us — Core Power Kung Fu Academy</title>
+<link rel="icon" href="home-page-img/corepowerlogo.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ─── RESET & BASE ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Noto Serif',serif;background:#080808;color:#e8e0d5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#080808}
+::-webkit-scrollbar-thumb{background:#e8000a;border-radius:2px}
+*{scrollbar-width:thin;scrollbar-color:#e8000a #080808}
+
+/* ─── NOISE TEXTURE ─── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");opacity:.03;pointer-events:none;z-index:9999}
+
+/* ─── TYPOGRAPHY ─── */
+h1,h2,h3,h4{font-family:'Bebas Neue',sans-serif;letter-spacing:.04em}
+
+/* ─── CSS VARIABLES ─── */
+:root{
+  --red:#e8000a;
+  --red-dark:#9b0005;
+  --bg:#080808;
+  --bg2:#0f0f0f;
+  --bg3:#141414;
+  --bg4:#111;
+  --text:#e8e0d5;
+  --muted:#7a7269;
+  --subtle:#a8a09a;
+  --border:rgba(255,255,255,.07);
+  --red-glow:rgba(232,0,10,.1);
+  --pad-x:clamp(20px,6vw,80px);
+  --pad-y:clamp(60px,10vw,120px);
+}
+
+/* ─── UTILITIES ─── */
+.rule{width:60px;height:3px;background:var(--red);margin:0 0 28px;flex-shrink:0}
+.section{padding:var(--pad-y) var(--pad-x);position:relative}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{font-family:'Share Tech Mono',monospace;font-size:clamp(9px,1.2vw,11px);letter-spacing:.3em;color:var(--red);text-transform:uppercase;margin-bottom:16px}
+
+/* ─── REVEAL ANIMATIONS ─── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.12s}
+.reveal-delay-2{transition-delay:.22s}
+.reveal-delay-3{transition-delay:.32s}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(232,0,10,.4)}70%{box-shadow:0 0 0 20px rgba(232,0,10,0)}100%{box-shadow:0 0 0 0 rgba(232,0,10,0)}}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;width:100%;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px var(--pad-x);
+  transition:background .4s,padding .4s,box-shadow .4s;
+  z-index:1000;
+}
+nav.scrolled{background:rgba(0,0,0,.97);border-bottom:1px solid var(--border);padding-top:12px;padding-bottom:12px;box-shadow:0 4px 40px rgba(0,0,0,.6)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.logo{height:clamp(32px,4vw,44px);width:clamp(32px,4vw,44px);object-fit:contain}
+.logo-text{display:flex;flex-direction:column}
+.logo-name{font-family:'Bebas Neue',sans-serif;color:var(--red);font-size:clamp(15px,2vw,19px);letter-spacing:.08em;line-height:1}
+.logo-sub{font-family:'Share Tech Mono',monospace;color:#fff;font-size:clamp(9px,1.1vw,11px);letter-spacing:.1em;line-height:1.3}
+
+.nav-links{display:flex;gap:clamp(16px,2.5vw,28px);list-style:none}
+.nav-links li a{
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(9px,1vw,11px);
+  letter-spacing:.15em;
+  text-decoration:none;
+  color:var(--text);
+  position:relative;
+  transition:color .25s;
+  padding-bottom:4px;
+  white-space:nowrap;
+}
+.nav-links li a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--red);transition:width .35s}
+.nav-links li a:hover,.nav-links li a.active-link{color:var(--red)}
+.nav-links li a:hover::after,.nav-links li a.active-link::after{width:100%}
+
+.menu-toggle{
+  display:none;
+  font-size:22px;color:#fff;cursor:pointer;
+  background:none;border:1px solid var(--border);
+  padding:6px 10px;line-height:1;
+  transition:border-color .2s,color .2s;
+  flex-shrink:0;
+}
+.menu-toggle:hover{border-color:var(--red);color:var(--red)}
+
+/* Mobile Nav Drawer */
+@media(max-width:900px){
+  .menu-toggle{display:flex;align-items:center;justify-content:center}
+  .nav-links{
+    position:fixed;top:0;right:-100%;width:min(280px,80vw);height:100vh;
+    background:#050505;border-left:1px solid var(--border);
+    flex-direction:column;align-items:flex-start;
+    gap:0;padding:80px 32px 40px;
+    transition:right .4s cubic-bezier(.16,1,.3,1);
+    overflow-y:auto;
+  }
+  .nav-links.active{right:0}
+  .nav-links li{width:100%;border-bottom:1px solid var(--border)}
+  .nav-links li:last-child{border-bottom:none}
+  .nav-links li a{display:block;padding:16px 0;font-size:13px;letter-spacing:.2em}
+  .nav-links li a::after{display:none}
+  .nav-overlay{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);
+    z-index:998;opacity:0;transition:opacity .3s;
+  }
+  .nav-overlay.active{display:block;opacity:1}
+  nav .nav-links{z-index:999}
+}
+
+/* ══════════════════════════════════════
+   PAGE HERO
+══════════════════════════════════════ */
+.page-hero{
+  position:relative;
+  padding:clamp(120px,16vw,180px) var(--pad-x) clamp(60px,8vw,120px);
+  overflow:hidden;
+  border-bottom:1px solid var(--border);
+  min-height:clamp(500px,70vh,800px);
+  display:flex;align-items:center;
+}
+.page-hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%,rgba(232,0,10,.14) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 60% at 10% 80%,rgba(232,0,10,.05) 0%,transparent 60%),
+    linear-gradient(135deg,#0f0f0f 0%,#1a0000 100%);
+  pointer-events:none;
+}
+.page-hero-kanji{
+  position:absolute;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(160px,22vw,420px);
+  color:rgba(232,0,10,.05);
+  top:50%;right:-2%;
+  transform:translateY(-50%);
+  pointer-events:none;user-select:none;
+  line-height:1;
+}
+.page-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2;width:100%}
+.page-hero-tag{
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(9px,1.2vw,11px);
+  letter-spacing:.25em;color:var(--red);text-transform:uppercase;
+  margin-bottom:20px;display:flex;align-items:center;gap:12px;
+  animation:fadeUp .7s .2s both;
+}
+.page-hero-tag::before{content:'';display:inline-block;width:30px;height:1px;background:var(--red)}
+.page-hero-title{
+  font-size:clamp(52px,8.5vw,120px);
+  line-height:.88;color:#fff;
+  animation:fadeUp .7s .35s both;
+}
+.page-hero-title span{color:var(--red);display:block}
+.page-hero-desc{
+  margin-top:clamp(20px,3vw,36px);
+  font-size:clamp(13px,1.5vw,15px);
+  line-height:1.8;color:var(--muted);
+  max-width:520px;
+  animation:fadeUp .7s .5s both;
+}
+.hero-stats{
+  margin-top:clamp(36px,5vw,60px);
+  display:flex;gap:clamp(24px,4vw,56px);
+  flex-wrap:wrap;
+  animation:fadeUp .7s .65s both;
+}
+.hero-stat-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,56px);color:var(--red);line-height:1}
+.hero-stat-label{font-family:'Share Tech Mono',monospace;font-size:clamp(8px,.9vw,10px);letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+
+/* ══════════════════════════════════════
+   STORY
+══════════════════════════════════════ */
+#story{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.story-grid{
+  display:grid;
+  grid-template-columns:clamp(200px,26%,320px) 1fr;
+  gap:clamp(32px,6vw,80px);
+  align-items:start;
+}
+.story-title{
+  font-size:clamp(44px,5.5vw,96px);
+  line-height:.9;color:#fff;
+  position:sticky;top:100px;
+}
+.story-title em{font-style:normal;color:var(--red);display:block}
+.story-body{padding-top:8px}
+.story-body p{
+  font-size:clamp(14px,1.4vw,16px);
+  line-height:1.9;color:var(--muted);
+  border-left:2px solid var(--red);
+  padding-left:clamp(16px,2vw,28px);
+}
+.story-body p+p{margin-top:24px}
+.story-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.pill{
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(9px,1vw,11px);
+  letter-spacing:.15em;color:var(--text);
+  border:1px solid var(--border);
+  padding:7px 16px;text-transform:uppercase;
+  transition:border-color .2s,color .2s;cursor:default;
+}
+.pill:hover{border-color:var(--red);color:var(--red)}
+
+@media(max-width:768px){
+  .story-grid{grid-template-columns:1fr;gap:28px}
+  .story-title{position:static}
+}
+
+/* ══════════════════════════════════════
+   VISION & MISSION
+══════════════════════════════════════ */
+#vision-mission{padding:0}
+.vm-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:clamp(400px,60vh,700px);
+}
+.vm-panel{
+  padding:clamp(48px,7vw,100px) clamp(24px,5vw,72px);
+  position:relative;
+  display:flex;flex-direction:column;justify-content:center;
+  overflow:hidden;
+}
+.vm-panel:first-child{background:#141414;border-right:1px solid var(--border)}
+.vm-panel:last-child{background:var(--bg)}
+.vm-number{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(100px,14vw,180px);
+  line-height:1;color:rgba(255,255,255,.03);
+  position:absolute;top:10px;right:20px;
+  pointer-events:none;user-select:none;
+}
+.vm-heading{font-size:clamp(40px,5vw,68px);margin-bottom:28px;color:#fff}
+.vm-text{font-size:clamp(13px,1.3vw,15px);line-height:1.85;color:var(--muted);max-width:440px}
+.vm-list{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:14px}
+.vm-list li{
+  display:flex;align-items:flex-start;gap:12px;
+  font-size:clamp(13px,1.3vw,15px);line-height:1.65;color:var(--muted);
+}
+.vm-list li::before{content:'▸';color:var(--red);flex-shrink:0;margin-top:2px;font-size:12px}
+
+@media(max-width:768px){
+  .vm-grid{grid-template-columns:1fr}
+  .vm-panel:first-child{border-right:none;border-bottom:1px solid var(--border)}
+}
+
+/* ══════════════════════════════════════
+   TRAINING
+══════════════════════════════════════ */
+#training{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
+.training-header{text-align:center;margin-bottom:clamp(40px,6vw,80px)}
+.training-title{font-size:clamp(40px,5.5vw,84px);color:#fff;line-height:.95}
+.training-title span{color:var(--red)}
+.training-subtitle{font-family:'Share Tech Mono',monospace;font-size:clamp(9px,1.1vw,12px);letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-top:14px}
+
+.training-hub{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  position:relative;
+}
+.training-hub::before{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:clamp(100px,12vw,160px);height:clamp(100px,12vw,160px);
+  border-radius:50%;background:var(--red);
+  box-shadow:0 0 60px 15px rgba(232,0,10,.35);
+  z-index:2;animation:pulse-ring 2.5s infinite;
+}
+.hub-label{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:3;font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(13px,1.5vw,18px);letter-spacing:.12em;
+  color:#fff;text-align:center;pointer-events:none;line-height:1.2;
+}
+.training-card{
+  padding:clamp(40px,6vw,72px) clamp(24px,4vw,52px);
+  border:1px solid var(--border);
+  position:relative;overflow:hidden;cursor:default;
+  transition:background .3s;
+  min-height:clamp(220px,25vw,320px);
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.training-card:hover{background:rgba(232,0,10,.05)}
+.training-card::before{
+  content:attr(data-num);position:absolute;top:16px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(56px,7vw,90px);
+  color:rgba(255,255,255,.04);line-height:1;
+}
+.training-card:nth-child(1)::before,.training-card:nth-child(3)::before{right:20px}
+.training-card:nth-child(2)::before,.training-card:nth-child(4)::before{left:20px}
+.training-card-icon{height:46px;width:46px;font-size:32px;margin-bottom:12px;display:block;flex-shrink:0}
+.training-card-title{font-size:clamp(22px,2.8vw,32px);color:#fff;margin-bottom:8px}
+.training-card-desc{font-size:clamp(12px,1.2vw,14px);line-height:1.75;color:var(--muted)}
+.training-card:nth-child(1),.training-card:nth-child(2){justify-content:flex-start;padding-top:clamp(52px,7vw,90px);border-bottom:none}
+.training-card:nth-child(1){border-right:none}
+.training-card:nth-child(2){border-left:none}
+.training-card:nth-child(3){border-right:none;border-top:none}
+.training-card:nth-child(4){border-left:none;border-top:none}
+
+@media(max-width:768px){
+  .training-hub{grid-template-columns:1fr}
+  .training-hub::before,.hub-label{display:none}
+  .training-card{
+    border:1px solid var(--border)!important;
+    justify-content:flex-start!important;
+    padding:clamp(44px,8vw,72px) clamp(20px,5vw,36px) clamp(32px,5vw,48px)!important;
+    min-height:auto;
+  }
+}
+
+/* ══════════════════════════════════════
+   INSTRUCTORS
+══════════════════════════════════════ */
+#instructors{background:#0a0a0a;border-bottom:1px solid var(--border);padding:var(--pad-y) 0}
+.instructors-header{text-align:center;margin-bottom:clamp(40px,6vw,80px);padding:0 var(--pad-x)}
+.instructors-title{font-size:clamp(40px,5.5vw,84px);color:#fff;line-height:.92}
+.instructors-title span{color:var(--red)}
+.instructors-subtitle{font-family:'Share Tech Mono',monospace;font-size:clamp(9px,1.1vw,11px);letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-top:14px}
+
+.founders-row{display:flex;flex-direction:column;gap:0}
+.founder-card{
+  background:linear-gradient(135deg,#1a0000 0%,#141414 100%);
+  border:1px solid var(--red);
+  padding:clamp(32px,5vw,72px) clamp(24px,5vw,80px);
+  position:relative;overflow:hidden;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(32px,5vw,80px);
+  align-items:center;
+  min-height:clamp(400px,50vw,600px);
+  width:100%;
+}
+.founder-card+.founder-card{border-top:none}
+.founder-card:nth-child(2){direction:rtl}
+.founder-card:nth-child(2)>*{direction:ltr}
+
+.founder-image-container{
+  position:relative;width:68%;
+  height:clamp(280px,35vw,500px);
+  background:linear-gradient(135deg,rgba(232,0,10,.1),rgba(232,0,10,.04));
+  border:2px solid rgba(232,0,10,.3);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;border-radius:4px;
+  height: clamp(320px, 42vw, 560px); /* was clamp(280px, 35vw, 500px) */
+}
+.founder-image-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,#2a0000,#1a1a1a);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(80px,12vw,140px);
+  position:relative;
+}
+.founder-image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  position: relative;
+  z-index: 1;
+}
+.founder-image-placeholder::before{content:attr(data-placeholder);position:absolute;opacity:.25}
+.founder-content{display:flex;flex-direction:column;justify-content:center}
+.founder-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;
+  font-size:clamp(8px,.9vw,10px);letter-spacing:.25em;
+  color:#fff;background:var(--red);
+  padding:5px 12px;text-transform:uppercase;
+  margin-bottom:20px;align-self:flex-start;width:fit-content;
+}
+.founder-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(30px,4vw,58px);
+  letter-spacing:.04em;color:#fff;line-height:1.05;margin-bottom:10px;
+}
+.founder-role{
+  font-family:'Share Tech Mono',monospace;font-size:clamp(8px,.9vw,11px);
+  letter-spacing:.2em;color:var(--red);text-transform:uppercase;margin-bottom:28px;
+}
+.founder-bio{font-size:clamp(12px,1.3vw,15px);line-height:1.85;color:var(--subtle);margin-bottom:14px}
+.founder-bio:last-of-type{margin-bottom:0}
+.founder-exp{
+  display:flex;gap:clamp(20px,3.5vw,48px);
+  margin-top:32px;padding-top:28px;
+  border-top:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.founder-exp-stat-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.5vw,44px);color:var(--red);line-height:1}
+.founder-exp-stat-label{font-family:'Share Tech Mono',monospace;font-size:clamp(7px,.8vw,9px);letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:5px}
+.founder-kanji{
+  position:absolute;font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(140px,18vw,240px);
+  color:rgba(232,0,10,.04);top:-30px;right:30px;
+  line-height:1;pointer-events:none;user-select:none;z-index:1;
+}
+
+@media(max-width:900px){
+  .founder-card{
+    grid-template-columns:1fr;
+    gap:clamp(24px,4vw,40px);
+    min-height:auto;
+  }
+  .founder-card:nth-child(2){direction:ltr}
+}
+@media(max-width:480px){
+  .founder-image-container{height:clamp(220px,55vw,300px)}
+}
+
+/* ══════════════════════════════════════
+   MEMBERSHIP / PRICING
+══════════════════════════════════════ */
+#membership{background:var(--bg4);border-bottom:1px solid var(--border)}
+.membership-header{text-align:center;margin-bottom:clamp(40px,6vw,72px)}
+.membership-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6vw,92px);line-height:.92;color:#fff}
+.membership-title span{color:var(--red)}
+.membership-subtitle{font-family:'Share Tech Mono',monospace;font-size:clamp(9px,1.1vw,11px);letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-top:14px}
+
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;max-width:1200px;margin:0 auto;
+}
+.pricing-card{
+  background:var(--bg3);border:1px solid var(--border);
+  padding:clamp(28px,3.5vw,44px) clamp(20px,2.5vw,36px);
+  position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s;
+  display:flex;flex-direction:column;
+}
+.pricing-card.featured{border-color:var(--red);background:linear-gradient(135deg,#1a0000,#141414)}
+.pricing-card:hover{transform:translateY(-5px)}
+.pricing-badge-top{
+  position:absolute;top:0;right:0;
+  background:var(--red);color:#fff;
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(8px,.9vw,9px);letter-spacing:.2em;
+  padding:5px 11px;text-transform:uppercase;
+}
+.pricing-tier{font-family:'Share Tech Mono',monospace;font-size:clamp(9px,1vw,10px);letter-spacing:.3em;color:var(--red);text-transform:uppercase;margin-bottom:14px}
+.pricing-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3vw,34px);letter-spacing:.04em;color:#fff;margin-bottom:8px}
+.pricing-price{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,5.5vw,62px);color:var(--red);line-height:1;margin-bottom:4px}
+.pricing-price sup{font-size:clamp(18px,2vw,26px);vertical-align:top;margin-top:6px}
+.pricing-period{font-family:'Share Tech Mono',monospace;font-size:clamp(8px,.9vw,10px);letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:24px}
+.pricing-divider{height:1px;background:var(--border);margin-bottom:24px}
+.pricing-features{display:flex;flex-direction:column;gap:11px;flex:1}
+.pricing-feature{display:flex;align-items:flex-start;gap:10px;font-size:clamp(12px,1.2vw,14px);line-height:1.55;color:var(--subtle)}
+.pricing-feature i{color:var(--red);margin-top:2px;flex-shrink:0;font-size:11px}
+.pricing-feature.off{color:#383838}.pricing-feature.off i{color:#383838}
+.pricing-cta{
+  display:block;text-align:center;margin-top:28px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(9px,1.1vw,11px);letter-spacing:.15em;text-transform:uppercase;
+  text-decoration:none;color:#fff;background:var(--red);
+  padding:clamp(10px,1.5vw,14px) 20px;
+  border:none;cursor:pointer;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+  transition:background .25s;
+}
+.pricing-cta:hover,.pricing-cta:focus{background:var(--red-dark);color:#fff}
+.pricing-cta.outline{
+  background:transparent;color:var(--text);
+  border:1px solid var(--border);clip-path:none;
+}
+.pricing-cta.outline:hover{border-color:var(--red);color:var(--red);background:transparent}
+
+@media(max-width:1024px){
+  .pricing-grid{grid-template-columns:1fr 1fr}
+  .pricing-grid .pricing-card:nth-child(3){grid-column:1/-1;max-width:480px;margin:0 auto;width:100%}
+}
+@media(max-width:600px){
+  .pricing-grid{grid-template-columns:1fr}
+  .pricing-grid .pricing-card:nth-child(3){grid-column:auto;max-width:100%}
+}
+
+/* ══════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════ */
+#testimonials{background:#0d0d0d;border-bottom:1px solid var(--border)}
+.testi-header{text-align:center;margin-bottom:clamp(40px,5vw,64px)}
+.testi-label{font-family:'Share Tech Mono',monospace;font-size:clamp(9px,1.1vw,11px);letter-spacing:.3em;color:var(--red);text-transform:uppercase;margin-bottom:14px}
+.testi-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6vw,92px);line-height:.92;color:#fff}
+.testi-title span{color:var(--red)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1200px;margin:0 auto}
+.testi-card{background:var(--bg3);border:1px solid var(--border);padding:clamp(24px,3vw,36px) clamp(20px,2.5vw,32px);transition:border-color .3s}
+.testi-card:hover{border-color:var(--red)}
+.testi-quote{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,6vw,68px);color:rgba(232,0,10,.18);line-height:1;margin-bottom:6px}
+.testi-text{font-size:clamp(13px,1.3vw,15px);line-height:1.8;color:var(--subtle);font-style:italic;margin-bottom:22px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:42px;height:42px;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:15px;color:#fff;flex-shrink:0}
+.testi-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(15px,1.8vw,17px);letter-spacing:.06em;color:#fff}
+.testi-role{font-family:'Share Tech Mono',monospace;font-size:clamp(8px,.9vw,10px);letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+
+@media(max-width:960px){.testi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.testi-grid{grid-template-columns:1fr}}
+
+/* ══════════════════════════════════════
+   COACHING
+══════════════════════════════════════ */
+#coaching{background:var(--bg);position:relative}
+#coaching::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,transparent,var(--red),transparent)}
+.coaching-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(36px,6vw,80px);align-items:center;
+}
+.coaching-heading{font-size:clamp(40px,4.5vw,84px);color:#fff;line-height:.92;margin-bottom:28px}
+.coaching-heading span{color:var(--red)}
+.coaching-text{font-size:clamp(13px,1.3vw,15px);line-height:1.9;color:var(--muted)}
+.coaching-right{display:flex;flex-direction:column;gap:16px}
+.coaching-feature{
+  display:flex;gap:18px;align-items:flex-start;
+  padding:clamp(16px,2vw,22px) clamp(16px,2vw,26px);
+  border:1px solid var(--border);
+  transition:border-color .25s,background .25s;
+}
+.coaching-feature:hover{border-color:var(--red);background:rgba(232,0,10,.04)}
+.coaching-feature-icon{font-size:clamp(22px,2.5vw,26px);flex-shrink:0;width:36px;text-align:center}
+.coaching-feature-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(18px,2.2vw,22px);letter-spacing:.06em;color:#fff;margin-bottom:5px}
+.coaching-feature-desc{font-size:clamp(12px,1.2vw,14px);line-height:1.65;color:var(--muted)}
+
+@media(max-width:768px){.coaching-inner{grid-template-columns:1fr;gap:40px}}
+
+/* ══════════════════════════════════════
+   LOCATIONS
+══════════════════════════════════════ */
+#locations{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.locations-header{margin-bottom:clamp(40px,5vw,64px)}
+.locations-title{font-size:clamp(40px,5vw,84px);color:#fff;line-height:.92}
+.locations-title span{color:var(--red)}
+.locations-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:2px;background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+}
+.location-card{
+  background:var(--bg2);
+  padding:clamp(32px,4.5vw,52px) clamp(24px,4vw,48px);
+  position:relative;overflow:hidden;transition:background .3s;
+}
+.location-card:hover{background:rgba(232,0,10,.04)}
+.location-card::before{
+  content:attr(data-letter);position:absolute;top:12px;right:20px;
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,10vw,130px);
+  color:rgba(255,255,255,.025);line-height:1;pointer-events:none;user-select:none;
+}
+.location-tag{font-family:'Share Tech Mono',monospace;font-size:clamp(8px,.9vw,10px);letter-spacing:.3em;color:var(--red);text-transform:uppercase;margin-bottom:12px}
+.location-name{font-size:clamp(28px,4vw,44px);color:#fff;margin-bottom:14px;line-height:1}
+.location-detail{font-size:clamp(12px,1.2vw,14px);line-height:1.8;color:var(--muted);border-left:2px solid rgba(232,0,10,.4);padding-left:18px}
+
+@media(max-width:640px){.locations-grid{grid-template-columns:1fr}}
+
+/* ══════════════════════════════════════
+   FAQ
+══════════════════════════════════════ */
+#faq{background:#0a0a0a;border-top:1px solid var(--border)}
+.faq-inner{max-width:860px;margin:0 auto}
+.faq-header{text-align:center;margin-bottom:clamp(36px,5vw,60px)}
+.faq-label{font-family:'Share Tech Mono',monospace;font-size:clamp(9px,1.1vw,11px);letter-spacing:.3em;color:var(--red);text-transform:uppercase;margin-bottom:14px}
+.faq-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6vw,92px);line-height:.92;color:#fff}
+.faq-title span{color:var(--red)}
+.faq-item{border-bottom:1px solid var(--border);overflow:hidden}
+.faq-question{
+  width:100%;background:none;border:none;
+  text-align:left;padding:clamp(16px,2.5vw,24px) 0;
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(16px,2vw,21px);
+  letter-spacing:.05em;color:var(--text);
+  transition:color .25s;gap:16px;
+}
+.faq-question:hover{color:var(--red)}
+.faq-icon{font-size:clamp(16px,1.8vw,20px);color:var(--red);transition:transform .35s;flex-shrink:0}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-answer{
+  max-height:0;overflow:hidden;
+  transition:max-height .45s cubic-bezier(.16,1,.3,1),padding .3s;
+  font-size:clamp(13px,1.3vw,15px);line-height:1.85;color:var(--muted);padding:0;
+}
+.faq-item.open .faq-answer{max-height:400px;padding-bottom:22px}
+
+/* ══════════════════════════════════════
+   CONTACT
+══════════════════════════════════════ */
+#contact{background:var(--bg2);border-top:1px solid var(--border);position:relative}
+#contact::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,transparent,var(--red),transparent)}
+.contact-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(36px,6vw,80px);align-items:start;
+}
+.contact-left-title{font-size:clamp(40px,4.5vw,84px);color:#fff;line-height:.92;margin-bottom:28px}
+.contact-left-title span{color:var(--red)}
+.contact-left-desc{font-size:clamp(13px,1.3vw,15px);line-height:1.85;color:var(--muted);max-width:420px}
+.contact-items{display:flex;flex-direction:column;gap:14px;margin-top:36px}
+.contact-item{
+  display:flex;gap:18px;align-items:flex-start;
+  padding:clamp(16px,2vw,22px) clamp(16px,2vw,26px);
+  border:1px solid var(--border);
+  transition:border-color .25s,background .25s;
+  text-decoration:none;color:inherit;
+}
+.contact-item:hover{border-color:var(--red);background:rgba(232,0,10,.04)}
+.contact-item-icon{
+  width:42px;height:42px;
+  background:rgba(232,0,10,.1);border:1px solid rgba(232,0,10,.2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--red);font-size:15px;flex-shrink:0;
+}
+.contact-item-label{font-family:'Share Tech Mono',monospace;font-size:clamp(7px,.8vw,9px);letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+.contact-item-value{font-size:clamp(13px,1.3vw,15px);color:var(--text);line-height:1.55}
+.contact-cta-block{background:var(--bg3);border:1px solid rgba(232,0,10,.3);padding:clamp(32px,4vw,52px) clamp(24px,4vw,48px);position:relative;overflow:hidden}
+.contact-cta-tag{font-family:'Share Tech Mono',monospace;font-size:clamp(8px,.9vw,10px);letter-spacing:.3em;color:var(--red);text-transform:uppercase;margin-bottom:14px}
+.contact-cta-heading{font-size:clamp(36px,4.5vw,76px);color:#fff;line-height:.92;margin-bottom:22px}
+.contact-cta-text{font-size:clamp(13px,1.3vw,15px);line-height:1.85;color:var(--muted);margin-bottom:32px}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(9px,1.1vw,11px);letter-spacing:.2em;text-transform:uppercase;
+  text-decoration:none;color:#fff;background:var(--red);
+  padding:clamp(12px,1.8vw,16px) clamp(24px,3vw,36px);
+  border:none;cursor:pointer;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  transition:background .25s;
+}
+.btn-primary:hover{background:var(--red-dark);color:#fff}
+
+@media(max-width:768px){.contact-inner{grid-template-columns:1fr;gap:40px}}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+.footer-line{width:100%;height:2px;background:linear-gradient(to right,transparent,var(--red),transparent);margin-bottom:40px}
+.footer{background:#000;padding:clamp(40px,5vw,60px) var(--pad-x) 30px}
+.footer-container{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3.5vw,40px);max-width:1200px;margin:0 auto}
+.footer h3{font-family:'Bebas Neue',sans-serif;margin-bottom:18px;font-size:clamp(15px,1.8vw,20px);letter-spacing:2px;color:#fff}
+.footer a{display:block;color:var(--muted);text-decoration:none;margin:8px 0;font-size:clamp(11px,1.2vw,13px);transition:.3s;font-family:'Share Tech Mono',monospace;letter-spacing:.05em}
+.footer a:hover{color:var(--red);transform:translateX(5px)}
+.footer p{font-size:clamp(11px,1.2vw,13px);color:var(--muted);margin:8px 0;line-height:1.75}
+.social-icons{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.social-icons a{
+  width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);color:var(--text);font-size:13px;transition:.3s;
+}
+.social-icons a:hover{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.1)}
+.footer-bottom{
+  text-align:center;margin-top:36px;border-top:1px solid var(--border);
+  padding-top:20px;font-size:clamp(10px,1vw,12px);
+  color:var(--muted);font-family:'Share Tech Mono',monospace;letter-spacing:.05em;
+  line-height:1.8;
+}
+.footer-bottom a{color:var(--muted);margin:0 8px;text-decoration:none}
+.footer-bottom a:hover{color:var(--red)}
+
+@media(max-width:1024px){.footer-container{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){
+  .footer-container{grid-template-columns:1fr;text-align:center}
+  .footer a:hover{transform:none}
+  .social-icons{justify-content:center}
+}
+
+/* ══════════════════════════════════════
+   BACK TO TOP
+══════════════════════════════════════ */
+.top-btn{
+  position:fixed;bottom:20px;right:20px;
+  width:46px;height:46px;background:var(--red);
+  border:none;display:none;align-items:center;justify-content:center;
+  color:#fff;font-size:16px;cursor:pointer;z-index:997;
+  clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));
+  transition:background .2s;
+}
+.top-btn:hover{background:var(--red-dark)}
+
+/* ══════════════════════════════════════
+   TOUCH DEVICE OPTIMIZATIONS
+══════════════════════════════════════ */
+/* @media(hover:none){
+  .training-card:hover,
+  .pricing-card:hover,
+  .testi-card:hover,
+  .coaching-feature:hover,
+  .location-card:hover,
+  .contact-item:hover,
+  .pill:hover{
+    /* keep initial state on touch */
+  
+
+/* ══════════════════════════════════════
+   EXTRA SMALL DEVICES (≤360px)
+══════════════════════════════════════ */
+@media(max-width:360px){
+  .logo-text{display:none}
+  .page-hero-title{font-size:clamp(42px,13vw,60px)}
+  .hero-stats{gap:18px}
+} */
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV OVERLAY ═══ -->
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <a href="home-page.html" class="nav-logo">
+    <img src="home-page-img/corepowerlogo.png" class="logo" alt="Core Power Logo"/>
+    <div class="logo-text">
+      <div class="logo-name">Core Power</div>
+      <div class="logo-sub">Kung Fu Academy</div>
+    </div>
+  </a>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  <ul class="nav-links" id="nav-links" role="navigation">
+    <li><a href="home-page.html">HOME</a></li>
+    <li><a href="about-us.html" class="active-link">ABOUT US</a></li>
+    <li><a href="event.html">EVENTS</a></li>
+    <li><a href="master.html">MASTERS</a></li>
+    <li><a href="gallery.html">GALLERY</a></li>
+    <li><a href="branches.html">BRANCHES</a></li>
+    <li><a href="contact-us.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ PAGE HERO ═══ -->
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-kanji">功</div>
+  <div class="page-hero-inner">
+    <div class="page-hero-tag">Est. 2015 &middot; South India &middot; Chennai &amp; Bengaluru</div>
+    <h1 class="page-hero-title">About<span>Us</span></h1>
+    <p class="page-hero-desc">A martial arts and self-defense institution rooted in traditional Kung Fu philosophy, empowering individuals across South India through discipline, strength, and community.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">2015</div><div class="hero-stat-label">Est. Year</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">5+</div><div class="hero-stat-label">Locations</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">35+</div><div class="hero-stat-label">Yrs Combined Exp.</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">&#8734;</div><div class="hero-stat-label">Levels</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ OUR STORY ═══ -->
+<section id="story" class="section">
+  <div class="section-inner">
+    <p class="section-label reveal">Our Story</p>
+    <div class="story-grid">
+      <div class="reveal reveal-delay-1">
+        <h2 class="story-title">About<em>Us</em></h2>
+      </div>
+      <div class="story-body reveal reveal-delay-2">
+        <p>Core Power Kung Fu Academy was established in <strong style="color:#e8e0d5">2015</strong> with the vision of creating a dedicated space for the practice and promotion of traditional, redefined Kung Fu. Our founders, <strong style="color:#e8e0d5">Shifu G. Francis Aron</strong> and <strong style="color:#e8e0d5">G. Fernondos</strong> — seasoned martial artists with over 35 years of combined experience — recognized the need for a community-focused academy that not only teaches martial arts but also emphasizes personal development and cultural appreciation.</p>
+        <p>From humble beginnings, the academy started with a small group of passionate students. As word spread about our engaging classes and knowledgeable instructors, we quickly grew in size and reputation. Our curriculum is rooted in traditional and redefined Kung Fu, infused with modern training techniques to provide a comprehensive martial arts experience.</p>
+        <p>Over the years, Core Power Kung Fu Academy has hosted numerous events, including tournaments, workshops, and seminars, fostering a vibrant community of martial artists. We take pride in our achievements, from our students' successes in competitions to the countless transformations we've witnessed as individuals embrace the art of Kung Fu.</p>
+        <p>Today, Core Power Kung Fu Academy stands as a testament to the dedication of our instructors and students alike. We continue to uphold our commitment to excellence, inspiring generations of martial artists to pursue their passion and achieve their goals.</p>
+        <div class="story-pills">
+          <div class="pill">Est. 2015</div>
+          <div class="pill">Belt Progression</div>
+          <div class="pill">Tournaments</div>
+          <div class="pill">Certification</div>
+          <div class="pill">Chennai</div>
+          <div class="pill">Bengaluru</div>
+          <div class="pill">All Ages</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VISION & MISSION ═══ -->
+<section id="vision-mission">
+  <div class="vm-grid">
+    <div class="vm-panel reveal">
+      <div class="vm-number">01</div>
+      <div class="rule"></div>
+      <h2 class="vm-heading">Our<br>Vision</h2>
+      <p class="vm-text">To build physically strong, mentally disciplined, and confident individuals through martial arts training — while promoting self-defense awareness and community safety across South India and beyond. We envision a world where every individual has access to the transformative power of Kung Fu, regardless of age, background, or fitness level.</p>
+    </div>
+    <div class="vm-panel reveal reveal-delay-2">
+      <div class="vm-number">02</div>
+      <div class="rule"></div>
+      <h2 class="vm-heading">Our<br>Mission</h2>
+      <ul class="vm-list">
+        <li>Empower individuals through the practice of Kung Fu by fostering physical fitness, mental resilience, and personal growth</li>
+        <li>Create a positive, inclusive environment where students of all ages develop martial arts skills, cultivate self-discipline, and learn respect, integrity, and perseverance</li>
+        <li>Provide high-quality instruction through certified and experienced coaches committed to every student's journey</li>
+        <li>Encourage discipline, leadership, and community values that extend beyond the dojo into everyday life</li>
+        <li>Develop champions at state, national, and international competitive levels</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRAINING OFFERED ═══ -->
+<section id="training" class="section">
+  <div class="section-inner">
+    <div class="training-header reveal">
+      <h2 class="training-title">Training<br><span>Offered</span></h2>
+      <p class="training-subtitle">Authentic &amp; Re-defined Kung Fu</p>
+    </div>
+    <div class="training-hub">
+      <div class="hub-label">ONE<br>TO<br>ONE</div>
+
+      <div class="training-card reveal" data-num="01">
+        <span class="training-card-icon">
+          <svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 40 50 L 60 35 L 80 50 L 80 160 L 55 160 Q 40 160 40 145 Z" fill="#E63946"/>
+            <path d="M 160 50 L 140 35 L 120 50 L 120 160 L 145 160 Q 160 160 160 145 Z" fill="#E63946"/>
+            <rect x="30" y="55" width="35" height="60" rx="8" fill="#E63946"/>
+            <rect x="135" y="55" width="35" height="60" rx="8" fill="#E63946"/>
+            <path d="M 70 35 L 100 65 L 85 50 Z" fill="white"/>
+            <path d="M 130 35 L 100 65 L 115 50 Z" fill="white"/>
+            <line x1="100" y1="50" x2="100" y2="160" stroke="white" stroke-width="3"/>
+            <rect x="55" y="155" width="90" height="12" fill="#1A1A1A"/>
+            <rect x="60" y="167" width="35" height="20" fill="#1A1A1A"/>
+            <rect x="105" y="167" width="35" height="20" fill="#1A1A1A"/>
+            <polygon points="75,167 80,175 70,175" fill="white"/>
+            <polygon points="125,167 120,175 130,175" fill="white"/>
+          </svg>
+        </span>
+        <h3 class="training-card-title">Kung Fu Training</h3>
+        <p class="training-card-desc">Classical forms, striking techniques, weapon work, and sparring — all grounded in traditional Kung Fu philosophy. Includes Praying Mantis and Tiger Style with structured belt progression.</p>
+      </div>
+
+      <div class="training-card reveal reveal-delay-1" data-num="02">
+        <span class="training-card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="50" height="50" fill="red">
+            <path d="M384 96L512 96C529.7 96 544 110.3 544 128C544 145.7 529.7 160 512 160L398.4 160C393.2 185.8 375.5 207.1 352 217.3L352 512L512 512C529.7 512 544 526.3 544 544C544 561.7 529.7 576 512 576L128 576C110.3 576 96 561.7 96 544C96 526.3 110.3 512 128 512L288 512L288 217.3C264.5 207 246.8 185.7 241.6 160L128 160C110.3 160 96 145.7 96 128C96 110.3 110.3 96 128 96L256 96C270.6 76.6 293.8 64 320 64C346.2 64 369.4 76.6 384 96zM439.6 384L584.4 384L512 259.8L439.6 384zM512 480C449.1 480 396.8 446 386 401.1C383.4 390.1 387 378.8 392.7 369L487.9 205.8C492.9 197.2 502.1 192 512 192C521.9 192 531.1 197.3 536.1 205.8L631.3 369C637 378.8 640.6 390.1 638 401.1C627.2 445.9 574.9 480 512 480zM126.8 259.8L54.4 384L199.3 384L126.8 259.8zM.9 401.1C-1.7 390.1 1.9 378.8 7.6 369L102.8 205.8C107.8 197.2 117 192 126.9 192C136.8 192 146 197.3 151 205.8L246.2 369C251.9 378.8 255.5 390.1 252.9 401.1C242.1 445.9 189.8 480 126.9 480C64 480 11.7 446 .9 401.1z"/>
+          </svg>
+        </span>
+        <h3 class="training-card-title">Weight Management</h3>
+        <p class="training-card-desc">Tailored conditioning programs for weight loss and healthy weight gain using martial arts movement, resistance work, and nutrition guidance for real physical transformation.</p>
+      </div>
+
+      <div class="training-card reveal reveal-delay-2" data-num="03">
+        <span class="training-card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="red" viewBox="0 0 16 16">
+            <path d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56"/>
+            <path d="M9.5 6.5a1.5 1.5 0 0 1-1 1.415l.385 1.99a.5.5 0 0 1-.491.595h-.788a.5.5 0 0 1-.49-.595l.384-1.99a1.5 1.5 0 1 1 2-1.415"/>
+          </svg>
+        </span>
+        <h3 class="training-card-title">Self-Defense</h3>
+        <p class="training-card-desc">Practical, situational self-defense skills for everyday scenarios. Designed for all ages, with dedicated programs for women and children focused on awareness, response, and control.</p>
+      </div>
+
+      <div class="training-card reveal reveal-delay-3" data-num="04">
+        <span class="training-card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="red" viewBox="0 0 16 16">
+            <path d="M8.5 1.5a.5.5 0 1 0-1 0v5.243L7 7.1V4.72C7 3.77 6.23 3 5.28 3c-.524 0-1.023.27-1.443.592-.431.332-.847.773-1.216 1.229-.736.908-1.347 1.946-1.58 2.48-.176.405-.393 1.16-.556 2.011-.165.857-.283 1.857-.241 2.759.04.867.233 1.79.838 2.33.67.6 1.622.556 2.741-.004l1.795-.897A2.5 2.5 0 0 0 7 11.264V10.5a.5.5 0 0 0-1 0v.764a1.5 1.5 0 0 1-.83 1.342l-1.794.897c-.978.489-1.415.343-1.628.152-.28-.25-.467-.801-.505-1.63-.037-.795.068-1.71.224-2.525.157-.82.357-1.491.491-1.8.19-.438.75-1.4 1.44-2.25.342-.422.703-.799 1.049-1.065.358-.276.639-.385.833-.385a.72.72 0 0 1 .72.72v3.094l-1.79 1.28a.5.5 0 0 0 .58.813L8 7.614l3.21 2.293a.5.5 0 1 0 .58-.814L10 7.814V4.72a.72.72 0 0 1 .72-.72c.194 0 .475.11.833.385.346.266.706.643 1.05 1.066.688.85 1.248 1.811 1.439 2.249.134.309.334.98.491 1.8.156.814.26 1.73.224 2.525-.038.829-.224 1.38-.505 1.63-.213.19-.65.337-1.628-.152l-1.795-.897A1.5 1.5 0 0 1 10 11.264V10.5a.5.5 0 0 0-1 0v.764a2.5 2.5 0 0 0 1.382 2.236l1.795.897c1.12.56 2.07.603 2.741.004.605-.54.798-1.463.838-2.33.042-.902-.076-1.902-.24-2.759-.164-.852-.38-1.606-.558-2.012-.232-.533-.843-1.571-1.579-2.479-.37-.456-.785-.897-1.216-1.229C11.743 3.27 11.244 3 10.72 3 9.77 3 9 3.77 9 4.72V7.1l-.5-.357z"/>
+          </svg>
+        </span>
+        <h3 class="training-card-title">Health &amp; Wellness</h3>
+        <p class="training-card-desc">Holistic health programs integrating martial arts movement, breathing techniques, and mindfulness for full-body wellbeing and stress reduction for all age groups.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INSTRUCTORS ═══ -->
+<section id="instructors">
+  <div class="instructors-header reveal">
+    <p class="section-label">Meet The Team</p>
+    <h2 class="instructors-title">Our<br><span>Instructors</span></h2>
+    <p class="instructors-subtitle">Experienced, certified, and deeply passionate about the art</p>
+  </div>
+  <div class="founders-row">
+    <!-- Founder 1 -->
+    <div class="founder-card reveal">
+      <div class="founder-kanji">功</div>
+      <div class="founder-image-container">
+        <div class="founder-image-placeholder" ><img src="home-page-img/WhatsApp Image 2026-04-16 at 5.57.47 PM (1).jpeg" /> </div>
+      </div>
+      <div class="founder-content">
+        <div class="founder-badge">Co-Founder &amp; Grand Master</div>
+        <h3 class="founder-name">Shifu G. Francis Aron</h3>
+        <div class="founder-role">Chief Instructor — Core Power Kung Fu Academy</div>
+        <p class="founder-bio">With over 35 years of experience in martial arts, Shifu G. Francis Aron is a highly skilled practitioner and co-founder of Core Power Kung Fu Academy. Having trained under esteemed masters, he holds Grand Master rank and has competed successfully in various national and international tournaments.</p>
+        <p class="founder-bio">Shifu Francis is passionate about sharing his knowledge with students, fostering a deep love for Kung Fu while emphasizing discipline and respect. Under his leadership since 2015, the academy has grown from a small group into a multi-branch institution training hundreds of students across South India. He specializes in Praying Mantis and Tiger Style Kung Fu.</p>
+        <div class="founder-exp">
+          <div><div class="founder-exp-stat-num">35+</div><div class="founder-exp-stat-label">Years Experience</div></div>
+          <div><div class="founder-exp-stat-num">2015</div><div class="founder-exp-stat-label">Academy Founded</div></div>
+          <div><div class="founder-exp-stat-num">5+</div><div class="founder-exp-stat-label">Branches</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Founder 2 -->
+    <div class="founder-card reveal reveal-delay-1">
+      <div class="founder-kanji">師</div>
+      <div class="founder-image-container">
+        <div class="founder-image-placeholder" ><img src="home-page-img/WhatsApp Image 2026-04-16 at 5.57.47 PM.jpeg" /> </div>
+      </div>
+      <div class="founder-content">
+        <div class="founder-badge">Co-Founder &amp; Senior Master</div>
+        <h3 class="founder-name">G. Fernondos</h3>
+        <div class="founder-role">Senior Master — Core Power Kung Fu Academy</div>
+        <p class="founder-bio">G. Fernondos is the co-founder of Core Power Kung Fu Academy and a guiding force behind the academy's philosophy of holistic development. A seasoned martial artist with over 35 years of experience, he recognized the need for a community-focused academy that not only teaches martial arts but also emphasizes personal development and cultural appreciation.</p>
+        <p class="founder-bio">Fernondos believes that martial arts is not just about physical strength, but about cultivating the mind and spirit. His mentorship philosophy interweaves traditional Kung Fu values with modern personal development — shaping students into disciplined, confident individuals ready to excel in life beyond the dojo.</p>
+        <div class="founder-exp">
+          <div><div class="founder-exp-stat-num">35+</div><div class="founder-exp-stat-label">Years Experience</div></div>
+          <div><div class="founder-exp-stat-num">100s</div><div class="founder-exp-stat-label">Students Trained</div></div>
+          <div><div class="founder-exp-stat-num">&#8734;</div><div class="founder-exp-stat-label">Dedication</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MEMBERSHIP & PRICING ═══ -->
+<section id="membership" class="section">
+  <div class="section-inner">
+    <div class="membership-header reveal">
+      <p class="section-label">Join Us</p>
+      <h2 class="membership-title">Membership<br><span>&amp; Pricing</span></h2>
+      <p class="membership-subtitle">Flexible plans for every student and family</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-name">Basic Plan</div>
+        <div class="pricing-price"><sup>₹</sup>999</div>
+        <div class="pricing-period">Per Month</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><i class="fas fa-check"></i> Access to 1 class per day</div>
+          <div class="pricing-feature"><i class="fas fa-check"></i> Choose one discipline</div>
+          <div class="pricing-feature"><i class="fas fa-check"></i> Belt grading eligibility</div>
+          <div class="pricing-feature"><i class="fas fa-check"></i> Academy uniform (first month)</div>
+          <div class="pricing-feature off"><i class="fas fa-times"></i> Sparring &amp; combat sessions</div>
+          <div class="pricing-feature off"><i class="fas fa-times"></i> Tournament support</div>
+        </div>
+        <a href="form.html" class="pricing-cta outline">Get Started</a>
+      </div>
+      <div class="pricing-card featured reveal reveal-delay-1">
+        <div class="pricing-badge-top">Most Popular</div>
+        <div class="pricing-tier">Full Access</div>
+        <div class="pricing-name">Standard Plan</div>
+        <div class="pricing-price"><sup>₹</sup>1,799</div>
+        <div class="pricing-period">Per Month</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><i class="fas fa-check"></i> Unlimited classes — all disciplines</div>
+          <div class="pricing-feature"><i class="fas fa-check"></i> Kung Fu + Self-Defense + Fitness</div>
+          <div class="pricing-feature"><i class="fas fa-check"></i> Sparring &amp; combat included</div>
+          <div class="pricing-feature"><i class="fas fa-check"></i> Belt grading eligibility</div>
+          <div class="pricing-feature"><i class="fas fa-check"></i> Tournament registration support</div>
+          <div class="pricing-feature"><i class="fas fa-check"></i> Academy uniform included</div>
+        </div>
+        <a href="form.html" class="pricing-cta">Enrol Now</a>
+      </div>
+      <div class="pricing-card reveal reveal-delay-2">
+        <div class="pricing-tier">Elite</div>
+        <div class="pricing-name">Premium Plan</div>
+        <div class="pricing-price"><sup>₹</sup>2,999</div>
+        <div class="pricing-period">Per Month</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><i class="fas fa-check"></i> Everything in Standard Plan</div>
+          <div class="pricing-feature"><i class="fas fa-check"></i> Monthly 1-on-1 coaching</div>
+          <div class="pricing-feature"><i class="fas fa-check"></i> Personalized training plan</div>
+          <div class="pricing-feature"><i class="fas fa-check"></i> Priority belt grading slots</div>
+          <div class="pricing-feature"><i class="fas fa-check"></i> Nutrition &amp; fitness guidance</div>
+          <div class="pricing-feature"><i class="fas fa-check"></i> Free entry to all events</div>
+        </div>
+        <a href="form.html" class="pricing-cta outline">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials" class="section">
+  <div class="section-inner">
+    <div class="testi-header reveal">
+      <p class="testi-label">Student Stories</p>
+      <h2 class="testi-title">What Our<br><span>Students Say</span></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Training at Core Power completely changed my life. The discipline and focus I developed on the mat has translated into every aspect of my daily routine. My confidence has grown beyond what I thought possible.</p>
+        <div class="testi-author"><div class="testi-avatar">AR</div><div><div class="testi-name">Arun Rajesh</div><div class="testi-role">Student — 3 Years · Santhome</div></div></div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I enrolled my son at 8 and the transformation has been incredible. He's more disciplined, respectful, and physically fit. The instructors genuinely care about every child's growth.</p>
+        <div class="testi-author"><div class="testi-avatar">PM</div><div><div class="testi-name">Priya Mohan</div><div class="testi-role">Parent — Chennai Branch</div></div></div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The self-defense program gave me real practical skills and genuine peace of mind. The instructors break down every technique clearly. I feel empowered in ways I never did before joining.</p>
+        <div class="testi-author"><div class="testi-avatar">SV</div><div><div class="testi-name">Sunitha Verma</div><div class="testi-role">Women's Self-Defense Program</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I joined for fitness but got so much more. The sparring classes pushed me to my limits and the community here is unlike anything I've experienced. Proud to have earned my 3rd belt.</p>
+        <div class="testi-author"><div class="testi-avatar">KP</div><div><div class="testi-name">Karthik Pillai</div><div class="testi-role">Intermediate · Bengaluru Branch</div></div></div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Shifu Francis has a rare ability to see each student's potential. The structured curriculum and caring instructors have made my daughter thrive both on and off the mat.</p>
+        <div class="testi-author"><div class="testi-avatar">LN</div><div><div class="testi-name">Lakshmi Nair</div><div class="testi-role">Parent — Neelangarai Branch</div></div></div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The Health &amp; Wellness class has done wonders for my posture and energy. As someone who never did martial arts at 52, I was welcomed without hesitation. Truly for everyone.</p>
+        <div class="testi-author"><div class="testi-avatar">RS</div><div><div class="testi-name">Rajan Subramaniam</div><div class="testi-role">Health &amp; Wellness · Age 52</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COACHING ═══ -->
+<section id="coaching" class="section">
+  <div class="coaching-inner">
+    <div class="reveal">
+      <div class="rule"></div>
+      <h2 class="coaching-heading">Coaching<br>&amp; <span>Expertise</span></h2>
+      <p class="coaching-text">The academy is led by experienced martial arts instructors and certified coaches who focus on personalized training and individual student progress. Every program is designed to push you further — at your own pace, with expert guidance at every step.</p>
+    </div>
+    <div class="coaching-right">
+      <div class="coaching-feature reveal reveal-delay-1">
+        <div class="coaching-feature-icon">🎯</div>
+        <div><div class="coaching-feature-title">Personalized Coaching</div><div class="coaching-feature-desc">One-to-one sessions tailored to your individual goals, fitness level, and martial arts journey.</div></div>
+      </div>
+      <div class="coaching-feature reveal reveal-delay-2">
+        <div class="coaching-feature-icon">🏅</div>
+        <div><div class="coaching-feature-title">Certified Instructors</div><div class="coaching-feature-desc">All coaches hold professional certifications with proven track records in competition and instruction.</div></div>
+      </div>
+      <div class="coaching-feature reveal reveal-delay-3">
+        <div class="coaching-feature-icon">📈</div>
+        <div><div class="coaching-feature-title">Structured Progression</div><div class="coaching-feature-desc">Clear belt-based milestones, regular assessments, and tournament pathways to track your growth.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LOCATIONS ═══ -->
+<section id="locations" class="section">
+  <div class="section-inner">
+    <div class="locations-header reveal">
+      <p class="section-label">Where We Train</p>
+      <h2 class="locations-title">Our<br><span>Locations</span></h2>
+    </div>
+    <div class="locations-grid">
+      <div class="location-card reveal" data-letter="CHN">
+        <div class="location-tag">Location 01 · Tamil Nadu</div>
+        <h3 class="location-name">Chennai</h3>
+        <p class="location-detail">Our flagship academy in Chennai serving students across Tamil Nadu with full Kung Fu, self-defense, and fitness programs. Belt grading and tournament preparation available year-round across multiple city branches.</p>
+      </div>
+      <div class="location-card reveal reveal-delay-1" data-letter="BLR">
+        <div class="location-tag">Location 02 · Karnataka</div>
+        <h3 class="location-name">Bengaluru</h3>
+        <p class="location-detail">Our Bengaluru branch brings the same quality training and certified instruction to Karnataka, with structured programs for all age groups and competitive pathways for advanced students.</p>
+      </div>
+      <div class="location-card reveal" data-letter="ECR">
+        <div class="location-tag">Location 03 · ECR Coast</div>
+        <h3 class="location-name">Neelangarai</h3>
+        <p class="location-detail">Situated along the East Coast Road, Neelangarai is known for spacious open-air training sessions and a strong focus on traditional weapon mastery and conditioning.</p>
+      </div>
+      <div class="location-card reveal reveal-delay-1" data-letter="PTT">
+        <div class="location-tag">Location 04 · Tamil Nadu Coast</div>
+        <h3 class="location-name">Pattipulam</h3>
+        <p class="location-detail">Our specialized coastal branch in Pattipulam brings focused traditional martial arts training surrounded by nature. Perfect for intense conditioning and focused mental discipline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq" class="section">
+  <div class="section-inner">
+    <div class="faq-inner">
+      <div class="faq-header reveal">
+        <p class="faq-label">Have Questions?</p>
+        <h2 class="faq-title">Frequently<br><span>Asked</span></h2>
+      </div>
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Do I need prior experience to join? <span class="faq-icon">+</span></button><div class="faq-answer">No prior experience is required. Core Power Kung Fu Academy welcomes complete beginners as well as experienced martial artists. Our structured programs are designed to meet every student at their current level and progress them at the right pace.</div></div>
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">What age groups do you train? <span class="faq-icon">+</span></button><div class="faq-answer">We offer training for all age groups — children from age 6, teenagers, adults, and seniors. Each group has tailored class formats. Our Kids' Program (ages 6–12) is especially popular and focuses on fun, discipline, and core motor skills.</div></div>
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">What classes and martial arts styles do you offer? <span class="faq-icon">+</span></button><div class="faq-answer">We offer Kung Fu Training (Praying Mantis &amp; Tiger Style), Self-Defense, Sparring &amp; Combat, Kids' Program (ages 6–12), Fitness &amp; Weight Management, Health &amp; Wellness, and dedicated Women's Self-Defense classes. See our Classes section for full schedule details.</div></div>
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">How does the belt grading system work? <span class="faq-icon">+</span></button><div class="faq-answer">Students progress through a structured belt system with regular formal grading assessments evaluating technique, forms, sparring, self-defense, and personal character. Each belt level is a meaningful milestone. Grading ceremonies are held periodically with family welcome to attend.</div></div>
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">What are the membership fees? <span class="faq-icon">+</span></button><div class="faq-answer">We offer three plans: Basic (₹999/month), Standard (₹1,799/month — most popular, unlimited classes), and Premium (₹2,999/month — includes personal coaching). Family discounts, student/senior concessions, and annual savings are also available. Contact your branch for exact current rates.</div></div>
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Do you offer self-defense for women? <span class="faq-icon">+</span></button><div class="faq-answer">Yes. Dedicated self-defense programs designed for women and young girls focus on situational awareness, escape techniques, and confidence-building. These classes run on Tuesdays and Saturdays across all major branches.</div></div>
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">How do I register or get started? <span class="faq-icon">+</span></button><div class="faq-answer">Fill out our contact form, call +91 98765 43210, or email corepowerkungfu@gmail.com. You're also welcome to visit any branch during training hours to watch a class and speak with an instructor before enrolling.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT CTA ═══ -->
+<section id="contact" class="section">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="rule"></div>
+      <h2 class="contact-left-title">Get In<br><span>Touch</span></h2>
+      <p class="contact-left-desc">Ready to start your martial arts journey? Reach out to us — we'd love to hear from you. Drop by one of our academies or contact us through any of the channels below.</p>
+      <div class="contact-items">
+        <a class="contact-item" href="tel:+919876543210">
+          <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+          <div><div class="contact-item-label">Call Us</div><div class="contact-item-value">+91 98765 43210</div></div>
+        </a>
+        <a class="contact-item" href="mailto:corepowerkungfu@gmail.com">
+          <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+          <div><div class="contact-item-label">Email Us</div><div class="contact-item-value">corepowerkungfu@gmail.com</div></div>
+        </a>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><div class="contact-item-label">Locations</div><div class="contact-item-value">Chennai, Tamil Nadu · Bengaluru, Karnataka · Mamallapuram</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+          <div><div class="contact-item-label">Training Hours</div><div class="contact-item-value">Saturday . 6:00 AM – 8:30 PM<br>Sunday · 7:00 AM – 12:00 PM</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-cta-block reveal reveal-delay-2">
+      <div class="contact-cta-tag">Get Started Today</div>
+      <h3 class="contact-cta-heading">Join The Academy</h3>
+      <p class="contact-cta-text">Whether you're a complete beginner or an experienced martial artist looking to sharpen your skills, Core Power Kung Fu Academy has a program for you. Take the first step today.</p>
+      <a href="form.html" class="btn-primary">Start Training Today <i class="fas fa-arrow-right" style="font-size:10px"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-line"></div>
+  <div class="footer-container">
+    <div>
+      <h3>About Us</h3>
+      <p>Core Power Kung Fu Academy — est. 2015 — builds discipline, confidence, and strength through traditional and modern martial arts. Training students in Kung Fu, self-defense, and fitness across South India.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="home-page.html">Home</a>
+      <a href="event.html">Events &amp; Tournaments</a>
+      <a href="master.html">Our Masters</a>
+      <a href="branches.html">Branch Locations</a>
+      <a href="contact-us.html">Contact &amp; Registration</a>
+    </div>
+    <div>
+      <h3>Core Power Kung Fu</h3>
+      <p>Chennai | Bengaluru | Mamallapuram</p>
+      <p>📞 +91 98765 43210</p>
+      <p>📧 corepowerkungfu@gmail.com</p>
+      <p>Mon – Sat: 6:00 AM – 9:00 PM</p>
+    </div>
+    <div>
+      <h3>Connect With Us</h3>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/corepowerkungfu" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com/CorepowerKungfu?s=20" aria-label="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://www.instagram.com/core_power_kung_fu_academy/?hl=en" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@CorepowerKungfuAcademy" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Core Power Kung Fu Academy &nbsp;|&nbsp; All Rights Reserved<br>
+    <a href="contact-us.html">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script>
+/* ─── NAVBAR SCROLL ─── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+  document.getElementById('topBtn').style.display = window.scrollY > 220 ? 'flex' : 'none';
+}, {passive:true});
+
+/* ─── MOBILE NAV ─── */
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+const navOverlay = document.getElementById('nav-overlay');
+
+function closeNav(){
+  navLinks.classList.remove('active');
+  navOverlay.classList.remove('active');
+  menuToggle.innerHTML = '&#9776;';
+  menuToggle.setAttribute('aria-expanded','false');
+  document.body.style.overflow = '';
+}
+function openNav(){
+  navLinks.classList.add('active');
+  navOverlay.classList.add('active');
+  menuToggle.innerHTML = '&#10005;';
+  menuToggle.setAttribute('aria-expanded','true');
+  document.body.style.overflow = 'hidden';
+}
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.contains('active') ? closeNav() : openNav();
+});
+navOverlay.addEventListener('click', closeNav);
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
+
+/* Close nav on resize to desktop */
+window.addEventListener('resize', () => {
+  if(window.innerWidth > 900) closeNav();
+});
+
+/* ─── REVEAL ON SCROLL ─── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.07, rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ─── FAQ TOGGLE ─── */
+function toggleFaq(btn){
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+/* ─── KEYBOARD ACCESSIBILITY ─── */
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeNav();
+});
+</script>
+</body>
+</html>

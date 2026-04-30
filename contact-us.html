@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact Us — Core Power Kung Fu Academy</title>
+<link rel="icon" href="home-page-img/corepowerlogo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Serif', serif;
+  background: #080808;
+  color: #e8e0d5;
+  overflow-x: hidden;
+}
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
+.mono { font-family: 'Share Tech Mono', monospace; }
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  transition: background 0.4s, padding 0.4s;
+  z-index: 1000;
+}
+nav.scrolled {
+  background: #000;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  padding: 12px 60px;
+}
+.nav-logo { display: flex; align-items: center; }
+.logo { height: 40px; width: 40px; }
+.logo-heading {
+  font-weight: normal;
+  font-family: 'Bebas Neue', sans-serif;
+  margin-left: 10px;
+  font-size: 16px;
+  letter-spacing: .05em;
+  color: white;
+}
+.logo-name { color: #e8000a; font-size: 18px; }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links li a {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  color: #e8e0d5;
+  position: relative;
+  transition: color 0.25s;
+}
+.nav-links li a:hover { color: #e8000a; }
+.nav-links li a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: #e8000a;
+  left: 0; bottom: -6px;
+  transition: width 0.4s;
+}
+.nav-links li a:hover::after { width: 100%; }
+.nav-links li a.active-link { color: #e8000a; }
+.nav-links li a.active-link::after { width: 100%; }
+
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  color: white;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* ── PAGE HERO ── */
+.page-hero {
+  padding: 160px 80px 80px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 80% at 80% 50%, rgba(232,0,10,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.page-hero-kanji {
+  position: absolute;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(200px, 25vw, 380px);
+  color: rgba(232,0,10,0.05);
+  top: 50%;
+  right: -2%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+.page-hero-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: #e8000a;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.1s forwards;
+}
+.page-hero-label::before {
+  content: '';
+  display: inline-block;
+  width: 30px; height: 1px;
+  background: #e8000a;
+}
+.page-hero-title {
+  font-size: clamp(56px, 8vw, 120px);
+  line-height: 0.9;
+  color: #fff;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.25s forwards;
+}
+.page-hero-title span { color: #e8000a; }
+.page-hero-sub {
+  margin-top: 24px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: #7a7269;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.4s forwards;
+}
+
+/* ── RULE ── */
+.rule {
+  width: 60px; height: 3px;
+  background: #e8000a;
+  margin: 0 0 28px;
+}
+
+/* ── CONTACT LAYOUT ── */
+.contact-section {
+  padding: 100px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ── INFO SIDE ── */
+.info-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: #e8000a;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.info-heading {
+  font-size: clamp(44px, 4.5vw, 72px);
+  color: #fff;
+  line-height: 0.95;
+  margin-bottom: 36px;
+}
+.info-heading span { color: #e8000a; }
+
+.info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+.info-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 22px 24px;
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: border-color 0.25s, background 0.25s;
+}
+.info-card:hover {
+  border-color: #e8000a;
+  background: rgba(232,0,10,0.04);
+}
+.info-card-icon {
+  width: 42px; height: 42px;
+  background: rgba(232,0,10,0.12);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+  color: #e8000a;
+  border: 1px solid rgba(232,0,10,0.25);
+}
+.info-card-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.info-card-text {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #7a7269;
+  line-height: 1.6;
+}
+
+/* ── FORM SIDE ── */
+.form-wrap {
+  background: #0f0f0f;
+  border: 1px solid rgba(255,255,255,0.07);
+  padding: 52px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.form-wrap::before {
+  content: 'CONNECT';
+  position: absolute;
+  bottom: -10px; right: -10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 120px;
+  color: rgba(255,255,255,0.02);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+.form-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: #e8000a;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.form-heading {
+  font-size: clamp(32px, 3.5vw, 52px);
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 36px;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.form-field label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #7a7269;
+  text-transform: uppercase;
+}
+.form-field input,
+.form-field textarea,
+.form-field select {
+  background: #080808;
+  border: 1px solid rgba(255,255,255,0.07);
+  color: #e8e0d5;
+  padding: 14px 16px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  outline: none;
+  transition: border-color 0.25s;
+  width: 100%;
+  appearance: none;
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder { color: #3a3530; }
+.form-field input:focus,
+.form-field textarea:focus { border-color: #e8000a; }
+.form-field textarea { resize: vertical; min-height: 120px; }
+
+.submit-btn {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  background: #e8000a;
+  color: #fff;
+  border: none;
+  padding: 16px 48px;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition: background 0.25s, transform 0.2s;
+  margin-top: 8px;
+  width: 100%;
+}
+.submit-btn:hover { background: #9b0005; transform: translateY(-2px); }
+.submit-btn:active { transform: translateY(0); }
+
+/* Success message */
+.form-success {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid rgba(232,0,10,0.3);
+  background: rgba(232,0,10,0.06);
+  margin-top: 16px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #e8000a;
+}
+.form-success.show { display: flex; }
+
+
+/* ── FOOTER ── */
+.footer-line {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #e8000a, transparent);
+  margin-bottom: 40px;
+}
+.footer {
+  background: #000;
+  padding: 60px 40px 30px;
+}
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+.footer h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  margin-bottom: 20px;
+  font-size: clamp(16px, 2vw, 20px);
+  letter-spacing: 2px;
+  color: #fff;
+}
+.footer a {
+  display: block;
+  color: #7a7269;
+  text-decoration: none;
+  margin: 10px 0;
+  font-size: clamp(13px, 1.5vw, 14px);
+  transition: 0.3s;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.05em;
+}
+.footer a:hover { color: #e8000a; transform: translateX(5px); }
+.footer p {
+  font-size: clamp(13px, 1.5vw, 14px);
+  color: #7a7269;
+  margin: 10px 0;
+  font-family: 'Noto Serif', serif;
+  letter-spacing: 0.01em;
+  line-height: 1.7;
+}
+.social-icons { display: flex; gap: 15px; margin-top: 15px; }
+.social-icons a {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,0.07);
+  color: #e8e0d5; font-size: 14px; transition: 0.3s;
+  border-radius: 0;
+  transform: none;
+}
+.social-icons a:hover {
+  background: #e8000a; border-color: #e8000a;
+  color: #fff; transform: scale(1.1);
+}
+.bottom {
+  text-align: center; margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 20px;
+  font-size: clamp(12px, 1.2vw, 13px); color: #7a7269;
+  font-family: 'Share Tech Mono', monospace; letter-spacing: 0.05em;
+}
+.bottom a { color: #7a7269; margin: 0 10px; text-decoration: none; }
+.bottom a:hover { color: #e8000a; }
+
+/* ── FAQ SECTION ── */
+.faq-section {
+  background: #0d0d0d;
+  padding: 100px 80px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.faq-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.faq-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.faq-sup {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: #e8000a;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.faq-main-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(44px, 6vw, 80px);
+  line-height: 0.95;
+  color: #fff;
+}
+.faq-main-title span { color: #e8000a; }
+.faq-item {
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  overflow: hidden;
+}
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  color: #e8e0d5;
+  transition: color 0.25s;
+  gap: 20px;
+}
+.faq-question:hover { color: #e8000a; }
+.faq-icon {
+  font-size: 20px;
+  color: #e8000a;
+  transition: transform 0.35s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(.16,1,.3,1), padding 0.3s;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #7a7269;
+  padding: 0;
+}
+.faq-item.open .faq-answer {
+  max-height: 400px;
+  padding-bottom: 24px;
+}
+@media (max-width: 900px) {
+  .faq-section { padding: 80px 32px; }
+}
+@media (max-width: 600px) {
+  .faq-section { padding: 60px 20px; }
+}
+
+/* ── SCROLL-TO-TOP BUTTON ── */
+.top-btn {
+  position: fixed;
+  bottom: 36px;
+  right: 36px;
+  width: 48px; height: 48px;
+  background: #e8000a;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  z-index: 999;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  transition: background 0.25s, transform 0.25s;
+  box-shadow: 0 0 24px rgba(232,0,10,0.4);
+}
+.top-btn:hover { background: #9b0005; transform: translateY(-3px); }
+.top-btn.visible { display: flex; }
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 1024px) {
+  nav { padding: 16px 36px; }
+  nav.scrolled { padding: 12px 36px; }
+  .nav-links { gap: 18px; }
+  .nav-links li a { font-size: 10px; }
+  .page-hero { padding: 140px 48px 72px; }
+  .contact-section { padding: 80px 48px; }
+  .map-section { padding: 0 48px 80px; }
+  .contact-grid { gap: 52px; }
+  .footer-container { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  nav { padding: 16px 28px; }
+  nav.scrolled { padding: 12px 28px; }
+  .menu-toggle { display: block; }
+  .nav-links {
+    position: absolute;
+    top: 100%; left: 0;
+    width: 100%;
+    background: #000;
+    flex-direction: column;
+    align-items: center;
+    gap: 0; padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-links.active { max-height: 500px; padding: 24px 0 32px; }
+  .nav-links li { width: 100%; text-align: center; }
+  .nav-links li a { display: block; padding: 12px 0; font-size: 12px; letter-spacing: 0.2em; }
+  .nav-links li a::after { display: none; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .page-hero { padding: 130px 32px 60px; }
+  .contact-section { padding: 64px 32px; }
+  .map-section { padding: 0 32px 64px; }
+}
+
+@media (max-width: 600px) {
+  nav { padding: 14px 20px; }
+  nav.scrolled { padding: 10px 20px; }
+  .logo { height: 32px; width: 32px; }
+  .logo-heading { font-size: 13px; }
+  .logo-name { font-size: 15px; }
+  .page-hero { padding: 110px 20px 52px; }
+  .contact-section { padding: 52px 20px; }
+  .form-wrap { padding: 36px 24px; }
+  .map-section { padding: 0 20px 52px; }
+  .top-btn { bottom: 24px; right: 24px; width: 42px; height: 42px; font-size: 16px; }
+  .footer-container { grid-template-columns: 1fr; text-align: center; }
+  .social-icons { justify-content: center; }
+  .footer a:hover { transform: none; }
+}
+
+@media (max-width: 380px) {
+  .logo-heading { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="home-page-img/corepowerlogo.png" class="logo" alt="Core Power Logo">
+    <h3 class="logo-heading">
+      <div class="logo-name">Core Power</div>
+      Kung Fu Academy
+    </h3>
+  </div>
+
+  <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="home-page.html">HOME</a></li>
+    <li><a href="about-us.html">ABOUT US</a></li>
+    <!-- <li><a href="">ACHIEVEMENT</a></li> -->
+    <li><a href="event.html">EVENTS</a></li>
+    <li><a href="master.html">MASTERS</a></li>
+    <li><a href="gallery.html">GALLERY</a></li>
+    <li><a href="branches.html">BRANCHES</a></li>
+    <li><a href="contact-us.html" class="active-link">CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- ── PAGE HERO ── -->
+<header class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-kanji">联</div>
+  <p class="page-hero-label">Get In Touch</p>
+  <h1 class="page-hero-title">Contact<br><span>Us</span></h1>
+  <p class="page-hero-sub mono">Chennai &nbsp;·&nbsp; Bengaluru &nbsp;·&nbsp; Mamallapuram</p>
+</header>
+
+<!-- ── CONTACT SECTION ── -->
+<section class="contact-section">
+  <div class="contact-grid">
+
+    <!-- LEFT: INFO -->
+    <div>
+      <p class="info-label reveal">Reach Out</p>
+      <div class="rule"></div>
+      <h2 class="info-heading reveal reveal-delay-1">Let's<br><span>Connect</span></h2>
+
+      <div class="info-cards">
+        <div class="info-card reveal reveal-delay-1">
+          <div class="info-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="info-card-body">
+            <div class="info-card-title">Locations</div>
+            <div class="info-card-text">Chennai &nbsp;|&nbsp; Bengaluru &nbsp;|&nbsp; Mamallapuram<br>South India</div>
+          </div>
+        </div>
+        <div class="info-card reveal reveal-delay-2">
+          <div class="info-card-icon"><i class="fas fa-phone-alt"></i></div>
+          <div class="info-card-body">
+            <div class="info-card-title">Phone</div>
+            <div class="info-card-text">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="info-card reveal reveal-delay-3">
+          <div class="info-card-icon"><i class="fas fa-envelope"></i></div>
+          <div class="info-card-body">
+            <div class="info-card-title">Email</div>
+            <div class="info-card-text">corepowerkungfu@gmail.com</div>
+          </div>
+        </div>
+        <div class="info-card reveal reveal-delay-3">
+          <div class="info-card-icon"><i class="fas fa-clock"></i></div>
+          <div class="info-card-body">
+            <div class="info-card-title">Training Hours</div>
+            <div class="info-card-text">Mon – Sat &nbsp;|&nbsp; 6:00 AM – 9:00 PM<br>Sunday &nbsp;|&nbsp; 7:00 AM – 12:00 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: FORM -->
+    <div class="form-wrap reveal reveal-delay-1">
+      <p class="form-tag">Send a Message</p>
+      <h2 class="form-heading">Drop Us<br>A Line</h2>
+
+      <div class="form-field">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name" id="f-name">
+      </div>
+      <div class="form-field">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 00000 00000" id="f-phone">
+      </div>
+      <div class="form-field">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@email.com" id="f-email">
+      </div>
+      <div class="form-field">
+        <label>Your Message</label>
+        <textarea placeholder="How can we help you?" id="f-message"></textarea>
+      </div>
+      <button class="submit-btn" id="submit-btn">Send Message</button>
+      <div class="form-success" id="form-success">
+        <i class="fas fa-check-circle"></i>
+        Message sent! We'll get back to you within 24 hours.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ SECTION ── -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <p class="faq-sup">Common Questions</p>
+      <h2 class="faq-main-title">Frequently<br><span>Asked</span></h2>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Do I need prior experience to join? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">No prior experience is required. We welcome complete beginners as well as experienced martial artists. Our structured programs are designed to meet every student at their current level and progress them at the right pace.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What age groups do you accept? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">We offer training for all age groups — children from age 6, teenagers, adults, and senior practitioners. Each group has tailored class formats and instructors experienced in working with that age range. Special Kids' Programs are available at all branches.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What styles of Kung Fu do you teach? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">We specialize in traditional and redefined Kung Fu, including Praying Mantis and Tiger Style. We also offer practical self-defense programs, fitness and weight management conditioning, and holistic health and wellness training based on martial arts movement principles.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How does the belt grading system work? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Students progress through a structured belt system with regular formal assessments. Gradings evaluate technique proficiency, forms performance, sparring ability, self-defense applications, and personal character. Each belt level marks a milestone of skill and personal development. Grading ceremonies are held periodically and are open to family attendance.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Do you have self-defense classes for women and children? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Yes. We have dedicated self-defense programs specifically designed for women and children, focusing on practical situational awareness, escape techniques, striking fundamentals, and confidence-building skills applicable to real-world scenarios. These classes are available at all major branches.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Where are your branches located? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">We currently operate across multiple branches in South India including Santhome and Pattipulam in Chennai (Tamil Nadu), Neelangarai (ECR, Chennai), Aamur (Tamil Nadu), and Koramangala in Bengaluru (Karnataka). Visit our Branches page for full details, timings, and contact information for each location.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Are there tournaments and competitions? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Yes. We regularly host and participate in belt grading ceremonies, inter-academy championships, state-level tournaments, and specialized workshops. These events are open to all eligible students and provide excellent competitive and community experience. Check our Events page for upcoming dates.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How do I register or get started? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Simply fill out the contact form above, call us at +91 98765 43210, or email corepowerkungfu@gmail.com. You can also visit any of our branch locations during training hours to speak with an instructor and watch a class before enrolling. We'd love to have you join our community.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-line"></div>
+  <div class="footer-container">
+    <div>
+      <h3>ABOUT US</h3>
+      <p>Core Power Kung Fu Academy focuses on building discipline, confidence, and strength through traditional and modern martial arts training. With 20+ years of experience, we train students in Kung Fu, self-defense, and fitness for real-life skills.</p>
+    </div>
+    <div>
+      <h3>QUICK LINKS</h3>
+      <a href="#">Training Programs</a>
+      <a href="#">Self Defense Classes</a>
+      <a href="#">Events &amp; Tournaments</a>
+      <a href="#">FAQs</a>
+    </div>
+    <div>
+      <h3>CORE POWER KUNG FU</h3>
+      <p>Chennai | Bangalore | Mamallapuram</p>
+      <p>📞 +91 98765 43210</p>
+      <p>📧 corepowerkungfu@gmail.com</p>
+    </div>
+    <div>
+      <h3>CONNECT WITH US</h3>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/corepowerkungfu"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com/CorepowerKungfu?s=20"><i class="fab fa-x"></i></a>
+        <a href="https://www.instagram.com/core_power_kung_fu_academy/?hl=en"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@CorepowerKungfuAcademy"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    © 2026 Core Power Kung Fu Academy | All Rights Reserved<br>
+    <a href="contact-us.html">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+</footer>
+
+
+<!-- ── SCROLL-TO-TOP BUTTON ── -->
+<button class="top-btn" id="top-btn" aria-label="Scroll to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script>
+  /* NAVBAR SCROLL */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* MOBILE MENU TOGGLE */
+  const toggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+  toggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    toggle.innerHTML = navLinks.classList.contains('active') ? '&#10005;' : '&#9776;';
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      toggle.innerHTML = '&#9776;';
+    });
+  });
+
+  /* SCROLL REVEAL */
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => io.observe(el));
+
+  /* SCROLL-TO-TOP BUTTON */
+  const topBtn = document.getElementById('top-btn');
+  window.addEventListener('scroll', () => {
+    topBtn.classList.toggle('visible', window.scrollY > 300);
+  });
+  topBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* FORM SUBMIT (demo) */
+  document.getElementById('submit-btn').addEventListener('click', () => {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    if (!name || !email) {
+      alert('Please fill in at least your name and email.');
+      return;
+    }
+    document.getElementById('form-success').classList.add('show');
+    document.getElementById('submit-btn').textContent = 'Sent ✓';
+    document.getElementById('submit-btn').style.background = '#2a2a2a';
+    document.getElementById('submit-btn').style.cursor = 'default';
+  });
+
+  /* FAQ ACCORDION */
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+
+</body>
+</html>

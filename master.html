@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Masters Directory — Core Power Kung Fu Academy</title>
+<link rel="icon" href="home-page-img/corepowerlogo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Serif', serif;
+  background: #080808;
+  color: #e8e0d5;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  transition: background 0.4s, padding 0.4s;
+  z-index: 1000;
+}
+nav.scrolled {
+  background: #000;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  padding: 12px 60px;
+}
+.nav-logo { display: flex; align-items: center; }
+.logo { height: 40px; width: 40px; }
+.logo-heading {
+  font-weight: normal;
+  font-family: 'Bebas Neue', sans-serif;
+  margin-left: 10px;
+  font-size: 16px;
+  letter-spacing: .05em;
+  color: white;
+}
+.logo-name { color: #e8000a; font-size: 18px; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links li a {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  color: #e8e0d5;
+  position: relative;
+  transition: color 0.25s;
+}
+.nav-links li a:hover,
+.nav-links li a.active-link { color: #e8000a; }
+.nav-links li a::after {
+  content: '';
+  position: absolute;
+  width: 0%; height: 2px;
+  background: #e8000a;
+  left: 0; bottom: -6px;
+  transition: width 0.4s;
+}
+.nav-links li a:hover::after,
+.nav-links li a.active-link::after { width: 100%; }
+.menu-toggle {
+  display: none;
+  font-size: 26px; color: white;
+  cursor: pointer; background: none; border: none;
+  padding: 4px 8px; line-height: 1; user-select: none;
+}
+
+/* ── PAGE HERO ── */
+.page-hero {
+  position: relative;
+  padding: 160px 80px 100px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.page-hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 55% 80% at 80% 50%, rgba(232,0,10,0.13) 0%, transparent 70%),
+              linear-gradient(135deg, #0f0f0f 0%, #1a0000 100%);
+  pointer-events: none;
+}
+.page-hero-kanji {
+  position: absolute;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(200px, 25vw, 380px);
+  color: rgba(232,0,10,0.05);
+  top: 50%; right: -2%;
+  transform: translateY(-50%);
+  pointer-events: none; user-select: none; line-height: 1;
+}
+.page-hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+.page-hero-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px; letter-spacing: 0.25em;
+  color: #e8000a; text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+  animation: fadeUp 0.7s 0.2s both;
+}
+.page-hero-tag::before {
+  content: ''; display: inline-block;
+  width: 30px; height: 1px; background: #e8000a;
+}
+.page-hero-title {
+  font-size: clamp(56px, 7vw, 112px);
+  line-height: 0.9; color: #fff;
+  animation: fadeUp 0.7s 0.35s both;
+}
+.page-hero-title span { color: #e8000a; display: block; }
+.page-hero-desc {
+  margin-top: 32px;
+  font-size: 14px; line-height: 1.85;
+  color: #7a7269; max-width: 580px;
+  animation: fadeUp 0.7s 0.5s both;
+}
+.search-wrap {
+  margin-top: 48px;
+  animation: fadeUp 0.7s 0.65s both;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.search-box {
+  display: flex; align-items: center;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  padding: 12px 20px; gap: 10px;
+  transition: border-color 0.25s; width: 320px;
+}
+.search-box:focus-within { border-color: #e8000a; }
+.search-box input {
+  background: none; border: none; outline: none;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px; letter-spacing: 0.1em;
+  color: #e8e0d5; width: 100%;
+}
+.search-box input::placeholder { color: #7a7269; }
+.search-icon { color: #e8000a; font-size: 14px; flex-shrink: 0; }
+.filter-btn {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px; letter-spacing: 0.15em;
+  color: #e8e0d5;
+  border: 1px solid rgba(255,255,255,0.07);
+  background: transparent;
+  padding: 12px 20px; cursor: pointer;
+  text-transform: uppercase;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+.filter-btn:hover,
+.filter-btn.active {
+  border-color: #e8000a; color: #e8000a;
+  background: rgba(232,0,10,0.05);
+}
+
+/* ── MASTERS GRID SECTION ── */
+#masters-section {
+  background: #080808;
+  padding: 120px 80px;
+  position: relative;
+}
+#masters-section::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, transparent, #e8000a, transparent);
+}
+.section-inner { max-width: 1400px; margin: 0 auto; }
+.section-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px; letter-spacing: 0.3em;
+  color: #e8000a; text-transform: uppercase; margin-bottom: 16px;
+}
+.grid-header {
+  display: flex; align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 60px; flex-wrap: wrap; gap: 20px;
+}
+.grid-main-title {
+  font-size: clamp(44px, 5vw, 80px);
+  color: #fff; line-height: 0.95;
+}
+.grid-main-title span { color: #e8000a; }
+.grid-count {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px; letter-spacing: 0.2em;
+  color: #7a7269; text-transform: uppercase; padding-bottom: 8px;
+}
+
+/* ── GRID CARDS — 4-column, tall passport-style images ── */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.grid-card {
+  background: #080808;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  transition: background 0.3s;
+}
+.grid-card:hover { background: rgba(232,0,10,0.04); }
+
+/* ── UPDATED: taller image area for passport-size photos ── */
+.grid-card-img {
+  position: relative;
+  overflow: hidden;
+  height: 340px;
+}
+.grid-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;   /* anchors face at top — key for passport photos */
+  filter: grayscale(30%);
+  transition: transform 0.6s cubic-bezier(.16,1,.3,1), filter 0.4s;
+}
+.grid-card:hover .grid-card-img img {
+  transform: scale(1.06);
+  filter: grayscale(0%);
+}
+.grid-card-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,8,8,0.85) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.grid-card-body { padding: 20px 22px 28px; }
+.grid-card-year {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px; letter-spacing: 0.25em;
+  color: #e8000a; text-transform: uppercase; margin-bottom: 10px;
+}
+.grid-card-title {
+  font-size: 22px; color: #fff;
+  margin-bottom: 6px; line-height: 1;
+}
+.grid-card-role {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px; letter-spacing: 0.12em;
+  color: #e8000a; text-transform: uppercase; margin-bottom: 10px;
+}
+.grid-card-desc {
+  font-size: 12px; line-height: 1.7; color: #7a7269;
+}
+.grid-card-num {
+  position: absolute;
+  bottom: 16px; right: 16px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+  pointer-events: none; user-select: none;
+}
+
+/* ══════════════════════════════════════
+   INSTRUCTORS
+══════════════════════════════════════ */
+#instructors{background:#0a0a0a;border-bottom:1px solid var(--border);padding:var(--pad-y) 0}
+.instructors-header{text-align:center;margin-bottom:clamp(40px,6vw,80px);padding:0 var(--pad-x)}
+.instructors-title{font-size:clamp(40px,5.5vw,84px);color:#fff;line-height:.92}
+.instructors-title span{color:var(--red)}
+.instructors-subtitle{font-family:'Share Tech Mono',monospace;font-size:clamp(9px,1.1vw,11px);letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-top:14px}
+
+.founders-row{display:flex;flex-direction:column;gap:0}
+.founder-card{
+  background:linear-gradient(135deg,#1a0000 0%,#141414 100%);
+  border:1px solid var(--red);
+  padding:clamp(32px,5vw,72px) clamp(24px,5vw,80px);
+  position:relative;overflow:hidden;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(32px,5vw,80px);
+  align-items:center;
+  min-height:clamp(400px,50vw,600px);
+  width:100%;
+}
+.founder-card+.founder-card{border-top:none}
+.founder-card:nth-child(2){direction:rtl}
+.founder-card:nth-child(2)>*{direction:ltr}
+
+.founder-image-container{
+  position:relative;width:68%;
+  height:clamp(280px,35vw,500px);
+  background:linear-gradient(135deg,rgba(232,0,10,.1),rgba(232,0,10,.04));
+  border:2px solid rgba(232,0,10,.3);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;border-radius:4px;
+  height: clamp(320px, 42vw, 560px); /* was clamp(280px, 35vw, 500px) */
+}
+.founder-image-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,#2a0000,#1a1a1a);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(80px,12vw,140px);
+  position:relative;
+}
+.founder-image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  position: relative;
+  z-index: 1;
+}
+.founder-image-placeholder::before{content:attr(data-placeholder);position:absolute;opacity:.25}
+.founder-content{display:flex;flex-direction:column;justify-content:center}
+.founder-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;
+  font-size:clamp(8px,.9vw,10px);letter-spacing:.25em;
+  color:#fff;background:var(--red);
+  padding:5px 12px;text-transform:uppercase;
+  margin-bottom:20px;align-self:flex-start;width:fit-content;
+}
+.founder-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(30px,4vw,58px);
+  letter-spacing:.04em;color:#fff;line-height:1.05;margin-bottom:10px;
+}
+.founder-role{
+  font-family:'Share Tech Mono',monospace;font-size:clamp(8px,.9vw,11px);
+  letter-spacing:.2em;color:var(--red);text-transform:uppercase;margin-bottom:28px;
+}
+.founder-bio{font-size:clamp(12px,1.3vw,15px);line-height:1.85;color:var(--subtle);margin-bottom:14px}
+.founder-bio:last-of-type{margin-bottom:0}
+.founder-exp{
+  display:flex;gap:clamp(20px,3.5vw,48px);
+  margin-top:32px;padding-top:28px;
+  border-top:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.founder-exp-stat-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.5vw,44px);color:var(--red);line-height:1}
+.founder-exp-stat-label{font-family:'Share Tech Mono',monospace;font-size:clamp(7px,.8vw,9px);letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:5px}
+.founder-kanji{
+  position:absolute;font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(140px,18vw,240px);
+  color:rgba(232,0,10,.04);top:-30px;right:30px;
+  line-height:1;pointer-events:none;user-select:none;z-index:1;
+}
+
+@media(max-width:900px){
+  .founder-card{
+    grid-template-columns:1fr;
+    gap:clamp(24px,4vw,40px);
+    min-height:auto;
+  }
+  .founder-card:nth-child(2){direction:ltr}
+}
+@media(max-width:480px){
+  .founder-image-container{height:clamp(220px,55vw,300px)}
+}
+
+/* ── NO RESULTS ── */
+.no-results {
+  text-align: center; padding: 80px 20px; display: none;
+  grid-column: 1 / -1; background: #080808;
+}
+.no-results-icon { font-size: 48px; margin-bottom: 20px; opacity: 0.3; }
+.no-results-text {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px; letter-spacing: 0.2em;
+  color: #7a7269; text-transform: uppercase;
+}
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.93);
+  z-index: 2000;
+  display: flex; justify-content: center; align-items: center;
+  padding: 20px;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.modal-overlay.active { opacity: 1; visibility: visible; }
+.modal-box {
+  background: #0f0f0f;
+  border: 1px solid rgba(255,255,255,0.07);
+  max-width: 860px; width: 100%;
+  display: flex;
+  position: relative;
+  transform: translateY(40px);
+  transition: transform 0.35s cubic-bezier(.16,1,.3,1);
+  overflow: hidden;
+}
+.modal-overlay.active .modal-box { transform: translateY(0); }
+.modal-img-col {
+  width: 300px; flex-shrink: 0;
+  position: relative; overflow: hidden;
+}
+.modal-img-col img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(15%);
+  display: block; min-height: 420px;
+}
+.modal-img-col::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to right, transparent 55%, #0f0f0f);
+  pointer-events: none;
+}
+.modal-level-badge {
+  position: absolute; top: 0; right: 44px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px; letter-spacing: 0.2em;
+  color: #fff; background: #1a1a1a;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 0 16px; height: 44px;
+  display: flex; align-items: center;
+  text-transform: uppercase; z-index: 10;
+  white-space: nowrap;
+}
+.modal-info {
+  flex: 1; padding: 44px 44px 40px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.modal-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px; letter-spacing: 0.25em;
+  color: #e8000a; text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.modal-label::before {
+  content: ''; display: inline-block;
+  width: 24px; height: 1px; background: #e8000a;
+}
+.modal-name {
+  font-size: clamp(34px, 4vw, 52px);
+  color: #fff; line-height: 0.95; margin-bottom: 8px;
+}
+.modal-role-line {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px; letter-spacing: 0.15em;
+  color: #e8000a; text-transform: uppercase; margin-bottom: 20px;
+}
+.modal-body-text {
+  font-size: 14px; line-height: 1.85; color: #7a7269;
+  border-left: 2px solid #e8000a;
+  padding-left: 20px; margin-bottom: 28px;
+}
+.modal-skills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.modal-pill {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px; letter-spacing: 0.15em;
+  color: #e8e0d5;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 7px 16px; text-transform: uppercase;
+  transition: border-color 0.2s, color 0.2s; cursor: default;
+}
+.modal-pill:hover { border-color: #e8000a; color: #e8000a; }
+.modal-btns { display: flex; gap: 12px; }
+.modal-btn-primary {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px; letter-spacing: 0.15em;
+  background: #e8000a; color: #fff; border: none;
+  padding: 14px 28px; cursor: pointer; text-transform: uppercase;
+  transition: background 0.25s;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.modal-btn-primary:hover { background: #9b0005; }
+.modal-btn-close {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px; letter-spacing: 0.15em;
+  background: transparent; color: #7a7269;
+  border: 1px solid rgba(255,255,255,0.07);
+  padding: 14px 28px; cursor: pointer; text-transform: uppercase;
+  transition: border-color 0.25s, color 0.25s;
+}
+.modal-btn-close:hover { border-color: #e8000a; color: #e8000a; }
+.modal-close-x {
+  position: absolute; top: 0; right: 0;
+  width: 44px; height: 44px;
+  background: #e8000a; color: #fff;
+  font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; border: none; z-index: 10;
+  transition: background 0.2s;
+}
+.modal-close-x:hover { background: #9b0005; }
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0; transform: translateY(36px);
+  transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── FOOTER ── */
+.footer-line {
+  width: 100%; height: 2px;
+  background: linear-gradient(to right, transparent, #e8000a, transparent);
+  margin-bottom: 40px;
+}
+.footer { background: #000; padding: 60px 40px 30px; }
+.footer-container {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 40px; max-width: 1200px; margin: auto;
+}
+.footer h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  margin-bottom: 20px;
+  font-size: clamp(16px, 2vw, 20px);
+  letter-spacing: 2px; color: #fff;
+}
+.footer a {
+  display: block; color: #7a7269; text-decoration: none;
+  margin: 10px 0; font-size: clamp(13px,1.5vw,14px);
+  transition: 0.3s;
+  font-family: 'Share Tech Mono', monospace; letter-spacing: 0.05em;
+}
+.footer a:hover { color: #e8000a; transform: translateX(5px); }
+.footer p { font-size: clamp(13px,1.5vw,14px); color: #7a7269; margin: 10px 0; }
+.social-icons { display: flex; gap: 15px; margin-top: 15px; }
+.social-icons a {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,0.07);
+  color: #e8e0d5; font-size: 14px; transition: 0.3s;
+}
+.social-icons a:hover { background: #e8000a; border-color: #e8000a; color: #fff; transform: scale(1.1); }
+.bottom {
+  text-align: center; margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 20px;
+  font-size: clamp(12px,1.2vw,13px); color: #7a7269;
+  font-family: 'Share Tech Mono', monospace; letter-spacing: 0.05em;
+}
+.bottom a { color: #7a7269; margin: 0 10px; text-decoration: none; }
+.bottom a:hover { color: #e8000a; }
+.top-btn {
+  position: fixed; bottom: 20px; right: 20px;
+  width: 48px; height: 48px;
+  background: #e8000a; border: none;
+  display: none; align-items: center; justify-content: center;
+  color: #fff; font-size: 18px; cursor: pointer; z-index: 999;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  transition: background 0.2s;
+}
+.top-btn:hover { background: #9b0005; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1280px) {
+  .grid-cards { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 1024px) {
+  nav { padding: 16px 36px; }
+  nav.scrolled { padding: 12px 36px; }
+  .page-hero { padding: 140px 48px 80px; }
+  #masters-section { padding: 100px 48px; }
+  .grid-cards { grid-template-columns: repeat(3, 1fr); }
+  .footer-container { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 900px) {
+  nav { padding: 16px 28px; }
+  .menu-toggle { display: block; }
+  .nav-links {
+    position: absolute; top: 100%; left: 0; width: 100%;
+    background: #000; flex-direction: column; align-items: center;
+    gap: 0; padding: 0; max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-links.active { max-height: 500px; padding: 24px 0 32px; }
+  .nav-links li { width: 100%; text-align: center; }
+  .nav-links li a { display: block; padding: 12px 0; font-size: 12px; }
+  .nav-links li a::after { display: none; }
+  .page-hero { padding: 120px 32px 70px; }
+  #masters-section { padding: 80px 32px; }
+  .grid-cards { grid-template-columns: repeat(2, 1fr); }
+  .modal-box { flex-direction: column; }
+  .modal-img-col { width: 100%; }
+  .modal-img-col img { min-height: 280px; height: 280px; }
+  .modal-img-col::after { background: linear-gradient(to top, #0f0f0f 0%, transparent 60%); }
+  .modal-info { padding: 28px; }
+}
+@media (max-width: 600px) {
+  nav { padding: 14px 20px; }
+  .page-hero { padding: 100px 20px 60px; }
+  #masters-section { padding: 64px 20px; }
+  .search-box { width: 100%; }
+  .grid-cards { grid-template-columns: 1fr; }
+  .footer-container { grid-template-columns: 1fr; text-align: center; }
+  .social-icons { justify-content: center; }
+  .footer a:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="home-page-img/corepowerlogo.png" class="logo" alt="Logo">
+    <h3 class="logo-heading">
+      <div class="logo-name">Core Power</div>
+      Kung Fu Academy
+    </h3>
+  </div>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="home-page.html">HOME</a></li>
+    <li><a href="about-us.html">ABOUT US</a></li>
+    <!-- <li><a href="#">ACHIEVEMENT</a></li> -->
+    <li><a href="event.html">EVENTS</a></li>
+    <li><a href="master.html" class="active-link">MASTERS</a></li>
+    <li><a href="gallery.html">GALLERY</a></li>
+    <li><a href="branches.html">BRANCHES</a></li>
+    <li><a href="contact-us.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-kanji">師</div>
+  <div class="page-hero-inner">
+    <div class="page-hero-tag">Core Power · Masters Directory</div>
+    <h1 class="page-hero-title">Kung Fu<br><span>Masters</span></h1>
+    <p class="page-hero-desc">
+      A Master in Martial Arts is a highly experienced and respected practitioner who has reached an advanced level of skill, knowledge, and understanding. In Kung Fu, a master — often called a Sifu — has spent decades perfecting their art, embodying discipline, patience, humility, and moral integrity. Mastery in Kung Fu is as much about wisdom and character as it is about skill.
+    </p>
+    <div class="search-wrap">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Search masters..." oninput="handleSearch()">
+      </div>
+      <button class="filter-btn active" id="btn-all"        onclick="setFilter('all')">All</button>
+      <button class="filter-btn"        id="btn-combat"     onclick="setFilter('combat')">Combat</button>
+      <button class="filter-btn"        id="btn-strategy"   onclick="setFilter('strategy')">Strategy</button>
+      <button class="filter-btn"        id="btn-mentorship" onclick="setFilter('mentorship')">Mentorship</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ INSTRUCTORS ═══ -->
+<section id="instructors">
+  <!-- <div class="instructors-header reveal">
+    <p class="section-label">Meet The Team</p>
+    <h2 class="instructors-title">Our<br><span>Instructors</span></h2>
+    <p class="instructors-subtitle">Experienced, certified, and deeply passionate about the art</p>
+  </div> -->
+  <div class="founders-row">
+    <!-- Founder 1 -->
+    <div class="founder-card reveal">
+      <div class="founder-kanji">功</div>
+      <div class="founder-image-container">
+        <div class="founder-image-placeholder" ><img src="home-page-img/WhatsApp Image 2026-04-16 at 5.57.47 PM (1).jpeg" /> </div>
+      </div>
+      <div class="founder-content">
+        <div class="founder-badge">Co-Founder &amp; Grand Master</div>
+        <h3 class="founder-name">Shifu G. Francis Aron</h3>
+        <div class="founder-role">Chief Instructor — Core Power Kung Fu Academy</div>
+        <p class="founder-bio">With over 35 years of experience in martial arts, Shifu G. Francis Aron is a highly skilled practitioner and co-founder of Core Power Kung Fu Academy. Having trained under esteemed masters, he holds Grand Master rank and has competed successfully in various national and international tournaments.</p>
+        <p class="founder-bio">Shifu Francis is passionate about sharing his knowledge with students, fostering a deep love for Kung Fu while emphasizing discipline and respect. Under his leadership since 2015, the academy has grown from a small group into a multi-branch institution training hundreds of students across South India. He specializes in Praying Mantis and Tiger Style Kung Fu.</p>
+        <div class="founder-exp">
+          <div><div class="founder-exp-stat-num">35+</div><div class="founder-exp-stat-label">Years Experience</div></div>
+          <div><div class="founder-exp-stat-num">2015</div><div class="founder-exp-stat-label">Academy Founded</div></div>
+          <div><div class="founder-exp-stat-num">5+</div><div class="founder-exp-stat-label">Branches</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Founder 2 -->
+    <div class="founder-card reveal reveal-delay-1">
+      <div class="founder-kanji">師</div>
+      <div class="founder-image-container">
+        <div class="founder-image-placeholder" ><img src="home-page-img/WhatsApp Image 2026-04-16 at 5.57.47 PM.jpeg" /> </div>
+      </div>
+      <div class="founder-content">
+        <div class="founder-badge">Co-Founder &amp; Senior Master</div>
+        <h3 class="founder-name">G. Fernondos</h3>
+        <div class="founder-role">Senior Master — Core Power Kung Fu Academy</div>
+        <p class="founder-bio">G. Fernondos is the co-founder of Core Power Kung Fu Academy and a guiding force behind the academy's philosophy of holistic development. A seasoned martial artist with over 35 years of experience, he recognized the need for a community-focused academy that not only teaches martial arts but also emphasizes personal development and cultural appreciation.</p>
+        <p class="founder-bio">Fernondos believes that martial arts is not just about physical strength, but about cultivating the mind and spirit. His mentorship philosophy interweaves traditional Kung Fu values with modern personal development — shaping students into disciplined, confident individuals ready to excel in life beyond the dojo.</p>
+        <div class="founder-exp">
+          <div><div class="founder-exp-stat-num">35+</div><div class="founder-exp-stat-label">Years Experience</div></div>
+          <div><div class="founder-exp-stat-num">100s</div><div class="founder-exp-stat-label">Students Trained</div></div>
+          <div><div class="founder-exp-stat-num">&#8734;</div><div class="founder-exp-stat-label">Dedication</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MASTERS GRID -->
+<section id="masters-section">
+  <div class="section-inner">
+    <div class="grid-header reveal">
+      <div>
+        <p class="section-label">Directory</p>
+        <h2 class="grid-main-title">Masters<br><span>Directory</span></h2>
+      </div>
+      <div class="grid-count" id="masters-count"></div>
+    </div>
+    <div class="grid-cards" id="mastersContainer">
+      <div class="no-results" id="no-results">
+        <div class="no-results-icon">🔍</div>
+        <div class="no-results-text">No masters match your search</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="modal-close-x" onclick="closeModal()">✕</button>
+    <span class="modal-level-badge" id="modalBadge"></span>
+    <div class="modal-img-col">
+      <img id="modalImg" src="" alt="">
+    </div>
+    <div class="modal-info">
+      <div class="modal-label" id="modalCategory"></div>
+      <h2 class="modal-name" id="modalName"></h2>
+      <div class="modal-role-line" id="modalRole"></div>
+      <p class="modal-body-text" id="modalDesc"></p>
+      <div class="modal-skills" id="modalSkills"></div>
+      <div class="modal-btns">
+        <button class="modal-btn-close" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-line"></div>
+  <div class="footer-container">
+    <div>
+      <h3>About Us</h3>
+      <p>Core Power Kung Fu Academy focuses on building discipline, confidence, and strength through traditional and modern martial arts training. With 20+ years of experience, we train students in Kung Fu, self-defense, and fitness for real-life skills.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="#">Training Programs</a>
+      <a href="#">Self Defense Classes</a>
+      <a href="#">Events &amp; Tournaments</a>
+      <a href="#">FAQs</a>
+    </div>
+    <div>
+      <h3>Core Power Kung Fu</h3>
+      <p>Chennai | Bangalore | Mamallapuram</p>
+      <p>📞 +91 98765 43210</p>
+      <p>📧 corepowerkungfu@gmail.com</p>
+    </div>
+    <div>
+      <h3>Connect With Us</h3>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/corepowerkungfu"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com/CorepowerKungfu?s=20"><i class="fab fa-x"></i></a>
+        <a href="https://www.instagram.com/core_power_kung_fu_academy/?hl=en"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@CorepowerKungfuAcademy"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    © 2026 Core Power Kung Fu Academy | All Rights Reserved<br>
+    <a href="contact-us.html">Contact</a> <a href="#">Privacy Policy</a> <a href="#">Terms of Service</a>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script>
+const masters = [
+  { id:2, name:"Ravi Khanna",  role:"Mentorship Leader",   category:"mentorship", level:"DAN 3",
+    img:"home-page-img/WhatsApp Image 2026-03-29 at 7.43.49 AM (1).jpeg",
+    thumb:"home-page-img/WhatsApp Image 2026-03-29 at 7.43.49 AM (1).jpeg",
+    desc:"Ravi Khanna has mentored generations of students with patience and wisdom. His approach centres on character-building as much as physical discipline, ensuring that every student who trains under him leaves the mat a better person. He oversees the junior development programs and is deeply involved in belt grading preparation." },
+  { id:3, name:"Karan Singh",  role:"Combat Analyst",      category:"combat",     level:"DAN 2",
+    img:"home-page-img/WhatsApp Image 2026-03-29 at 7.43.50 AM (1).jpeg",
+    thumb:"home-page-img/WhatsApp Image 2026-03-29 at 7.43.50 AM (1).jpeg",
+    desc:"Karan Singh brings an analytical edge to combat training, breaking down forms and techniques with precision and scientific rigour. He is responsible for the academy's sparring and competitive preparation curriculum, having guided multiple students to podium finishes at state-level tournaments." },
+  { id:4, name:"Ishita Verma", role:"Women's Self-Defense Lead", category:"strategy", level:"DAN 2",
+    img:"home-page-img/WhatsApp Image 2026-03-29 at 7.43.50 AM.jpeg",
+    thumb:"home-page-img/WhatsApp Image 2026-03-29 at 7.43.50 AM.jpeg",
+    desc:"Ishita Verma leads the academy's Women's Self-Defense and Fitness programs. Her practical approach to self-defense has empowered hundreds of women and young girls across the academy's branches. She is certified in situational self-defense and has a strong background in health-focused martial arts conditioning." },
+  { id:5, name:"Dev Mehta",    role:"Fitness & Conditioning Coach", category:"combat", level:"DAN 2",
+    img:"home-page-img/WhatsApp Image 2026-03-29 at 7.43.51 AM.jpeg",
+    thumb:"home-page-img/WhatsApp Image 2026-03-29 at 7.43.51 AM.jpeg",
+    desc:"Dev Mehta channels raw energy into disciplined form. Specializing in fitness conditioning and weight management through martial arts movement, he designs programs for stamina, agility, and healthy weight management. Rising quickly through the ranks, he is recognised for his dynamic and results-driven teaching methods." },
+  { id:6, name:"BOORAGAVAN. N", role:"Black Belt Instructor", category:"mentorship", level:"Dan 1",
+    img:"home-page-img/WhatsApp Image 2026-03-29 at 7.43.49 AM.jpeg",
+    thumb:"home-page-img/WhatsApp Image 2026-03-29 at 7.43.49 AM.jpeg",
+    desc:"Booragavan N holds the rank of Dan 1 and serves as a key instructor across the academy's branches. His mentorship philosophy interweaves traditional Kung Fu values with modern personal development. Students under his guidance consistently demonstrate strong discipline, improved focus, and a deep respect for the martial arts tradition." },
+  { id:7, name:"Vikram Das",   role:"Kids Program Instructor", category:"mentorship", level:"DAN 1",
+    img:"home-page-img/WhatsApp Image 2026-03-29 at 7.43.57 AM.jpeg",
+    thumb:"home-page-img/WhatsApp Image 2026-03-29 at 7.43.57 AM.jpeg",
+    desc:"Vikram Das specializes in teaching Kung Fu to children and young practitioners. With a background in education and years of martial arts experience, he creates fun, dynamic classes that keep kids engaged while instilling confidence, discipline, and focus. He is certified in child development and is passionate about building strong character in young martial artists." },
+  { id:8, name:"Neha Pillai",  role:"Combat Leader",       category:"combat",     level:"DAN 2",
+    img:"home-page-img/WhatsApp Image 2026-03-29 at 8.00.52 AM.jpeg",
+    thumb:"home-page-img/WhatsApp Image 2026-03-29 at 8.00.52 AM.jpeg",
+    desc:"Neha Pillai leads the combat division with authority and grace. She has competed and won at the national level multiple times, and brings that championship experience directly into her coaching. She is particularly effective in developing female martial artists, combining technical precision with motivational leadership." },
+  { id:9, name:"Rahul Nair",   role:"Mentorship Guide",    category:"mentorship", level:"DAN 1",
+    img:"",
+    thumb:"home-page-img/WhatsApp Image 2026-03-29 at 9.16.31 AM.jpeg",
+    desc:"Rahul Nair guides junior students through the early and most formative years of their martial arts journey. His patient, encouraging style instills respect, resilience, and a genuine love for the art. He runs foundation-level Kung Fu classes and coordinates belt grading support programs for beginner students." },
+  { id:9, name:"Rahul Nair",   role:"Mentorship Guide",    category:"mentorship", level:"DAN 1",
+    img:"",
+    thumb:"home-page-img/WhatsApp Image 2026-03-29 at 9.16.31 AM.jpeg",
+    desc:"Rahul Nair guides junior students through the early and most formative years of their martial arts journey. His patient, encouraging style instills respect, resilience, and a genuine love for the art. He runs foundation-level Kung Fu classes and coordinates belt grading support programs for beginner students." },
+  { id:9, name:"Rahul Nair",   role:"Mentorship Guide",    category:"mentorship", level:"DAN 1",
+    img:"",
+    thumb:"home-page-img/WhatsApp Image 2026-03-29 at 9.16.31 AM.jpeg",
+    desc:"Rahul Nair guides junior students through the early and most formative years of their martial arts journey. His patient, encouraging style instills respect, resilience, and a genuine love for the art. He runs foundation-level Kung Fu classes and coordinates belt grading support programs for beginner students." },
+  { id:9, name:"Rahul Nair",   role:"Mentorship Guide",    category:"mentorship", level:"DAN 1",
+    img:"",
+    thumb:"home-page-img/WhatsApp Image 2026-03-29 at 9.16.31 AM.jpeg",
+    desc:"Rahul Nair guides junior students through the early and most formative years of their martial arts journey. His patient, encouraging style instills respect, resilience, and a genuine love for the art. He runs foundation-level Kung Fu classes and coordinates belt grading support programs for beginner students." },
+  { id:9, name:"Rahul Nair",   role:"Mentorship Guide",    category:"mentorship", level:"DAN 1",
+    img:"",
+    thumb:"home-page-img/WhatsApp Image 2026-03-29 at 9.16.31 AM.jpeg",
+    desc:"Rahul Nair guides junior students through the early and most formative years of their martial arts journey. His patient, encouraging style instills respect, resilience, and a genuine love for the art. He runs foundation-level Kung Fu classes and coordinates belt grading support programs for beginner students." },
+];
+
+let activeFilter = 'all';
+
+function renderCards(list) {
+  const cont  = document.getElementById('mastersContainer');
+  const noRes = document.getElementById('no-results');
+  const cnt   = document.getElementById('masters-count');
+  cont.querySelectorAll('.grid-card').forEach(c => c.remove());
+  if (!list.length) { noRes.style.display = 'block'; cnt.textContent = '0 results'; return; }
+  noRes.style.display = 'none';
+  cnt.textContent = list.length + ' Masters Total';
+  list.forEach((m, i) => {
+    const el = document.createElement('div');
+    el.className = 'grid-card reveal';
+    el.innerHTML = `
+      <div class="grid-card-img">
+        <img src="${m.thumb}" alt="${m.name}" loading="lazy">
+        <div class="grid-card-img-overlay"></div>
+      </div>
+      <div class="grid-card-body">
+        <div class="grid-card-year">${m.level} · ${cap(m.category)}</div>
+        <h3 class="grid-card-title">${m.name}</h3>
+        <div class="grid-card-role">${m.role}</div>
+        <p class="grid-card-desc">Championship spirit, technique excellence, and personal growth.</p>
+      </div>
+      <div class="grid-card-num">0${(i % 9) + 1}</div>`;
+    el.onclick = () => openModal(m.id);
+    cont.insertBefore(el, noRes);
+    setTimeout(() => el.classList.add('visible'), i * 55);
+  });
+  observeAll();
+}
+
+function handleSearch() { applyFilters(); }
+function setFilter(f) {
+  activeFilter = f;
+  ['all','combat','strategy','mentorship'].forEach(k =>
+    document.getElementById('btn-' + k).classList.toggle('active', k === f));
+  applyFilters();
+}
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  renderCards(masters.filter(m =>
+    (activeFilter === 'all' || m.category === activeFilter) &&
+    (!q || m.name.toLowerCase().includes(q) || m.role.toLowerCase().includes(q) || m.category.includes(q))
+  ));
+}
+
+function openModal(id) {
+  const m = masters[id];
+  document.getElementById('modalBadge').textContent    = m.level;
+  document.getElementById('modalImg').src              = m.img;
+  document.getElementById('modalImg').alt              = m.name;
+  document.getElementById('modalCategory').textContent = cap(m.category) + ' Division';
+  document.getElementById('modalName').textContent     = m.name;
+  document.getElementById('modalRole').textContent     = m.role;
+  document.getElementById('modalDesc').textContent     = m.desc;
+  document.getElementById('modalSkills').innerHTML     =
+    [cap(m.category), 'Leadership', 'Discipline'].map(s => `<span class="modal-pill">${s}</span>`).join('');
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+window.addEventListener('scroll', () =>
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 40));
+document.getElementById('menu-toggle').onclick = function() {
+  const nl = document.getElementById('nav-links');
+  nl.classList.toggle('active');
+  this.textContent = nl.classList.contains('active') ? '✕' : '☰';
+};
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('nav-links').classList.remove('active');
+  document.getElementById('menu-toggle').textContent = '☰';
+}));
+
+function observeAll() {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  }), { threshold: 0.08 });
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => io.observe(el));
+}
+
+const topBtn = document.getElementById('topBtn');
+window.addEventListener('scroll', () => { topBtn.style.display = scrollY > 200 ? 'flex' : 'none'; });
+
+renderCards(masters);
+observeAll();
+</script>
+</body>
+</html>
